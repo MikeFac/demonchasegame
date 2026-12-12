@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Prayer",
+  "categoryKey": "prayer",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Prayer category (24 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 24,
+  "targetQuestions": 24,
+  "answerDistribution": {
+    "true": 11,
+    "false": 13
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 15,
+    "hard": 3
+  },
+  "design": {
+    "goal": "Test comprehension of what the Prayer verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [
+    "Removed 2 duplicate row(s) with the same reference and text."
+  ],
+  "questions": [
+    {
+      "id": "prayer-tf-001",
+      "category": "Prayer",
+      "statement": "James 4:2-3 says the only reason people do not receive is that they do not ask.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "omission",
+      "tags": [
+        "asking",
+        "motives",
+        "lack"
+      ],
+      "explanation": "James 4:2-3 gives two reasons: “You don’t have, because you don’t ask,” and “You ask, and don’t receive, because you ask with wrong motives.” The second reason rules out not asking as the only explanation.",
+      "evidence": "You ask, and don’t receive, because you ask with wrong motives",
+      "sourceVerseId": 1697,
+      "supportingVerses": [
+        {
+          "reference": "James 4:2-3",
+          "text": "You lust, and don’t have. You murder and covet, and can’t obtain. You fight and make war. You don’t have, because you don’t ask. You ask, and don’t receive, because you ask with wrong motives, so that you may spend it on your pleasures."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-002",
+      "category": "Prayer",
+      "statement": "John says we can be confident God hears us when we ask according to his will, but he stops short of saying we can know we have what we asked.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "gods-will",
+        "hearing",
+        "assurance"
+      ],
+      "explanation": "1 John 5:14-15 goes further than the statement allows: “we know that we have the petitions which we have asked of him.” That knowing is exactly what John adds to the hearing.",
+      "evidence": "we know that we have the petitions which we have asked of him",
+      "sourceVerseId": 1700,
+      "supportingVerses": [
+        {
+          "reference": "1 John 5:14-15",
+          "text": "This is the boldness which we have toward him, that if we ask anything according to his will, he listens to us. And if we know that he listens to us, whatever we ask, we know that we have the petitions which we have asked of him."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-003",
+      "category": "Prayer",
+      "statement": "Hebrews 4:16 tells believers to draw near with boldness to the throne of grace, so that they may receive mercy and find grace for help in time of need.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "boldness",
+        "throne-of-grace",
+        "mercy"
+      ],
+      "explanation": "Hebrews 4:16 names both the manner — “draw near with boldness” — and the purpose: “that we may receive mercy and may find grace for help in time of need.” The throne is a throne of grace, which is why such boldness is invited.",
+      "evidence": "draw near with boldness to the throne of grace",
+      "sourceVerseId": 1695,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 4:16",
+          "text": "Let’s therefore draw near with boldness to the throne of grace, that we may receive mercy and may find grace for help in time of need."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-004",
+      "category": "Prayer",
+      "statement": "Luke 11:12 pictures a son asking for bread and a father refusing to give him a stone.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "fatherhood",
+        "gifts",
+        "egg"
+      ],
+      "explanation": "Luke 11:12 gives the picture as “Or if he asks for an egg, he won’t give him a scorpion, will he?” The verse names an egg and a scorpion, not bread and stone.",
+      "evidence": "he won’t give him a scorpion, will he?",
+      "sourceVerseId": 1687,
+      "supportingVerses": [
+        {
+          "reference": "Luke 11:12",
+          "text": "Or if he asks for an egg, he won’t give him a scorpion, will he?"
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-005",
+      "category": "Prayer",
+      "statement": "Mark 11:24 tells disciples to believe they will receive their request at some later time, rather than that they have received it.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "prayer",
+        "belief",
+        "receiving"
+      ],
+      "explanation": "Mark 11:24 says “believe that you have received them, and you shall have them.” The believing is present-tense — that you have received — not a hope that you will at some future point.",
+      "evidence": "believe that you have received them",
+      "sourceVerseId": 1684,
+      "supportingVerses": [
+        {
+          "reference": "Mark 11:24",
+          "text": "Therefore I tell you, all things whatever you pray and ask for, believe that you have received them, and you shall have them."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-006",
+      "category": "Prayer",
+      "statement": "Luke 11:9-10 gives the commands in continuous form — keep asking, keep seeking, keep knocking — each followed by its promise.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "asking",
+        "persistence",
+        "seeking"
+      ],
+      "explanation": "Luke 11:9-10 reads “keep asking, and it will be given you. Keep seeking, and you will find. Keep knocking, and it will be opened to you.” The repeated present-tense commands are the point the statement names.",
+      "evidence": "keep asking, and it will be given you",
+      "sourceVerseId": 1685,
+      "supportingVerses": [
+        {
+          "reference": "Luke 11:9-10",
+          "text": "I tell you, keep asking, and it will be given you. Keep seeking, and you will find. Keep knocking, and it will be opened to you. For everyone who asks receives. He who seeks finds. To him who knocks it will be opened."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-007",
+      "category": "Prayer",
+      "statement": "The petition in Matthew 6:13 asks God to lead his people into temptation and then to deliver them from the evil one.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "temptation",
+        "deliverance",
+        "prayer"
+      ],
+      "explanation": "Matthew 6:13 prays “Bring us not into temptation, but deliver us from the evil one.” The request is to be kept out of temptation, so the statement inverts what is being asked.",
+      "evidence": "Bring us not into temptation",
+      "sourceVerseId": 1376,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:13",
+          "text": "Bring us not into temptation, but deliver us from the evil one."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-008",
+      "category": "Prayer",
+      "statement": "Romans 8:27 says the Spirit intercedes for the saints according to the saints’ own wishes.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "intercession",
+        "saints",
+        "gods-will"
+      ],
+      "explanation": "Romans 8:27 says the intercession is made “for the saints according to God,” not according to the saints’ wishes. That is also why the one who searches the hearts knows the Spirit’s mind.",
+      "evidence": "he makes intercession for the saints according to God",
+      "sourceVerseId": 1375,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:27",
+          "text": "He who searches the hearts knows what is on the Spirit’s mind, because he makes intercession for the saints according to God."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-009",
+      "category": "Prayer",
+      "statement": "Matthew 21:22 states the promise in the widest terms: all things asked in prayer, believing, will be received.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "prayer",
+        "belief",
+        "receiving"
+      ],
+      "explanation": "Matthew 21:22 says, “All things, whatever you ask in prayer, believing, you will receive.” The scope is “all things,” the setting is prayer, and the asking is done believing.",
+      "evidence": "whatever you ask in prayer, believing, you will receive",
+      "sourceVerseId": 1683,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 21:22",
+          "text": "All things, whatever you ask in prayer, believing, you will receive."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-010",
+      "category": "Prayer",
+      "statement": "John says that if our hearts do not condemn us we have boldness toward God, and that we receive what we ask because we keep his commandments.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "boldness",
+        "commandments",
+        "confidence"
+      ],
+      "explanation": "1 John 3:21-22 links a heart that does not condemn us with boldness toward God, then gives the reason for answered prayer: “because we keep his commandments and do the things that are pleasing in his sight.”",
+      "evidence": "because we keep his commandments and do the things that are pleasing in his sight",
+      "sourceVerseId": 1699,
+      "supportingVerses": [
+        {
+          "reference": "1 John 3:21-22",
+          "text": "Beloved, if our hearts don’t condemn us, we have boldness toward God; so whatever we ask, we receive from him, because we keep his commandments and do the things that are pleasing in his sight."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-011",
+      "category": "Prayer",
+      "statement": "James presents God as grudging with wisdom, giving it sparingly and finding fault with those who ask.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "wisdom",
+        "generosity",
+        "asking"
+      ],
+      "explanation": "James 1:5-8 describes God as one “who gives to all liberally and without reproach, and it will be given to him.” Both the liberality and the absence of reproach contradict the statement.",
+      "evidence": "who gives to all liberally and without reproach",
+      "sourceVerseId": 1696,
+      "supportingVerses": [
+        {
+          "reference": "James 1:5-8",
+          "text": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him. But let him ask in faith, without any doubting, for he who doubts is like a wave of the sea, driven by the wind and tossed. For that man shouldn’t think that he will receive anything from the Lord. He is a double-minded man, unstable in all his ways."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-012",
+      "category": "Prayer",
+      "statement": "Jesus argues that if evil people know how to give good gifts to their children, the Father in heaven will much more give good things to those who ask him.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "fatherhood",
+        "good-gifts",
+        "asking"
+      ],
+      "explanation": "Matthew 7:11 reasons from the lesser to the greater: “If you then, being evil, know how to give good gifts to your children, how much more will your Father who is in heaven give good things to those who ask him!”",
+      "evidence": "how much more will your Father who is in heaven give good things to those who ask him",
+      "sourceVerseId": 1681,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 7:11",
+          "text": "If you then, being evil, know how to give good gifts to your children, how much more will your Father who is in heaven give good things to those who ask him!"
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-013",
+      "category": "Prayer",
+      "statement": "Jesus says he chose and appointed the disciples to go and bear fruit that remains, and that whatever they ask of the Father in his name he may give it to them.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "chosen",
+        "fruit",
+        "asking"
+      ],
+      "explanation": "John 15:16 says “You didn’t choose me, but I chose you and appointed you, that you should go and bear fruit, and that your fruit should remain,” then adds that whatever they ask of the Father in his name, he may give it to them.",
+      "evidence": "You didn’t choose me, but I chose you and appointed you",
+      "sourceVerseId": 1691,
+      "supportingVerses": [
+        {
+          "reference": "John 15:16",
+          "text": "You didn’t choose me, but I chose you and appointed you, that you should go and bear fruit, and that your fruit should remain; that whatever you will ask of the Father in my name, he may give it to you."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-014",
+      "category": "Prayer",
+      "statement": "Luke 11:13 leaves the Father’s gift general; the Holy Spirit is not named as the gift.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "holy-spirit",
+        "fatherhood",
+        "gift"
+      ],
+      "explanation": "Luke 11:13 climaxes with “how much more will your heavenly Father give the Holy Spirit to those who ask him?” The gift is named specifically as the Holy Spirit, not left as a general good thing.",
+      "evidence": "how much more will your heavenly Father give the Holy Spirit to those who ask him?",
+      "sourceVerseId": 1688,
+      "supportingVerses": [
+        {
+          "reference": "Luke 11:13",
+          "text": "If you then, being evil, know how to give good gifts to your children, how much more will your heavenly Father give the Holy Spirit to those who ask him?"
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-015",
+      "category": "Prayer",
+      "statement": "Matthew 7:9-10 poses two questions: would a father give his son a stone when he asks for bread, or a serpent when he asks for a fish?",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "fatherhood",
+        "gifts",
+        "bread"
+      ],
+      "explanation": "Matthew 7:9-10 asks exactly those two questions — “if his son asks him for bread, will give him a stone?” and “if he asks for a fish, who will give him a serpent?” The form of each question expects the answer no.",
+      "evidence": "if his son asks him for bread, will give him a stone?",
+      "sourceVerseId": 1680,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 7:9-10",
+          "text": "Or who is there among you who, if his son asks him for bread, will give him a stone? Or if he asks for a fish, who will give him a serpent?"
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-016",
+      "category": "Prayer",
+      "statement": "Jesus promises his presence where two or three gather in his name because they have first agreed on what to ask.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_cause",
+      "tags": [
+        "agreement",
+        "gathering",
+        "presence"
+      ],
+      "explanation": "Matthew 18:19-20 makes two distinct promises: agreement in asking, and presence “where two or three are gathered together in my name, there I am in the middle of them.” The presence is tied to gathering in his name, not made conditional on a prior agreement about a request.",
+      "evidence": "where two or three are gathered together in my name, there I am in the middle of them",
+      "sourceVerseId": 1682,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 18:19-20",
+          "text": "Again, assuredly I tell you, that if two of you will agree on earth concerning anything that they will ask, it will be done for them by my Father who is in heaven. For where two or three are gathered together in my name, there I am in the middle of them."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-017",
+      "category": "Prayer",
+      "statement": "Matthew 7:7-8 grounds its three commands in a universal claim: everyone who asks receives, he who seeks finds, and to him who knocks it will be opened.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "asking",
+        "seeking",
+        "knocking"
+      ],
+      "explanation": "Matthew 7:7-8 moves from the three commands to a ground that covers everyone: “For everyone who asks receives. He who seeks finds. To him who knocks it will be opened.” The promise is stated for “everyone,” not for a select group.",
+      "evidence": "For everyone who asks receives.",
+      "sourceVerseId": 1679,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 7:7-8",
+          "text": "Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you. For everyone who asks receives. He who seeks finds. To him who knocks it will be opened."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-018",
+      "category": "Prayer",
+      "statement": "Jesus says the disciples had already been asking the Father in his name up to that point.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "in-jesus-name",
+        "asking",
+        "joy"
+      ],
+      "explanation": "John 16:23-24 says the opposite: “Until now, you have asked nothing in my name.” The command to ask in his name comes after that observation, not before it.",
+      "evidence": "Until now, you have asked nothing in my name.",
+      "sourceVerseId": 1692,
+      "supportingVerses": [
+        {
+          "reference": "John 16:23-24",
+          "text": "In that day you will ask me no questions. Most certainly I tell you, whatever you may ask of the Father in my name, he will give it to you. Until now, you have asked nothing in my name. Ask, and you will receive, that your joy may be made full."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-019",
+      "category": "Prayer",
+      "statement": "John 15:7 makes the promise unconditional: whatever you desire will be done, whether or not his words remain in you.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "abiding",
+        "asking",
+        "condition"
+      ],
+      "explanation": "John 15:7 states the condition first — “If you remain in me, and my words remain in you” — and only then promises “you will ask whatever you desire, and it will be done for you.” The abiding belongs to the promise.",
+      "evidence": "If you remain in me, and my words remain in you",
+      "sourceVerseId": 1690,
+      "supportingVerses": [
+        {
+          "reference": "John 15:7",
+          "text": "If you remain in me, and my words remain in you, you will ask whatever you desire, and it will be done for you."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-020",
+      "category": "Prayer",
+      "statement": "Paul tells believers to make their requests known to God in everything, by prayer and petition with thanksgiving, and promises that God’s peace will guard their hearts and thoughts.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "peace",
+        "thanksgiving",
+        "guarding"
+      ],
+      "explanation": "Philippians 4:6-7 joins prayer and petition with thanksgiving, then promises that “the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.” Both halves of the statement are in the verse.",
+      "evidence": "by prayer and petition with thanksgiving, let your requests be made known to God",
+      "sourceVerseId": 1701,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 4:6-7",
+          "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-021",
+      "category": "Prayer",
+      "statement": "The Spirit intercedes for us with groanings that can be put into words.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "holy-spirit",
+        "intercession",
+        "weakness"
+      ],
+      "explanation": "Romans 8:26 says the Spirit makes intercession for us “with groanings which can’t be uttered” — beyond articulation. The statement reverses that, claiming the groanings can be spoken.",
+      "evidence": "with groanings which can’t be uttered",
+      "sourceVerseId": 1374,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:26",
+          "text": "In the same way, the Spirit also helps our weaknesses, for we don’t know how to pray as we ought. But the Spirit himself makes intercession for us with groanings which can’t be uttered."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-022",
+      "category": "Prayer",
+      "statement": "Luke 11:11 asks the fish-and-snake question in a form that expects the answer no.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "fatherhood",
+        "gifts",
+        "fish"
+      ],
+      "explanation": "Luke 11:11 reads, “Or if he asks for a fish, he won’t give him a snake instead of a fish, will he?” The negative question assumes the hearers will answer no, so the picture is of a father who would not make that swap.",
+      "evidence": "he won’t give him a snake instead of a fish, will he?",
+      "sourceVerseId": 1686,
+      "supportingVerses": [
+        {
+          "reference": "Luke 11:11",
+          "text": "Which of you fathers, if your son asks for bread, will give him a stone? Or if he asks for a fish, he won’t give him a snake instead of a fish, will he?"
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-023",
+      "category": "Prayer",
+      "statement": "Jesus promises to answer requests made in his name so that the disciples’ own reputation may grow.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "in-jesus-name",
+        "glory",
+        "purpose"
+      ],
+      "explanation": "John 14:13-14 gives the purpose as “that the Father may be glorified in the Son.” The aim of the answered request is the Father’s glory, not the disciples’ reputation.",
+      "evidence": "that the Father may be glorified in the Son",
+      "sourceVerseId": 1689,
+      "supportingVerses": [
+        {
+          "reference": "John 14:13-14",
+          "text": "Whatever you will ask in my name, I will do it, that the Father may be glorified in the Son. If you will ask anything in my name, I will do it."
+        }
+      ]
+    },
+    {
+      "id": "prayer-tf-024",
+      "category": "Prayer",
+      "statement": "James 5:15-16 ties the prayer of faith to healing, to the forgiveness of any sins the sick person has committed, and to mutual confession.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "righteous-prayer",
+        "healing",
+        "confession"
+      ],
+      "explanation": "James 5:15-16 says “the prayer of faith will heal him who is sick,” adds that if he has committed sins “he will be forgiven,” and tells believers to “confess your sins to one another and pray for one another, that you may be healed.” All three parts of the statement come from the verse.",
+      "evidence": "the prayer of faith will heal him who is sick",
+      "sourceVerseId": 1698,
+      "supportingVerses": [
+        {
+          "reference": "James 5:15-16",
+          "text": "and the prayer of faith will heal him who is sick, and the Lord will raise him up. If he has committed sins, he will be forgiven. Confess your sins to one another and pray for one another, that you may be healed. The insistent prayer of a righteous person is powerfully effective."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Wisdom",
+  "categoryKey": "wisdom",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Wisdom category (181 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 14,
+    "false": 16
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 18,
+    "hard": 6
+  },
+  "design": {
+    "goal": "Test comprehension of what the Wisdom verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [
+    "Removed 6 duplicate row(s) with the same reference and text."
+  ],
+  "questions": [
+    {
+      "id": "wisdom-tf-001",
+      "category": "Wisdom",
+      "statement": "Ecclesiastes 8:1 asks who is like the wise man, and says that his wisdom leaves the hardness of his face unchanged.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "wisdom",
+        "countenance",
+        "change"
+      ],
+      "explanation": "Ecclesiastes 8:1 says a man's wisdom makes his face shine and that \"the hardness of his face is changed.\" The statement reverses the second result.",
+      "evidence": "A man’s wisdom makes his face shine, and the hardness of his face is changed.",
+      "sourceVerseId": 122,
+      "supportingVerses": [
+        {
+          "reference": "Ecclesiastes 8:1",
+          "text": "Who is like the wise man? And who knows the interpretation of a thing? A man’s wisdom makes his face shine, and the hardness of his face is changed."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-002",
+      "category": "Wisdom",
+      "statement": "Proverbs 3:7 tells the reader to become wise in his own eyes, and adds that fearing Yahweh means departing from evil.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "humility",
+        "fear-of-god",
+        "evil"
+      ],
+      "explanation": "Proverbs 3:7 opens with a prohibition — \"Don't be wise in your own eyes\" — then adds, \"Fear Yahweh, and depart from evil.\" The statement turns the prohibition into an instruction.",
+      "evidence": "Don’t be wise in your own eyes.",
+      "sourceVerseId": 117,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 3:7",
+          "text": "Don’t be wise in your own eyes. Fear Yahweh, and depart from evil."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-003",
+      "category": "Wisdom",
+      "statement": "Ephesians 5:15-17 argues for careful, wise living because the days are evil, and sets understanding the Lord's will against being foolish.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "wisdom",
+        "time",
+        "gods-will"
+      ],
+      "explanation": "Ephesians 5:15-17 commands careful walking and \"redeeming the time, because the days are evil,\" then asks readers not to be foolish but to understand the Lord's will. Wise living is tied to how the days are used.",
+      "evidence": "redeeming the time, because the days are evil",
+      "sourceVerseId": 107,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 5:15-17",
+          "text": "Therefore watch carefully how you walk, not as unwise, but as wise, redeeming the time, because the days are evil. Therefore, don’t be foolish, but understand what the will of the Lord is."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-004",
+      "category": "Wisdom",
+      "statement": "Proverbs 24:3-6 says a house is built through wisdom, but that victory in war comes from keeping your own counsel.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "wisdom",
+        "counsel",
+        "war"
+      ],
+      "explanation": "Proverbs 24:3-6 moves from wisdom and understanding to strength and ends with \"by wise guidance you wage your war, and victory is in many advisors.\" The statement keeps the opening clause and reverses the closing one.",
+      "evidence": "victory is in many advisors",
+      "sourceVerseId": 133,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 24:3-6",
+          "text": "Through wisdom a house is built; by understanding it is established; by knowledge the rooms are filled with all rare and beautiful treasure. A wise man has great power. A knowledgeable man increases strength, for by wise guidance you wage your war, and victory is in many advisors."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-005",
+      "category": "Wisdom",
+      "statement": "Luke 21:15 promises a mouth and wisdom that some of a believer's adversaries will still be able to withstand.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "scope_shift",
+      "tags": [
+        "wisdom",
+        "opposition",
+        "promise"
+      ],
+      "explanation": "Luke 21:15 says the wisdom given will leave adversaries unable to \"withstand or to contradict.\" The statement narrows the promise by allowing some to withstand.",
+      "evidence": "all your adversaries will not be able to withstand or to contradict",
+      "sourceVerseId": 116,
+      "supportingVerses": [
+        {
+          "reference": "Luke 21:15",
+          "text": "for I will give you a mouth and wisdom which all your adversaries will not be able to withstand or to contradict."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-006",
+      "category": "Wisdom",
+      "statement": "Proverbs 17:10 says a rebuke enters deeper into a person who has understanding than a hundred lashes into a fool.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "rebuke",
+        "correction",
+        "understanding"
+      ],
+      "explanation": "Proverbs 17:10 contrasts how deeply correction lands: a rebuke reaches one who has understanding, while a hundred lashes would be spent on a fool. The statement keeps that comparison intact.",
+      "evidence": "than a hundred lashes into a fool",
+      "sourceVerseId": 165,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 17:10",
+          "text": "A rebuke enters deeper into one who has understandingthan a hundred lashes into a fool."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-007",
+      "category": "Wisdom",
+      "statement": "Proverbs 3:13-14 calls the man who finds wisdom happy and rates wisdom's profit above silver and her return above fine gold.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "wisdom",
+        "wealth",
+        "reward"
+      ],
+      "explanation": "Proverbs 3:13-14 pronounces the finder of wisdom happy, then compares her profit to silver and her return to fine gold — wisdom comes out ahead on both counts.",
+      "evidence": "For her good profit is better than getting silver, and her return is better than fine gold.",
+      "sourceVerseId": 104,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 3:13-14",
+          "text": "Happy is the man who finds wisdom, the man who gets understanding. For her good profit is better than getting silver, and her return is better than fine gold."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-008",
+      "category": "Wisdom",
+      "statement": "Ecclesiastes 7:12 allows that wisdom is a defense as money is, but credits money with preserving the life of the one who has it.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "wisdom",
+        "money",
+        "life"
+      ],
+      "explanation": "Ecclesiastes 7:12 makes the comparison — wisdom is a defense \"even as money is a defense\" — but the excellence it names is that \"wisdom preserves the life of him who has it.\" Swapping in money reverses the point.",
+      "evidence": "wisdom preserves the life of him who has it",
+      "sourceVerseId": 125,
+      "supportingVerses": [
+        {
+          "reference": "Ecclesiastes 7:12",
+          "text": "For wisdom is a defense, even as money is a defense; but the excellency of knowledge is that wisdom preserves the life of him who has it."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-009",
+      "category": "Wisdom",
+      "statement": "James 3:13 asks who is wise and understanding, and points to eloquent speech as the proof of a person's wisdom.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "wisdom",
+        "conduct",
+        "gentleness"
+      ],
+      "explanation": "James 3:13 answers its own question with conduct, not speech: the wise person shows it \"by his good conduct\" in gentleness of wisdom.",
+      "evidence": "Let him show by his good conduct",
+      "sourceVerseId": 124,
+      "supportingVerses": [
+        {
+          "reference": "James 3:13",
+          "text": "Who is wise and understanding among you? Let him show by his good conduct that his deeds are done in gentleness of wisdom."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-010",
+      "category": "Wisdom",
+      "statement": "Proverbs 4:6-7 promises that wisdom will preserve those who love her, and calls for getting understanding even at the cost of all one's possessions.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "wisdom",
+        "cost",
+        "preservation"
+      ],
+      "explanation": "Proverbs 4:6-7 says, \"Love her, and she will keep you,\" then presses the price: \"though it costs all your possessions, get understanding.\" Both the promise and the cost belong to the verse.",
+      "evidence": "though it costs all your possessions, get understanding",
+      "sourceVerseId": 123,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 4:6-7",
+          "text": "Don’t forsake her, and she will preserve you. Love her, and she will keep you. Wisdom is supreme. Get wisdom.Yes, though it costs all your possessions, get understanding."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-011",
+      "category": "Wisdom",
+      "statement": "Proverbs 14:8 says the folly of fools is to think about their way, and that the wisdom of the prudent is deceit.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "prudence",
+        "foolishness",
+        "deceit"
+      ],
+      "explanation": "Proverbs 14:8 assigns each quality to the right party: the prudent man's wisdom is to think about his way, while \"the folly of fools is deceit.\" The statement swaps the two.",
+      "evidence": "the folly of fools is deceit",
+      "sourceVerseId": 128,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 14:8",
+          "text": "The wisdom of the prudent is to think about his way, but the folly of fools is deceit."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-012",
+      "category": "Wisdom",
+      "statement": "Psalms 90:12 asks that we be taught to count our days so that we may live longer.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "mortality",
+        "wisdom",
+        "prayer"
+      ],
+      "explanation": "Psalms 90:12 gives the purpose as gaining \"a heart of wisdom,\" not adding years. Counting the days is the means; wisdom is the requested end.",
+      "evidence": "that we may gain a heart of wisdom",
+      "sourceVerseId": 121,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 90:12",
+          "text": "So teach us to count our days, that we may gain a heart of wisdom."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-013",
+      "category": "Wisdom",
+      "statement": "1 Corinthians 1:30 says Christ became wisdom from God for believers, and names righteousness, sanctification, and redemption alongside it.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "christ",
+        "wisdom",
+        "redemption"
+      ],
+      "explanation": "1 Corinthians 1:30 lists what Christ became for them: wisdom from God, righteousness, sanctification, and redemption. Wisdom is one link in a chain of gifts rather than a personal achievement.",
+      "evidence": "who was made to us wisdom from God, and righteousness and sanctification",
+      "sourceVerseId": 120,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 1:30",
+          "text": "Because of him, you are in Christ Jesus, who was made to us wisdom from God, and righteousness and sanctification, and redemption,"
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-014",
+      "category": "Wisdom",
+      "statement": "Romans 11:33 praises the depth of God's wisdom and knowledge, and says his judgments can be searched out by careful study.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "gods-wisdom",
+        "judgment",
+        "mystery"
+      ],
+      "explanation": "Romans 11:33 calls God's judgments \"unsearchable\" and his ways \"past tracing out.\" The statement affirms the praise but reverses the verdict on whether they can be searched out.",
+      "evidence": "How unsearchable are his judgments, and his ways past tracing out!",
+      "sourceVerseId": 136,
+      "supportingVerses": [
+        {
+          "reference": "Romans 11:33",
+          "text": "Oh the depth of the riches both of the wisdom and the knowledge of God! How unsearchable are his judgments, and his ways past tracing out!"
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-015",
+      "category": "Wisdom",
+      "statement": "Matthew 7:24 likens the person who hears these words and does them to a wise man who built his house on rock.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "hearing",
+        "obedience",
+        "foundation"
+      ],
+      "explanation": "Matthew 7:24 compares the hearer who acts to \"a wise man who built his house on a rock.\" The wisdom consists in doing what was heard, not merely hearing it.",
+      "evidence": "I will liken him to a wise man who built his house on a rock.",
+      "sourceVerseId": 131,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 7:24",
+          "text": "“Everyone therefore who hears these words of mine and does them, I will liken him to a wise man who built his house on a rock."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-016",
+      "category": "Wisdom",
+      "statement": "Colossians 2:8 warns that philosophy and vain deceit can rob you, and says that this teaching is according to the tradition of men and according to Christ.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "philosophy",
+        "tradition",
+        "deception"
+      ],
+      "explanation": "Colossians 2:8 warns against being robbed through philosophy and vain deceit that follow \"the tradition of men\" and \"the elemental spirits of the world,\" and it ends \"and not after Christ.\" The statement keeps the warning but reverses the last clause, making the teaching accord with Christ.",
+      "evidence": "and not after Christ",
+      "sourceVerseId": 129,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 2:8",
+          "text": "Be careful that you don’t let anyone rob you through his philosophy and vain deceit, after the tradition of men, after the elemental spirits of the world, and not after Christ."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-017",
+      "category": "Wisdom",
+      "statement": "Ephesians 1:17 prays for a spirit of wisdom and revelation in the knowledge of God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "prayer",
+        "wisdom",
+        "revelation"
+      ],
+      "explanation": "Ephesians 1:17 asks that God give \"a spirit of wisdom and revelation in the knowledge of him\" — wisdom here is tied to knowing God, not to general cleverness.",
+      "evidence": "a spirit of wisdom and revelation in the knowledge of him",
+      "sourceVerseId": 130,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 1:17",
+          "text": "that the God of our Lord Jesus Christ, the Father of glory, may give to you a spirit of wisdom and revelation in the knowledge of him"
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-018",
+      "category": "Wisdom",
+      "statement": "Colossians 3:16 has believers teaching and admonishing one another with psalms, hymns, and spiritual songs, sung with grace in the heart to the Lord.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "teaching",
+        "singing",
+        "church"
+      ],
+      "explanation": "Colossians 3:16 places mutual teaching and admonishing inside the congregation's singing — \"psalms, hymns, and spiritual songs, singing with grace in your heart to the Lord.\"",
+      "evidence": "teaching and admonishing one another with psalms, hymns, and spiritual songs",
+      "sourceVerseId": 110,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 3:16",
+          "text": "Let the word of Christ dwell in you richly; in all wisdom teaching and admonishing one another with psalms, hymns, and spiritual songs, singing with grace in your heart to the Lord."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-019",
+      "category": "Wisdom",
+      "statement": "Proverbs 11:2 links pride with shame, and says wisdom arrives together with a high opinion of oneself.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "pride",
+        "humility",
+        "wisdom"
+      ],
+      "explanation": "Proverbs 11:2 says \"with humility comes wisdom,\" pairing wisdom with lowliness rather than self-regard. The statement keeps the clause about pride and reverses the one about humility.",
+      "evidence": "with humility comes wisdom",
+      "sourceVerseId": 119,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 11:2",
+          "text": "When pride comes, then comes shame, but with humility comes wisdom."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-020",
+      "category": "Wisdom",
+      "statement": "Proverbs 15:33 says the fear of Yahweh teaches wisdom and that humility comes before honor.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "fear-of-god",
+        "humility",
+        "honor"
+      ],
+      "explanation": "Proverbs 15:33 joins instruction with order: the fear of Yahweh teaches wisdom, and \"before honor is humility.\" The verse states that sequence rather than reversing it.",
+      "evidence": "Before honor is humility.",
+      "sourceVerseId": 126,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 15:33",
+          "text": "The fear of Yahweh teaches wisdom. Before honor is humility."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-021",
+      "category": "Wisdom",
+      "statement": "Proverbs 19:20 urges listening to counsel and receiving instruction so that others will praise your learning.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "counsel",
+        "instruction",
+        "reputation"
+      ],
+      "explanation": "Proverbs 19:20 gives the purpose as being \"wise in your latter end\" — the instruction is aimed at a later harvest of wisdom, not at the praise of others.",
+      "evidence": "that you may be wise in your latter end",
+      "sourceVerseId": 106,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 19:20",
+          "text": "Listen to counsel and receive instruction, that you may be wise in your latter end."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-022",
+      "category": "Wisdom",
+      "statement": "Proverbs 1:7 calls the fear of Yahweh the beginning of knowledge, while the foolish are said to despise wisdom and instruction.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "contrast",
+      "tags": [
+        "fear-of-god",
+        "knowledge",
+        "foolishness"
+      ],
+      "explanation": "Proverbs 1:7 sets the fear of Yahweh as the starting point of knowledge and contrasts it with the foolish, who \"despise wisdom and instruction.\"",
+      "evidence": "the foolish despise wisdom and instruction",
+      "sourceVerseId": 105,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 1:7",
+          "text": "The fear of Yahweh is the beginning of knowledge, but the foolish despise wisdom and instruction."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-023",
+      "category": "Wisdom",
+      "statement": "Proverbs 2:6 says Yahweh gives wisdom, while knowledge and understanding come out of the mouth of the wise.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "misattribution",
+      "tags": [
+        "wisdom",
+        "source",
+        "knowledge"
+      ],
+      "explanation": "Proverbs 2:6 makes Yahweh the source of all three: he gives wisdom, and \"out of his mouth comes knowledge and understanding.\" The statement redirects that second clause to a human mouth.",
+      "evidence": "Out of his mouth comes knowledge and understanding.",
+      "sourceVerseId": 112,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 2:6",
+          "text": "For Yahweh gives wisdom. Out of his mouth comes knowledge and understanding."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-024",
+      "category": "Wisdom",
+      "statement": "James 3:17 describes the wisdom from above as pure and peaceful, and lists wealth and high standing among its good fruits.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "added_clause",
+      "tags": [
+        "wisdom-from-above",
+        "fruit",
+        "purity"
+      ],
+      "explanation": "James 3:17 names the fruits of the wisdom from above as mercy and good fruits, alongside purity, peace, gentleness, reasonableness, impartiality, and sincerity. Wealth and standing are never listed, so the added clause contradicts the verse.",
+      "evidence": "full of mercy and good fruits",
+      "sourceVerseId": 103,
+      "supportingVerses": [
+        {
+          "reference": "James 3:17",
+          "text": "But the wisdom that is from above is first pure, then peaceful, gentle, reasonable, full of mercy and good fruits, without partiality, and without hypocrisy."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-025",
+      "category": "Wisdom",
+      "statement": "Proverbs 18:15 says the discerning heart acquires knowledge and the ear of the wise keeps seeking it.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "knowledge",
+        "pursuit",
+        "discernment"
+      ],
+      "explanation": "Proverbs 18:15 pairs a discerning heart that gets knowledge with an ear that \"seeks knowledge.\" Both halves describe an active pursuit rather than a settled possession.",
+      "evidence": "The ear of the wise seeks knowledge.",
+      "sourceVerseId": 111,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 18:15",
+          "text": "The heart of the discerning gets knowledge. The ear of the wise seeks knowledge."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-026",
+      "category": "Wisdom",
+      "statement": "Proverbs 12:15 says a fool's way is right in his own eyes, and adds that the wise man also relies on his own judgment.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "added_clause",
+      "tags": [
+        "foolishness",
+        "counsel",
+        "self-assessment"
+      ],
+      "explanation": "Proverbs 12:15 contrasts the fool, whose way is right in his own eyes, with the wise man who \"listens to counsel.\" The statement keeps the first half but gives the wise man the fool's posture.",
+      "evidence": "he who is wise listens to counsel",
+      "sourceVerseId": 108,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 12:15",
+          "text": "The way of a fool is right in his own eyes, but he who is wise listens to counsel."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-027",
+      "category": "Wisdom",
+      "statement": "Proverbs 9:10 names the fear of Yahweh as the beginning of wisdom and the knowledge of the Holy One as understanding.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "fear-of-god",
+        "wisdom",
+        "knowledge"
+      ],
+      "explanation": "Proverbs 9:10 makes two parallel claims: the fear of Yahweh begins wisdom, and the knowledge of the Holy One is understanding.",
+      "evidence": "The knowledge of the Holy One is understanding.",
+      "sourceVerseId": 118,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 9:10",
+          "text": "The fear of Yahweh is the beginning of wisdom. The knowledge of the Holy One is understanding."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-028",
+      "category": "Wisdom",
+      "statement": "James 1:5 says God gives wisdom generously to those who ask, but first reproaches them for lacking it.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "prayer",
+        "wisdom",
+        "gods-generosity"
+      ],
+      "explanation": "James 1:5 says God \"gives to all liberally and without reproach\" — the giving carries no scolding for having asked. The statement replaces \"without reproach\" with a rebuke, which reverses the verse's point.",
+      "evidence": "gives to all liberally and without reproach",
+      "sourceVerseId": 102,
+      "supportingVerses": [
+        {
+          "reference": "James 1:5",
+          "text": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-029",
+      "category": "Wisdom",
+      "statement": "Proverbs 11:30 calls the fruit of the righteous a tree of life and says that the wise person wins souls.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "fruit",
+        "souls",
+        "life"
+      ],
+      "explanation": "Proverbs 11:30 uses two images: the righteous person's fruit is \"a tree of life,\" and \"He who is wise wins souls.\" Both claims are stated in the verse.",
+      "evidence": "He who is wise wins souls.",
+      "sourceVerseId": 156,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 11:30",
+          "text": "The fruit of the righteous is a tree of life. He who is wise wins souls."
+        }
+      ]
+    },
+    {
+      "id": "wisdom-tf-030",
+      "category": "Wisdom",
+      "statement": "Proverbs 17:27-28 credits the one who spares his words with knowledge, and observes that even a fool who keeps silent is counted wise.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "speech",
+        "silence",
+        "reputation"
+      ],
+      "explanation": "Proverbs 17:27-28 ties restraint in speech to knowledge and an even temper, then observes that silence can make even a fool look wise.",
+      "evidence": "Even a fool, when he keeps silent, is counted wise.",
+      "sourceVerseId": 114,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 17:27-28",
+          "text": "He who spares his words has knowledge. He who is even tempered is a man of understanding. Even a fool, when he keeps silent, is counted wise. When he shuts his lips, he is thought to be discerning."
+        }
+      ]
+    }
+  ]
+}

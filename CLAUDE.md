@@ -83,6 +83,7 @@ ssh root@109.123.227.158 "su - dcgame -c 'cd /var/www/dcgame.4you.tel && git pul
 - `src/client/Network.js` — Socket.IO client wrapper
 - `src/client/LocalNetwork.js` — Offline/local event emitter for solo missions
 - `src/client/QuizManager.js` — 5 quiz modes (firstLetter, missingWord, categoryMatch, trueFalse, cloze), weighted random selection via `quizSettings` sliders
+- `src/client/TrueFalseBank.js` — loads the comprehension True/False banks from `data/true-false/`; `QuizManager` prefers them for English and falls back to generated questions otherwise
 - `src/client/ReviewMode.js` — Verse review/study screen
 - `src/client/UILayout.js` — Centralized UI positioning constants
 - `src/client/OverlandRenderer.js` — Overland campaign map with chapter nodes (shield/heart/sword shapes), locked/unlocked/completed states

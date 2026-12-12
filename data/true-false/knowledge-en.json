@@ -1,0 +1,709 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Knowledge",
+  "categoryKey": "knowledge",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Knowledge category (96 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 7,
+    "medium": 19,
+    "hard": 4
+  },
+  "design": {
+    "goal": "Test comprehension of what the Knowledge verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [
+    "Removed 3 duplicate row(s) with the same reference and text."
+  ],
+  "questions": [
+    {
+      "id": "knowledge-tf-001",
+      "category": "Knowledge",
+      "statement": "The fear of the LORD is called the beginning of knowledge, while fools are said to despise wisdom and instruction.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "fear-of-god",
+        "wisdom",
+        "folly"
+      ],
+      "explanation": "Proverbs 1:7 makes fear of the LORD the starting point of knowledge and adds that \"the foolish despise wisdom and instruction,\" which is what the statement reports.",
+      "evidence": "the foolish despise wisdom and instruction",
+      "sourceVerseId": 201,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 1:7",
+          "text": "The fear of the LORD is the beginning of knowledge, but the foolish despise wisdom and instruction."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-002",
+      "category": "Knowledge",
+      "statement": "The verse says that money, rather than wisdom, is what preserves the life of its owner.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "wisdom",
+        "money",
+        "life"
+      ],
+      "explanation": "Ecclesiastes 7:12 calls both wisdom and money a defense, but the excellency of knowledge is that “wisdom preserves the life of him who has it.” Wisdom, not money, is what preserves life, so the statement assigns the benefit to the wrong thing.",
+      "evidence": "wisdom preserves the life of him who has it",
+      "sourceVerseId": 217,
+      "supportingVerses": [
+        {
+          "reference": "Ecclesiastes 7:12",
+          "text": "For wisdom is a defense, even as money is a defense; but the excellency of knowledge is that wisdom preserves the life of him who has it."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-003",
+      "category": "Knowledge",
+      "statement": "Christ Jesus is said to have been made to us wisdom from God, along with righteousness, sanctification, and redemption.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "christ",
+        "wisdom",
+        "redemption"
+      ],
+      "explanation": "1 Corinthians 1:30 names Christ as made to us \"wisdom from God, and righteousness and sanctification, and redemption,\" listing all four together.",
+      "evidence": "wisdom from God, and righteousness and sanctification, and redemption",
+      "sourceVerseId": 292,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 1:30",
+          "text": "Because of him, you are in Christ Jesus, who was made to us wisdom from God, and righteousness and sanctification, and redemption,"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-004",
+      "category": "Knowledge",
+      "statement": "James says the one who lacks wisdom should ask God, who gives sparingly and with reproach.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "prayer",
+        "wisdom",
+        "giving"
+      ],
+      "explanation": "James 1:5 sends the one who lacks wisdom to God, who gives \"to all liberally and without reproach.\" The statement swaps \"liberally\" for \"sparingly\" and \"without reproach\" for \"with reproach,\" reversing the character of God's giving.",
+      "evidence": "who gives to all liberally and without reproach",
+      "sourceVerseId": 214,
+      "supportingVerses": [
+        {
+          "reference": "James 1:5",
+          "text": "But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-005",
+      "category": "Knowledge",
+      "statement": "The psalmist asks to be taught to count our days so that we may gain long life instead of wisdom.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "prayer",
+        "wisdom",
+        "time"
+      ],
+      "explanation": "Psalms 90:12 gives the purpose as \"that we may gain a heart of wisdom,\" not a longer life. The statement substitutes a different goal for the one the verse names.",
+      "evidence": "that we may gain a heart of wisdom",
+      "sourceVerseId": 245,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 90:12",
+          "text": "So teach us to count our days, that we may gain a heart of wisdom."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-006",
+      "category": "Knowledge",
+      "statement": "Wisdom, knowledge, and understanding are each traced to Yahweh, with knowledge and understanding coming out of his mouth.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "source-of-wisdom",
+        "god",
+        "understanding"
+      ],
+      "explanation": "Proverbs 2:6 says Yahweh gives wisdom and that \"Out of his mouth comes knowledge and understanding,\" so all three are credited to him and to his speech.",
+      "evidence": "Out of his mouth comes knowledge and understanding",
+      "sourceVerseId": 210,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 2:6",
+          "text": "For Yahweh gives wisdom. Out of his mouth comes knowledge and understanding."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-007",
+      "category": "Knowledge",
+      "statement": "Even having all knowledge and mountain-removing faith leaves a person nothing if love is missing.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "love",
+        "knowledge",
+        "gifts"
+      ],
+      "explanation": "1 Corinthians 13:2 lists prophecy, all mysteries, all knowledge, and mountain-moving faith, then concludes that without love \"I am nothing.\" The conclusion follows from the verse's own argument.",
+      "evidence": "but don’t have love, I am nothing",
+      "sourceVerseId": 262,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 13:2",
+          "text": "If I have the gift of prophecy, and know all mysteries and all knowledge, and if I have all faith, so as to remove mountains, but don’t have love, I am nothing."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-008",
+      "category": "Knowledge",
+      "statement": "Understanding is called a fountain of life, while fools are said to be rewarded for their folly.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "understanding",
+        "folly",
+        "consequence"
+      ],
+      "explanation": "Proverbs 16:22 says the opposite about fools: \"the punishment of fools is their folly.\" Their folly is the punishment, not a reward.",
+      "evidence": "the punishment of fools is their folly",
+      "sourceVerseId": 285,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 16:22",
+          "text": "Understanding is a fountain of life to one who has it, but the punishment of fools is their folly."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-009",
+      "category": "Knowledge",
+      "statement": "The stated concern is that the man might also take from the tree of life, eat, and live forever.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "fall",
+        "tree-of-life",
+        "judgment"
+      ],
+      "explanation": "Genesis 3:22 gives exactly that fear as the reason for barring the man: \"lest he reach out his hand, and also take of the tree of life, and eat, and live forever.\"",
+      "evidence": "also take of the tree of life, and eat, and live forever",
+      "sourceVerseId": 225,
+      "supportingVerses": [
+        {
+          "reference": "Genesis 3:22",
+          "text": "Yahweh God said, “Behold, the man has become like one of us, knowing good and evil. Now, lest he reach out his hand, and also take of the tree of life, and eat, and live forever—”"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-010",
+      "category": "Knowledge",
+      "statement": "God's stated penalty for eating from the tree of the knowledge of good and evil was that the man would be driven out of the garden that same day.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "fall",
+        "obedience",
+        "death"
+      ],
+      "explanation": "Genesis 2:17 states the penalty as death: “in the day that you eat of it, you will surely die.” The statement substitutes being driven out of the garden for the death the verse actually names, so it is false.",
+      "evidence": "in the day that you eat of it, you will surely die",
+      "sourceVerseId": 223,
+      "supportingVerses": [
+        {
+          "reference": "Genesis 2:17",
+          "text": "but you shall not eat of the tree of the knowledge of good and evil; for in the day that you eat of it, you will surely die.”"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-011",
+      "category": "Knowledge",
+      "statement": "The verse credits human understanding with breaking up the depths, while the skies withhold their dew.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_cause",
+      "tags": [
+        "creation",
+        "knowledge-of-god"
+      ],
+      "explanation": "Proverbs 3:20 attributes the breaking up of the depths to his knowledge rather than to human understanding, and says the skies do \"drop down the dew\" instead of withholding it.",
+      "evidence": "the skies drop down the dew",
+      "sourceVerseId": 241,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 3:20",
+          "text": "By his knowledge, the depths were broken up, and the skies drop down the dew."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-012",
+      "category": "Knowledge",
+      "statement": "The approved workman, who does not need to be ashamed, is described as one who handles the Word of Truth properly.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "scripture",
+        "diligence",
+        "workman"
+      ],
+      "explanation": "2 Timothy 2:15 tells the reader to give diligence to be approved by God and describes that workman as “a workman who doesn’t need to be ashamed, properly handling the Word of Truth.” Being unashamed and handling the Word rightly belong to the same approved workman.",
+      "evidence": "properly handling the Word of Truth",
+      "sourceVerseId": 199,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 2:15",
+          "text": "Give diligence to present yourself approved by God, a workman who doesn’t need to be ashamed, properly handling the Word of Truth."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-013",
+      "category": "Knowledge",
+      "statement": "God says he desires sacrifice rather than mercy, and burnt offerings more than the knowledge of God.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "mercy",
+        "sacrifice",
+        "knowledge-of-god"
+      ],
+      "explanation": "Hosea 6:6 reverses that order: God desires \"mercy, and not sacrifice\" and the knowledge of God more than burnt offerings. The statement inverts the prophet's point.",
+      "evidence": "mercy, and not sacrifice",
+      "sourceVerseId": 218,
+      "supportingVerses": [
+        {
+          "reference": "Hosea 6:6",
+          "text": "For I desire mercy, and not sacrifice; and the knowledge of God more than burnt offerings."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-014",
+      "category": "Knowledge",
+      "statement": "The verse says that much wisdom brings joy rather than grief.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "wisdom",
+        "sorrow"
+      ],
+      "explanation": "Ecclesiastes 1:18 says the opposite: \"For in much wisdom is much grief.\" The statement replaces grief with joy.",
+      "evidence": "in much wisdom is much grief",
+      "sourceVerseId": 250,
+      "supportingVerses": [
+        {
+          "reference": "Ecclesiastes 1:18",
+          "text": "For in much wisdom is much grief"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-015",
+      "category": "Knowledge",
+      "statement": "The earth being full of the knowledge of Yahweh is compared to waters covering the sea.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "knowledge-of-god",
+        "creation",
+        "promise"
+      ],
+      "explanation": "Isaiah 11:9 uses that image directly: \"the earth will be full of the knowledge of Yahweh, as the waters cover the sea.\" The comparison is the verse's own.",
+      "evidence": "as the waters cover the sea",
+      "sourceVerseId": 236,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 11:9",
+          "text": "They will not hurt nor destroy in all my holy mountain; for the earth will be full of the knowledge of Yahweh, as the waters cover the sea."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-016",
+      "category": "Knowledge",
+      "statement": "The psalmist asks for good judgment and knowledge because he doubts God's commandments.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "prayer",
+        "commandments",
+        "trust"
+      ],
+      "explanation": "Psalms 119:66 grounds the request in belief rather than doubt: \"for I believe in your commandments.\" The stated cause is the opposite of the one the verse gives.",
+      "evidence": "for I believe in your commandments",
+      "sourceVerseId": 209,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 119:66",
+          "text": "Teach me good judgment and knowledge, for I believe in your commandments."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-017",
+      "category": "Knowledge",
+      "statement": "The proverb says that when pride comes, wisdom comes with it, while humility brings shame.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "pride",
+        "humility",
+        "wisdom"
+      ],
+      "explanation": "Proverbs 11:2 reverses those outcomes: \"When pride comes, then comes shame, but with humility comes wisdom.\" Pride pairs with shame and humility with wisdom.",
+      "evidence": "with humility comes wisdom",
+      "sourceVerseId": 239,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 11:2",
+          "text": "When pride comes, then comes shame, but with humility comes wisdom."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-018",
+      "category": "Knowledge",
+      "statement": "Getting wisdom is rated better than gold, and getting understanding is to be chosen rather than silver.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "wisdom",
+        "money",
+        "value"
+      ],
+      "explanation": "Proverbs 16:16 asks \"How much better it is to get wisdom than gold!\" and says getting understanding \"is to be chosen rather than silver,\" which the statement restates.",
+      "evidence": "How much better it is to get wisdom than gold",
+      "sourceVerseId": 248,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 16:16",
+          "text": "How much better it is to get wisdom than gold! Yes, to get understanding is to be chosen rather than silver."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-019",
+      "category": "Knowledge",
+      "statement": "Daniel is told to shut up the words and seal the book until the time of the end; he is also told that many will run back and forth and knowledge will be increased.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "prophecy",
+        "end-times",
+        "knowledge"
+      ],
+      "explanation": "Daniel 12:4 commands him to “shut up the words and seal the book, even to the time of the end,” and adds that many will run back and forth and “knowledge will be increased.” The statement keeps both halves of the verse without adding to them.",
+      "evidence": "shut up the words and seal the book",
+      "sourceVerseId": 228,
+      "supportingVerses": [
+        {
+          "reference": "Daniel 12:4",
+          "text": "But you, Daniel, shut up the words and seal the book, even to the time of the end. Many will run back and forth, and knowledge will be increased.”"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-020",
+      "category": "Knowledge",
+      "statement": "The verse says the knowledge of the Holy One is the beginning of wisdom, and the fear of Yahweh is understanding.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "fear-of-god",
+        "understanding",
+        "wisdom"
+      ],
+      "explanation": "Proverbs 9:10 assigns the labels the other way round: the fear of Yahweh is the beginning of wisdom, and \"The knowledge of the Holy One is understanding.\" The statement swaps the two definitions.",
+      "evidence": "The knowledge of the Holy One is understanding",
+      "sourceVerseId": 216,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 9:10",
+          "text": "The fear of Yahweh is the beginning of wisdom. The knowledge of the Holy One is understanding."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-021",
+      "category": "Knowledge",
+      "statement": "God's judgments are called unsearchable and his ways past tracing out.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "god",
+        "wisdom",
+        "mystery"
+      ],
+      "explanation": "Romans 11:33 exclaims over the depth of God's wisdom and knowledge, then says \"How unsearchable are his judgments, and his ways past tracing out!\"",
+      "evidence": "How unsearchable are his judgments, and his ways past tracing out",
+      "sourceVerseId": 243,
+      "supportingVerses": [
+        {
+          "reference": "Romans 11:33",
+          "text": "Oh the depth of the riches both of the wisdom and the knowledge of God! How unsearchable are his judgments, and his ways past tracing out!"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-022",
+      "category": "Knowledge",
+      "statement": "The verse says that knowledge builds up while love puffs up.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "knowledge",
+        "love",
+        "humility"
+      ],
+      "explanation": "1 Corinthians 8:1 has it the other way: \"Knowledge puffs up, but love builds up.\" The statement swaps the two effects.",
+      "evidence": "Knowledge puffs up, but love builds up",
+      "sourceVerseId": 227,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 8:1",
+          "text": "Now concerning things sacrificed to idols: We know that we all have knowledge. Knowledge puffs up, but love builds up."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-023",
+      "category": "Knowledge",
+      "statement": "In Hosea's charge, forgetting God's law is answered by God forgetting the people's children.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "obedience",
+        "judgment",
+        "generations"
+      ],
+      "explanation": "Hosea 4:6 ends with the matching consequence, \"Because you have forgotten your God’s law, I will also forget your children.\" The parents' forgetting of the law is answered by the forgetting of their children.",
+      "evidence": "I will also forget your children",
+      "sourceVerseId": 203,
+      "supportingVerses": [
+        {
+          "reference": "Hosea 4:6",
+          "text": "My people are destroyed for lack of knowledge. Because you have rejected knowledge, I will also reject you, that you may be no priest to me. Because you have forgotten your God’s law, I will also forget your children."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-024",
+      "category": "Knowledge",
+      "statement": "The wisdom from above is described as first peaceful, then pure, and as showing partiality.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "sequence",
+      "tags": [
+        "wisdom",
+        "purity",
+        "partiality"
+      ],
+      "explanation": "James 3:17 orders the traits differently, \"first pure, then peaceful,\" and closes \"without partiality, and without hypocrisy.\" Both the sequence and the final trait are changed.",
+      "evidence": "first pure, then peaceful",
+      "sourceVerseId": 226,
+      "supportingVerses": [
+        {
+          "reference": "James 3:17",
+          "text": "But the wisdom that is from above is first pure, then peaceful, gentle, reasonable, full of mercy and good fruits, without partiality, and without hypocrisy."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-025",
+      "category": "Knowledge",
+      "statement": "The wise man is the one who both hears these words and does them, and his house is built on a rock.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "obedience",
+        "wisdom",
+        "foundation"
+      ],
+      "explanation": "Matthew 7:24 makes doing as well as hearing the qualifier, \"who hears these words of mine and does them,\" and likens that person to a wise man who built his house on a rock.",
+      "evidence": "who hears these words of mine and does them",
+      "sourceVerseId": 270,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 7:24",
+          "text": "“Everyone therefore who hears these words of mine and does them, I will liken him to a wise man who built his house on a rock."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-026",
+      "category": "Knowledge",
+      "statement": "The word of wisdom is given to one person and the word of knowledge to another, both according to the same Spirit.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "spiritual-gifts",
+        "holy-spirit"
+      ],
+      "explanation": "1 Corinthians 12:8 distributes the two gifts to different people yet attributes both to \"the same Spirit,\" which is the claim the statement makes.",
+      "evidence": "to another the word of knowledge according to the same Spirit",
+      "sourceVerseId": 215,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 12:8",
+          "text": "For to one is given through the Spirit the word of wisdom, and to another the word of knowledge according to the same Spirit,"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-027",
+      "category": "Knowledge",
+      "statement": "The stated reason is that the people loved knowledge but were never taught the fear of Yahweh.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "folly",
+        "fear-of-god",
+        "judgment"
+      ],
+      "explanation": "Proverbs 1:29 gives the opposite reason: “because they hated knowledge, and didn’t choose the fear of Yahweh.” They hated knowledge and refused to choose the fear of Yahweh, so the stated reason is reversed.",
+      "evidence": "because they hated knowledge",
+      "sourceVerseId": 221,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 1:29",
+          "text": "because they hated knowledge, and didn’t choose the fear of Yahweh."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-028",
+      "category": "Knowledge",
+      "statement": "The proverb says that although the discerning heart gets knowledge, the ear of the wise has no need to go on seeking it.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "wisdom",
+        "learning",
+        "seeking"
+      ],
+      "explanation": "Proverbs 18:15 pairs the two clauses: “The heart of the discerning gets knowledge. The ear of the wise seeks knowledge.” Seeking knowledge is exactly what the wise ear does, so the claim that it need not seek is the reverse of the verse.",
+      "evidence": "The ear of the wise seeks knowledge",
+      "sourceVerseId": 200,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 18:15",
+          "text": "The heart of the discerning gets knowledge. The ear of the wise seeks knowledge."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-029",
+      "category": "Knowledge",
+      "statement": "Loving correction is paired with loving knowledge, and the one who hates reproof is called stupid.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "correction",
+        "reproof",
+        "teachable"
+      ],
+      "explanation": "Proverbs 12:1 pairs love of correction with love of knowledge and labels the hater of reproof \"stupid,\" exactly as the statement says.",
+      "evidence": "Whoever loves correction loves knowledge",
+      "sourceVerseId": 208,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 12:1",
+          "text": "Whoever loves correction loves knowledge,but he who hates reproof is stupid."
+        }
+      ]
+    },
+    {
+      "id": "knowledge-tf-030",
+      "category": "Knowledge",
+      "statement": "John 8:32 puts knowing the truth before being made free.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "sequence",
+      "tags": [
+        "truth",
+        "freedom"
+      ],
+      "explanation": "John 8:32 runs “You will know the truth, and the truth will make you free” — knowing the truth comes first, and freedom follows from it. The statement preserves that order.",
+      "evidence": "the truth will make you free",
+      "sourceVerseId": 238,
+      "supportingVerses": [
+        {
+          "reference": "John 8:32",
+          "text": "You will know the truth, and the truth will make you free.”"
+        }
+      ]
+    }
+  ]
+}

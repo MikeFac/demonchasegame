@@ -1,0 +1,708 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Faith",
+  "categoryKey": "faith",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Faith category (96 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 8,
+    "medium": 17,
+    "hard": 5
+  },
+  "design": {
+    "goal": "Test comprehension of what the Faith verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives."
+    }
+  },
+  "dataQualityNotes": [
+    "Id 67 is labelled \"Mark 11:22\" but its text is Romans 1:16 — it was not used.",
+    "Deuteronomy 31:6 appears in both Courage and Faith (Id 1644); not used here.",
+    "James 2:24 is duplicated as Ids 19 and 24; this bank cites Id 19.",
+    "Some records duplicate the same reference with different Ids (e.g. Hebrews 11:6 as 1643 and 29)."
+  ],
+  "questions": [
+    {
+      "id": "faith-tf-001",
+      "category": "Faith",
+      "statement": "Faith comes by hearing religious traditions.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "source-of-faith",
+        "hearing",
+        "word-of-god"
+      ],
+      "explanation": "Romans 10:17 says faith comes \"by hearing, and hearing by the word of God.\" Replacing \"the word of God\" with \"traditions\" changes the source that Scripture names.",
+      "evidence": "hearing by the word of God",
+      "sourceVerseId": 1642,
+      "supportingVerses": [
+        {
+          "reference": "Romans 10:17",
+          "text": "So faith comes by hearing, and hearing by the word of God."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-002",
+      "category": "Faith",
+      "statement": "Biblical faith, as Hebrews 11:1 defines it, is confidence about things that are hoped for but not yet seen.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "definition-of-faith",
+        "hope",
+        "unseen"
+      ],
+      "explanation": "Hebrews 11:1 calls faith \"assurance of things hoped for, proof of things not seen\" — confidence directed at what is hoped for and not yet visible.",
+      "evidence": "assurance of things hoped for, proof of things not seen",
+      "sourceVerseId": 1649,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 11:1",
+          "text": "Now faith is assurance of things hoped for, proof of things not seen."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-003",
+      "category": "Faith",
+      "statement": "Ephesians 2:8-9 presents salvation as a gift of God received through faith, but also says works are the basis of that gift.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "grace",
+        "works",
+        "salvation"
+      ],
+      "explanation": "Paul says salvation is \"the gift of God, not of works, that no one would boast.\" Works are explicitly excluded as the basis, so the added clause contradicts the verse.",
+      "evidence": "not of works, that no one would boast",
+      "sourceVerseId": 1646,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 2:8-9",
+          "text": "for by grace you have been saved through faith, and that not of yourselves; it is the gift of God, not of works, that no one would boast."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-004",
+      "category": "Faith",
+      "statement": "Hebrews 12:2 calls Jesus both the author and the perfecter of faith, and says he endured the cross for the joy set before him.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "jesus",
+        "endurance",
+        "cross"
+      ],
+      "explanation": "The verse calls Jesus \"the author and perfecter of faith, who for the joy that was set before him endured the cross.\" Both titles and the motive are stated.",
+      "evidence": "the author and perfecter of faith, who for the joy that was set before him endured the cross",
+      "sourceVerseId": 50,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 12:2",
+          "text": "looking to Jesus, the author and perfecter of faith, who for the joy that was set before him endured the cross, despising its shame, and has sat down at the right hand of the throne of God."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-005",
+      "category": "Faith",
+      "statement": "Hebrews 11:6 says faith only requires believing that God exists; it says nothing about expecting him to reward those who seek him.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "pleasing-god",
+        "seeking-god",
+        "reward"
+      ],
+      "explanation": "The verse gives two things: the one who comes to God must believe \"that he exists, and that he is a rewarder of those who seek him.\" Believing in God's existence alone is incomplete.",
+      "evidence": "must believe that he exists, and that he is a rewarder of those who seek him",
+      "sourceVerseId": 1643,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 11:6",
+          "text": "Without faith it is impossible to be well pleasing to him, for he who comes to God must believe that he exists, and that he is a rewarder of those who seek him."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-006",
+      "category": "Faith",
+      "statement": "James points to the demons' belief that God is one as evidence that correct belief by itself is not the same as living, saving faith.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "faith-and-works",
+        "demons",
+        "belief"
+      ],
+      "explanation": "James says the demons \"also believe— and shudder,\" yet they are obviously not saved. He cites their orthodox belief to show that mental agreement without a changed life is not the faith he is describing (see 2:14-17).",
+      "evidence": "The demons also believe— and shudder",
+      "sourceVerseId": 1652,
+      "supportingVerses": [
+        {
+          "reference": "James 2:19",
+          "text": "You believe that God is one. You do well. The demons also believe— and shudder."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-007",
+      "category": "Faith",
+      "statement": "James 2:24 concludes that a person is justified by faith alone, apart from works.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "scope_shift",
+      "tags": [
+        "faith-and-works",
+        "justification"
+      ],
+      "explanation": "James writes \"by works a man is justified, and not only by faith.\" \"Not only\" affirms faith but denies that faith is alone; the statement turns his point into its opposite. James is not teaching salvation by works apart from faith (2:17-18), but he rejects a faith that produces nothing.",
+      "evidence": "by works a man is justified, and not only by faith",
+      "sourceVerseId": 19,
+      "supportingVerses": [
+        {
+          "reference": "James 2:24",
+          "text": "You see then that by works a man is justified, and not only by faith."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-008",
+      "category": "Faith",
+      "statement": "Ephesians 6:16 pictures faith as a shield that can quench all the fiery darts of the evil one.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "armor-of-god",
+        "spiritual-warfare"
+      ],
+      "explanation": "Paul describes \"the shield of faith, with which you will be able to quench all the fiery darts of the evil one.\"",
+      "evidence": "the shield of faith, with which you will be able to quench all the fiery darts of the evil one",
+      "sourceVerseId": 40,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 6:16",
+          "text": "above all, taking up the shield of faith, with which you will be able to quench all the fiery darts of the evil one."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-009",
+      "category": "Faith",
+      "statement": "Jesus said that faith like a grain of mustard seed is too small to uproot a sycamore tree.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "mustard-seed",
+        "mountain-moving",
+        "faith-size"
+      ],
+      "explanation": "Jesus says that even faith like a mustard seed would tell the sycamore, \"Be uprooted and be planted in the sea,\" and it would obey. The point is that even tiny faith is sufficient — not too small.",
+      "evidence": "If you had faith like a grain of mustard seed, you would tell this sycamore tree",
+      "sourceVerseId": 86,
+      "supportingVerses": [
+        {
+          "reference": "Luke 17:6",
+          "text": "The Lord said, “If you had faith like a grain of mustard seed, you would tell this sycamore tree, ‘Be uprooted and be planted in the sea,’ and it would obey you."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-010",
+      "category": "Faith",
+      "statement": "Romans 10:9 teaches that inward belief alone saves, so confessing Jesus as Lord with the mouth is optional.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "confession",
+        "belief",
+        "salvation"
+      ],
+      "explanation": "Romans 10:9 names both confessing with the mouth that Jesus is Lord and believing in the heart that God raised him. Confession is part of what the verse states, not an optional extra.",
+      "evidence": "if you will confess with your mouth that Jesus is Lord and believe in your heart that God raised him from the dead",
+      "sourceVerseId": 36,
+      "supportingVerses": [
+        {
+          "reference": "Romans 10:9",
+          "text": "that if you will confess with your mouth that Jesus is Lord and believe in your heart that God raised him from the dead, you will be saved."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-011",
+      "category": "Faith",
+      "statement": "Romans 5:1 says that being justified by faith gives us peace with God through our Lord Jesus Christ.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "justification",
+        "peace",
+        "jesus"
+      ],
+      "explanation": "The verse says, \"Being therefore justified by faith, we have peace with God through our Lord Jesus Christ.\"",
+      "evidence": "Being therefore justified by faith, we have peace with God through our Lord Jesus Christ",
+      "sourceVerseId": 77,
+      "supportingVerses": [
+        {
+          "reference": "Romans 5:1",
+          "text": "Being therefore justified by faith, we have peace with God through our Lord Jesus Christ;"
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-012",
+      "category": "Faith",
+      "statement": "2 Corinthians 5:7 says believers walk by sight, not by faith.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "sight-vs-faith",
+        "walk"
+      ],
+      "explanation": "Paul writes, \"we walk by faith, not by sight.\" The statement reverses the contrast.",
+      "evidence": "we walk by faith, not by sight",
+      "sourceVerseId": 1650,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 5:7",
+          "text": "for we walk by faith, not by sight."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-013",
+      "category": "Faith",
+      "statement": "1 Corinthians 13:2 says that having faith enough to remove mountains is worthless without love.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "love",
+        "mountain-moving",
+        "spiritual-gifts"
+      ],
+      "explanation": "Paul says, \"if I have all faith, so as to remove mountains, but don't have love, I am nothing.\" Even extraordinary faith counts for nothing without love.",
+      "evidence": "if I have all faith, so as to remove mountains, but don’t have love, I am nothing",
+      "sourceVerseId": 52,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 13:2",
+          "text": "If I have the gift of prophecy, and know all mysteries and all knowledge, and if I have all faith, so as to remove mountains, but don’t have love, I am nothing."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-014",
+      "category": "Faith",
+      "statement": "Hebrews 11:11 says Sarah received power to conceive because she was still young and strong.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "sarah",
+        "promise",
+        "faithfulness-of-god"
+      ],
+      "explanation": "Sarah bore a child \"when she was past age,\" and the reason given is that \"she counted him faithful who had promised\" — not her youth or strength.",
+      "evidence": "when she was past age, since she counted him faithful who had promised",
+      "sourceVerseId": 59,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 11:11",
+          "text": "By faith even Sarah herself received power to conceive, and she bore a child when she was past age, since she counted him faithful who had promised."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-015",
+      "category": "Faith",
+      "statement": "Hebrews 11:7 says Noah acted by faith when he was warned about things not yet seen, and built a ship to save his household.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "noah",
+        "obedience",
+        "warning"
+      ],
+      "explanation": "Noah, \"being warned about things not yet seen,\" prepared a ship \"by faith\" for \"the saving of his house.\"",
+      "evidence": "By faith Noah, being warned about things not yet seen, moved with godly fear, prepared a ship for the saving of his house",
+      "sourceVerseId": 47,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 11:7",
+          "text": "By faith Noah, being warned about things not yet seen, moved with godly fear, prepared a ship for the saving of his house, through which he condemned the world and became heir of the righteousness which is according to faith."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-016",
+      "category": "Faith",
+      "statement": "Paul tells the Romans to welcome the person who is weak in faith so that they can debate disputed opinions with him.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "weak-faith",
+        "welcome",
+        "disputable-matters"
+      ],
+      "explanation": "Paul says to accept the weak in faith \"but not for disputes over opinions.\" The welcome is not meant to become an argument about disputable matters — the purpose clause rules that out.",
+      "evidence": "accept one who is weak in faith, but not for disputes over opinions",
+      "sourceVerseId": 54,
+      "supportingVerses": [
+        {
+          "reference": "Romans 14:1",
+          "text": "Now accept one who is weak in faith, but not for disputes over opinions."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-017",
+      "category": "Faith",
+      "statement": "James 1:6 tells believers to ask in faith without doubting, and compares the doubter to a wave of the sea driven by the wind.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "prayer",
+        "doubt",
+        "asking"
+      ],
+      "explanation": "James says to ask \"in faith, without any doubting,\" and pictures the doubter as \"a wave of the sea, driven by the wind and tossed.\"",
+      "evidence": "let him ask in faith, without any doubting, for he who doubts is like a wave of the sea, driven by the wind and tossed",
+      "sourceVerseId": 21,
+      "supportingVerses": [
+        {
+          "reference": "James 1:6",
+          "text": "But let him ask in faith, without any doubting, for he who doubts is like a wave of the sea, driven by the wind and tossed."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-018",
+      "category": "Faith",
+      "statement": "In Mark 9, the father who cried \"I believe\" claimed that his faith had completely removed his unbelief.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_claim",
+      "tags": [
+        "doubt",
+        "honest-faith",
+        "jesus"
+      ],
+      "explanation": "The father said, \"I believe. Help my unbelief!\" He did not claim unbelief was gone; he brought his mixed faith to Jesus and asked for help.",
+      "evidence": "I believe. Help my unbelief!",
+      "sourceVerseId": 83,
+      "supportingVerses": [
+        {
+          "reference": "Mark 9:24",
+          "text": "Immediately the father of the child cried out with tears, “I believe. Help my unbelief!”"
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-019",
+      "category": "Faith",
+      "statement": "Jesus said that whoever tells a mountain to be cast into the sea, without doubting in his heart but believing what he says will happen, will have what he says.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "mountain-moving",
+        "doubt",
+        "prayer"
+      ],
+      "explanation": "The verse says whoever speaks to the mountain and \"doesn't doubt in his heart, but believes that what he says is happening... shall have whatever he says.\"",
+      "evidence": "doesn’t doubt in his heart, but believes that what he says is happening, he shall have whatever he says",
+      "sourceVerseId": 1656,
+      "supportingVerses": [
+        {
+          "reference": "Mark 11:23",
+          "text": "For most certainly I tell you, whoever may tell this mountain, ‘Be taken up and cast into the sea,’ and doesn’t doubt in his heart, but believes that what he says is happening, he shall have whatever he says."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-020",
+      "category": "Faith",
+      "statement": "1 Peter 1:7 compares the testing of faith to gold refined by fire, and calls faith more precious than gold that perishes.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "trials",
+        "refinement",
+        "eternal-reward"
+      ],
+      "explanation": "Peter says the proof of faith is \"more precious than gold that perishes, even though it is tested by fire,\" and results in praise, glory, and honor at Christ's revelation.",
+      "evidence": "more precious than gold that perishes, even though it is tested by fire",
+      "sourceVerseId": 64,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 1:7",
+          "text": "that the proof of your faith, which is more precious than gold that perishes, even though it is tested by fire, may be found to result in praise, glory, and honor at the revelation of Jesus Christ—"
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-021",
+      "category": "Faith",
+      "statement": "Paul says a person is justified by the works of the law rather than through faith in Jesus Christ.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "justification",
+        "works-of-law",
+        "faith-in-christ"
+      ],
+      "explanation": "Galatians 2:16 says a man is \"not justified by the works of the law but through faith in Jesus Christ.\" The statement reverses the contrast and makes works the basis.",
+      "evidence": "not justified by the works of the law but through faith in Jesus Christ",
+      "sourceVerseId": 38,
+      "supportingVerses": [
+        {
+          "reference": "Galatians 2:16",
+          "text": "yet knowing that a man is not justified by the works of the law but through faith in Jesus Christ, even we believed in Christ Jesus, that we might be justified by faith in Christ and not by the works of the law, because no flesh will be justified by the works of the law."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-022",
+      "category": "Faith",
+      "statement": "John says the victory that has overcome the world is our faith.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "victory",
+        "world",
+        "overcoming"
+      ],
+      "explanation": "1 John 5:4 says, \"This is the victory that has overcome the world: your faith.\" Faith is named as the victory.",
+      "evidence": "This is the victory that has overcome the world: your faith",
+      "sourceVerseId": 27,
+      "supportingVerses": [
+        {
+          "reference": "1 John 5:4",
+          "text": "For whatever is born of God overcomes the world. This is the victory that has overcome the world: your faith."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-023",
+      "category": "Faith",
+      "statement": "Proverbs 3:5-6 promises that acknowledging Yahweh in all our ways will make our paths straight.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "trust",
+        "guidance",
+        "paths"
+      ],
+      "explanation": "Proverbs 3:6 says, \"In all your ways acknowledge him, and he will make your paths straight.\" The promise is attached to wholehearted trust and acknowledgment, not to leaning on our own understanding.",
+      "evidence": "In all your ways acknowledge him, and he will make your paths straight",
+      "sourceVerseId": 1648,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 3:5-6",
+          "text": "Trust in Yahweh with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-024",
+      "category": "Faith",
+      "statement": "Paul wanted the Corinthians' faith to rest on human wisdom rather than on God's power.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "wisdom",
+        "power-of-god",
+        "foundation"
+      ],
+      "explanation": "Paul says his aim was that their faith \"wouldn’t stand in the wisdom of men, but in the power of God.\" The statement reverses the two foundations.",
+      "evidence": "your faith wouldn’t stand in the wisdom of men, but in the power of God",
+      "sourceVerseId": 101,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 2:5",
+          "text": "that your faith wouldn’t stand in the wisdom of men, but in the power of God."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-025",
+      "category": "Faith",
+      "statement": "Paul lists faith among the fruit of the Spirit.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "fruit-of-the-spirit",
+        "faith"
+      ],
+      "explanation": "Galatians 5:22 lists \"love, joy, peace, patience, kindness, goodness, faith\" as the fruit of the Spirit. Faith is included in this translation.",
+      "evidence": "the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith",
+      "sourceVerseId": 71,
+      "supportingVerses": [
+        {
+          "reference": "Galatians 5:22",
+          "text": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith,"
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-026",
+      "category": "Faith",
+      "statement": "In Mark 10, Jesus told the man whose sight was restored that his own works had made him well.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "healing",
+        "sight",
+        "faith"
+      ],
+      "explanation": "Jesus says, \"Your faith has made you well,\" and immediately the man received his sight. The statement swaps faith for works.",
+      "evidence": "Your faith has made you well",
+      "sourceVerseId": 30,
+      "supportingVerses": [
+        {
+          "reference": "Mark 10:52",
+          "text": "Jesus said to him,“Go your way. Your faith has made you well.” Immediately he received his sight and followed Jesus on the way."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-027",
+      "category": "Faith",
+      "statement": "Hebrews 10:38 says the righteous will live by faith, but if he shrinks back, God takes pleasure in him.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "perseverance",
+        "shrinking-back",
+        "faith"
+      ],
+      "explanation": "Hebrews 10:38 says, \"But the righteous one will live by faith. If he shrinks back, my soul has no pleasure in him.\" The statement reverses the second clause.",
+      "evidence": "If he shrinks back, my soul has no pleasure in him",
+      "sourceVerseId": 81,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 10:38",
+          "text": "But the righteous one will live by faith. If he shrinks back, my soul has no pleasure in him.”"
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-028",
+      "category": "Faith",
+      "statement": "Romans 4:20-21 says the one who looked to God's promise did not waver through unbelief, but grew strong through faith and gave glory to God.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "detail",
+      "tags": [
+        "promise",
+        "assurance",
+        "glory-to-god"
+      ],
+      "explanation": "The verse says he \"didn’t waver through unbelief, but grew strong through faith, giving glory to God,\" being fully assured that God was able to perform what he promised.",
+      "evidence": "he didn’t waver through unbelief, but grew strong through faith, giving glory to God",
+      "sourceVerseId": 66,
+      "supportingVerses": [
+        {
+          "reference": "Romans 4:20-21",
+          "text": "Yet, looking to the promise of God, he didn’t waver through unbelief, but grew strong through faith, giving glory to God, and being fully assured that what he had promised, he was also able to perform."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-029",
+      "category": "Faith",
+      "statement": "Peter says that although believers do not see Jesus, they believe in him and rejoice with joy that is unspeakable and full of glory.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "unseen",
+        "love",
+        "joy"
+      ],
+      "explanation": "1 Peter 1:8 says, \"though now you don’t see him, yet believing, you rejoice greatly with joy that is unspeakable and full of glory.\" The paradox of loving and believing the unseen is the point.",
+      "evidence": "though now you don’t see him, yet believing, you rejoice greatly with joy that is unspeakable and full of glory",
+      "sourceVerseId": 63,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 1:8-9",
+          "text": "whom, not having known, you love. In him, though now you don’t see him, yet believing, you rejoice greatly with joy that is unspeakable and full of glory, receiving the result of your faith, the salvation of your souls."
+        }
+      ]
+    },
+    {
+      "id": "faith-tf-030",
+      "category": "Faith",
+      "statement": "In John 11, Jesus said that seeing God's glory did not depend on believing.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "belief",
+        "glory",
+        "signs"
+      ],
+      "explanation": "Jesus says, \"Didn’t I tell you that if you believed, you would see God’s glory?\" Seeing glory is tied to believing, so the statement inverts the condition.",
+      "evidence": "if you believed, you would see God’s glory",
+      "sourceVerseId": 62,
+      "supportingVerses": [
+        {
+          "reference": "John 11:40",
+          "text": "Jesus said to her,“Didn’t I tell you that if you believed, you would see God’s glory?”"
+        }
+      ]
+    }
+  ],
+  "targetQuestions": 30
+}

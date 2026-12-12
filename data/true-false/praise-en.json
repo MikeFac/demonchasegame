@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Praise",
+  "categoryKey": "praise",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Praise category (97 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 19,
+    "hard": 5
+  },
+  "design": {
+    "goal": "Test comprehension of what the Praise verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [
+    "Removed 1 duplicate row(s) with the same reference and text."
+  ],
+  "questions": [
+    {
+      "id": "praise-tf-001",
+      "category": "Praise",
+      "statement": "The speaker calls Yahweh worthy to be praised but expects that calling on him will not deliver him from his enemies.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "deliverance",
+        "enemies",
+        "calling-on-god"
+      ],
+      "explanation": "2 Samuel 22:4 joins the call to the worthy God with the expectation \"So shall I be saved from my enemies.\" The statement denies the deliverance the verse expects.",
+      "evidence": "So shall I be saved from my enemies",
+      "sourceVerseId": 1321,
+      "supportingVerses": [
+        {
+          "reference": "2 Samuel 22:4",
+          "text": "I call on Yahweh, who is worthy to be praised; So shall I be saved from my enemies."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-002",
+      "category": "Praise",
+      "statement": "All lands are told to shout for joy to Yahweh, but to come into his presence with mourning.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "joy",
+        "singing",
+        "worship"
+      ],
+      "explanation": "Psalms 100:1-2 summons all lands to shout for joy and then says, \"Come before his presence with singing.\" Mourning is the opposite of the singing the verse commands.",
+      "evidence": "Come before his presence with singing",
+      "sourceVerseId": 1277,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 100:1-2",
+          "text": "Shout for joy to Yahweh, all you lands!nServe Yahweh with gladness. Come before his presence with singing."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-003",
+      "category": "Praise",
+      "statement": "Trusting God and praising his word are joined with a refusal to fear what flesh can do.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "trust",
+        "fear",
+        "word"
+      ],
+      "explanation": "Psalms 56:4 says, \"In God, I praise his word. In God, I put my trust. I will not be afraid. What can flesh do to me?\" Praise, trust, and the refusal to fear are linked.",
+      "evidence": "In God, I put my trust. I will not be afraid. What can flesh do to me?",
+      "sourceVerseId": 1365,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 56:4",
+          "text": "In God, I praise his word. In God, I put my trust. I will not be afraid. What can flesh do to me?"
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-004",
+      "category": "Praise",
+      "statement": "God is holy and dwells apart from the praises of Israel.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "holiness",
+        "inhabited-praise"
+      ],
+      "explanation": "Psalms 22:3 addresses God as holy and as the one who inhabits the praises of Israel; the verse places God in Israel's praise, not apart from it.",
+      "evidence": "you who inhabit the praises of Israel",
+      "sourceVerseId": 1339,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 22:3",
+          "text": "But you are holy, you who inhabit the praises of Israel."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-005",
+      "category": "Praise",
+      "statement": "The speaker calls Yah his strength, song, and salvation, and pledges to praise and exalt him as his God and his father's God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "strength",
+        "salvation",
+        "song"
+      ],
+      "explanation": "Exodus 15:2 says, \"Yah is my strength and song. He has become my salvation. This is my God, and I will praise him; my father’s God, and I will exalt him.\" The statement follows the verse's own sequence.",
+      "evidence": "This is my God, and I will praise him; my father’s God, and I will exalt him.",
+      "sourceVerseId": 1312,
+      "supportingVerses": [
+        {
+          "reference": "Exodus 15:2",
+          "text": "Yah is my strength and song. He has become my salvation. This is my God, and I will praise him; my father’s God, and I will exalt him."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-006",
+      "category": "Praise",
+      "statement": "The psalmist praises God seven times a week because of his righteous ordinances.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "frequency",
+        "ordinances",
+        "praise"
+      ],
+      "explanation": "Psalms 119:164 says, \"Seven times a day, I praise you, because of your righteous ordinances.\" The frequency is daily and sevenfold, not weekly.",
+      "evidence": "Seven times a day, I praise you",
+      "sourceVerseId": 1317,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 119:164",
+          "text": "Seven times a day, I praise you, because of your righteous ordinances."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-007",
+      "category": "Praise",
+      "statement": "The psalmist asks for life so that he may praise God, and asks that God's ordinances help him.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "life",
+        "praise",
+        "ordinances"
+      ],
+      "explanation": "Psalms 119:175 ties the request for life to praise—\"Let my soul live, that I may praise you\"—and then asks, \"Let your ordinances help me.\"",
+      "evidence": "Let my soul live, that I may praise you.",
+      "sourceVerseId": 1328,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 119:175",
+          "text": "Let my soul live, that I may praise you. Let your ordinances help me."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-008",
+      "category": "Praise",
+      "statement": "Psalm 150's final verse limits praise to Israel's priests and musicians.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "scope_shift",
+      "tags": [
+        "every-breath",
+        "universal-praise"
+      ],
+      "explanation": "Psalms 150:6 says, \"Let everything that has breath praise Yah!\" The measure of the call is breath, not priestly or musical qualification.",
+      "evidence": "Let everything that has breath praise Yah!",
+      "sourceVerseId": 1297,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 150:6",
+          "text": "Let everything that has breath praise Yah! Praise Yah!"
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-009",
+      "category": "Praise",
+      "statement": "The psalmist's praise is not a private matter: he vows to thank God in the great assembly and to praise him among many people.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "public-praise",
+        "assembly",
+        "thanksgiving"
+      ],
+      "explanation": "Psalms 35:18 says, \"I will give you thanks in the great assembly. I will praise you among many people.\" The vow is explicitly public, made among a multitude.",
+      "evidence": "I will give you thanks in the great assembly.",
+      "sourceVerseId": 1325,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 35:18",
+          "text": "I will give you thanks in the great assembly. I will praise you among many people."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-010",
+      "category": "Praise",
+      "statement": "James directs the suffering to sing praises and the cheerful to pray.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "prayer",
+        "singing",
+        "suffering"
+      ],
+      "explanation": "James 5:13 assigns prayer to the suffering (\"Let him pray\") and praise to the cheerful (\"Let him sing praises\"); the statement reverses the two responses.",
+      "evidence": "Let him pray. Is any cheerful? Let him sing praises.",
+      "sourceVerseId": 1291,
+      "supportingVerses": [
+        {
+          "reference": "James 5:13",
+          "text": "Is any among you suffering? Let him pray. Is any cheerful? Let him sing praises."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-011",
+      "category": "Praise",
+      "statement": "The victory spoken of is given by God through Jesus Christ, and the fitting response is thanksgiving.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "thanksgiving",
+        "victory",
+        "jesus"
+      ],
+      "explanation": "1 Corinthians 15:57 says, \"But thanks be to God, who gives us the victory through our Lord Jesus Christ.\" The victory is God's gift through Christ, and thanks is the response.",
+      "evidence": "who gives us the victory through our Lord Jesus Christ",
+      "sourceVerseId": 1296,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 15:57",
+          "text": "But thanks be to God, who gives us the victory through our Lord Jesus Christ."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-012",
+      "category": "Praise",
+      "statement": "Worshipers are called to bow down and kneel before Yahweh, whom the verse calls \"our Maker.\"",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "worship",
+        "humility",
+        "creator"
+      ],
+      "explanation": "Psalms 95:6 calls worshipers to \"worship and bow down\" and to \"kneel before Yahweh, our Maker.\" The posture and the title both come from the verse.",
+      "evidence": "kneel before Yahweh, our Maker",
+      "sourceVerseId": 1320,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 95:6",
+          "text": "Oh come, let’s worship and bow down.Let’s kneel before Yahweh, our Maker,"
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-013",
+      "category": "Praise",
+      "statement": "God's greatness is described as fully searchable and measurable.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "greatness",
+        "unsearchable",
+        "praise"
+      ],
+      "explanation": "Psalms 145:1-3 says, \"Great is Yahweh, and greatly to be praised! His greatness is unsearchable.\" The claim that it can be fully searched out reverses the verse.",
+      "evidence": "His greatness is unsearchable",
+      "sourceVerseId": 1316,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 145:1-3",
+          "text": "I will exalt you, my God, the King. I will praise your name forever and ever. Every day I will praise you. I will extol your name forever and ever. Great is Yahweh, and greatly to be praised! His greatness is unsearchable."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-014",
+      "category": "Praise",
+      "statement": "The psalmist expects his mouth to be filled with God's praise and with God's honor all day long.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "mouth",
+        "praise",
+        "all-day"
+      ],
+      "explanation": "Psalm 71:8 says, \"My mouth shall be filled with your praise; with your honor all day long.\" Both the content and the duration in the statement match the verse.",
+      "evidence": "with your honor all day long",
+      "sourceVerseId": 1281,
+      "supportingVerses": [
+        {
+          "reference": "Psalm 71:8",
+          "text": "My mouth shall be filled with your praise; with your honor all day long."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-015",
+      "category": "Praise",
+      "statement": "About midnight Paul and Silas were praying and singing hymns to God while the prisoners listened.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "midnight",
+        "hymns",
+        "prison"
+      ],
+      "explanation": "Acts 16:25 places the praying and singing \"about midnight\" and adds that \"the prisoners were listening to them.\" The time, activity, and audience all match.",
+      "evidence": "Paul and Silas were praying and singing hymns to God",
+      "sourceVerseId": 1342,
+      "supportingVerses": [
+        {
+          "reference": "Acts 16:25",
+          "text": "But about midnight Paul and Silas were praying and singing hymns to God, and the prisoners were listening to them."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-016",
+      "category": "Praise",
+      "statement": "The psalmist resolves to abandon hope and add nothing further to God's praise.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "hope",
+        "praise",
+        "perseverance"
+      ],
+      "explanation": "Psalms 71:14 says the opposite: \"I will always hope, and will add to all of your praise.\" Continued hope and increasing praise are both affirmed.",
+      "evidence": "I will always hope, and will add to all of your praise",
+      "sourceVerseId": 1300,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 71:14",
+          "text": "But I will always hope, and will add to all of your praise."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-017",
+      "category": "Praise",
+      "statement": "Worshipers are told to enter God's gates with praise and his courts with thanksgiving.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "gates",
+        "thanksgiving",
+        "praise"
+      ],
+      "explanation": "Psalms 100:4 puts thanksgiving at the gates and praise in the courts: \"Enter into his gates with thanksgiving, and into his courts with praise.\" The statement swaps the two.",
+      "evidence": "Enter into his gates with thanksgiving, and into his courts with praise",
+      "sourceVerseId": 1303,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 100:4",
+          "text": "Enter into his gates with thanksgiving, and into his courts with praise. Give thanks to him, and bless his name."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-018",
+      "category": "Praise",
+      "statement": "The psalmist's rejoicing and song follow his trust in Yahweh and the help he received.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "shield",
+        "trust",
+        "thanksgiving"
+      ],
+      "explanation": "Psalms 28:7 moves from \"My heart has trusted in him, and I am helped\" to \"Therefore my heart greatly rejoices\" and a song of thanks. The statement follows that sequence.",
+      "evidence": "My heart has trusted in him, and I am helped",
+      "sourceVerseId": 1331,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 28:7",
+          "text": "Yahweh is my strength and my shield. My heart has trusted in him, and I am helped. Therefore my heart greatly rejoices. With my song I will thank him."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-019",
+      "category": "Praise",
+      "statement": "Isaiah 61:3 promises mourners a garment of heaviness in place of praise.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "mourning",
+        "garment-of-praise",
+        "restoration"
+      ],
+      "explanation": "Isaiah 61:3 promises \"the garment of praise for the spirit of heaviness\": praise is given for heaviness, not the reverse.",
+      "evidence": "the garment of praise for the spirit of heaviness",
+      "sourceVerseId": 1335,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 61:3",
+          "text": "to provide for those who mourn in Zion, to give to them a garland for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness, that they may be called trees of righteousness, the planting of Yahweh, that he may be glorified."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-020",
+      "category": "Praise",
+      "statement": "The psalmist's thanksgiving is grounded in being fearfully and wonderfully made and in the wonder of God's works.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "creation",
+        "thanksgiving",
+        "wonder"
+      ],
+      "explanation": "Psalms 139:14 gives thanks \"for I am fearfully and wonderfully made\" and adds, \"Your works are wonderful.\" The statement names both grounds of the praise.",
+      "evidence": "I am fearfully and wonderfully made. Your works are wonderful.",
+      "sourceVerseId": 1352,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 139:14",
+          "text": "I will give thanks to you, for I am fearfully and wonderfully made. Your works are wonderful. My soul knows that very well."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-021",
+      "category": "Praise",
+      "statement": "Nebuchadnezzar praises the King of heaven because his works are truth and his ways justice, but says the proud are beyond his reach.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "nebuchadnezzar",
+        "justice",
+        "pride"
+      ],
+      "explanation": "Daniel 4:37 ends by saying that those who walk in pride God \"is able to abase.\" The added clause denies what the verse affirms about God's power over the proud.",
+      "evidence": "those who walk in pride he is able to abase",
+      "sourceVerseId": 1327,
+      "supportingVerses": [
+        {
+          "reference": "Daniel 4:37",
+          "text": "Now I, Nebuchadnezzar, praise and extol and honor the King of heaven; for all his works are truth, and his ways justice; and those who walk in pride he is able to abase."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-022",
+      "category": "Praise",
+      "statement": "The psalmist gives thanks to Yahweh on the ground of his own righteousness rather than God's.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "thanksgiving",
+        "righteousness"
+      ],
+      "explanation": "Psalms 7:17 says, \"I will give thanks to Yahweh according to his righteousness,\" grounding the thanks in God's righteousness rather than the psalmist's own.",
+      "evidence": "according to his righteousness",
+      "sourceVerseId": 1314,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 7:17",
+          "text": "I will give thanks to Yahweh according to his righteousness, and will sing praise to the name of Yahweh Most High."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-023",
+      "category": "Praise",
+      "statement": "Glory, majesty, dominion, and power are ascribed to God our Savior, who alone is wise, both now and forever.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "doxology",
+        "wisdom",
+        "glory"
+      ],
+      "explanation": "Jude 1:25 ascribes \"glory and majesty, dominion and power\" to God our Savior, \"who alone is wise,\" \"both now and forever.\" The four ascriptions and the time frame match.",
+      "evidence": "who alone is wise, be glory and majesty, dominion and power, both now and forever",
+      "sourceVerseId": 1289,
+      "supportingVerses": [
+        {
+          "reference": "Jude 1:25",
+          "text": "to God our Savior, who alone is wise, be glory and majesty, dominion and power, both now and forever. Amen."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-024",
+      "category": "Praise",
+      "statement": "Ephesians 5:19 tells believers to sing psalms, hymns, and spiritual songs but says nothing about making melody in the heart.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "psalms",
+        "hymns",
+        "heart-song"
+      ],
+      "explanation": "Ephesians 5:19 continues \"singing and making melody in your heart to the Lord,\" so the inward melody belongs to the command and is not omitted.",
+      "evidence": "singing and making melody in your heart to the Lord",
+      "sourceVerseId": 1292,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 5:19",
+          "text": "speaking to one another in psalms, hymns, and spiritual songs; singing and making melody in your heart to the Lord;"
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-025",
+      "category": "Praise",
+      "statement": "Praise is pictured as a sacrifice offered to God continually—the fruit of lips that proclaim allegiance to his name.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "sacrifice",
+        "lips",
+        "continual-praise"
+      ],
+      "explanation": "Hebrews 13:15 speaks of \"a sacrifice of praise to God continually, that is, the fruit of lips which proclaim allegiance to his name.\" The image is praise as a continual offering.",
+      "evidence": "a sacrifice of praise to God continually, that is, the fruit of lips which proclaim allegiance to his name",
+      "sourceVerseId": 1276,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 13:15",
+          "text": "Through him, then, let’s offer up a sacrifice of praise to God continually, that is, the fruit of lips which proclaim allegiance to his name."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-026",
+      "category": "Praise",
+      "statement": "The psalmist calls his soul to praise Yahweh and not forget his benefits: forgiveness of sins, healing of diseases, redemption from destruction, and a crown of loving kindness.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "benefits",
+        "forgiveness",
+        "healing",
+        "redemption"
+      ],
+      "explanation": "Psalms 103:1-4 lists God's benefits as forgiving sins, healing diseases, redeeming life from destruction, and crowning with loving kindness and tender mercies. The statement summarizes that list.",
+      "evidence": "who forgives all your sins, who heals all your diseases, who redeems your life from destruction,who crowns you with loving kindness and tender mercies",
+      "sourceVerseId": 1293,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 103:1-4",
+          "text": "Praise Yahweh, my soul! All that is within me, praise his holy name! Praise Yahweh, my soul, and don’t forget all his benefits, who forgives all your sins, who heals all your diseases, who redeems your life from destruction,who crowns you with loving kindness and tender mercies,"
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-027",
+      "category": "Praise",
+      "statement": "The reason the psalmist gives for his lips uttering praise is his own careful keeping of God's statutes.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "lips",
+        "statutes",
+        "praise"
+      ],
+      "explanation": "Psalms 119:171 grounds the praise in God's teaching—\"for you teach me your statutes\"—not in the psalmist's own careful obedience.",
+      "evidence": "for you teach me your statutes",
+      "sourceVerseId": 1323,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 119:171",
+          "text": "Let my lips utter praise, for you teach me your statutes."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-028",
+      "category": "Praise",
+      "statement": "Yahweh formed a people for himself so that they might declare his blessings.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "purpose",
+        "declaring-praise",
+        "formation"
+      ],
+      "explanation": "Isaiah 43:21 states the purpose as \"that they might declare my praise.\" The object of the declaration is swapped from praise to blessings.",
+      "evidence": "that they might declare my praise",
+      "sourceVerseId": 1287,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 43:21",
+          "text": "the people which I formed for myself,that they might declare my praise."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-029",
+      "category": "Praise",
+      "statement": "Singing praises to God is called good, and praising him is called pleasant and fitting.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "singing",
+        "goodness",
+        "fitting-praise"
+      ],
+      "explanation": "Psalms 147:1 says it is \"good to sing praises to our God\" and that it is \"pleasant and fitting to praise him.\" The statement keeps the verse's two clauses distinct.",
+      "evidence": "for it is good to sing praises to our God; for it is pleasant and fitting to praise him",
+      "sourceVerseId": 1282,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 147:1",
+          "text": "Praise Yah, for it is good to sing praises to our God; for it is pleasant and fitting to praise him."
+        }
+      ]
+    },
+    {
+      "id": "praise-tf-030",
+      "category": "Praise",
+      "statement": "The psalmist answers his own despair by telling himself to hope in God and expecting to praise him again.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "despair",
+        "hope",
+        "praise"
+      ],
+      "explanation": "Psalms 42:11 addresses the despairing soul with \"Hope in God! For I shall still praise him.\" The verse turns from self-questioning to commanded hope and expected praise.",
+      "evidence": "Hope in God! For I shall still praise him",
+      "sourceVerseId": 1366,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 42:11",
+          "text": "Why are you in despair, my soul?Why are you disturbed within me?Hope in God! For I shall still praise him, the saving help of my countenance, and my God."
+        }
+      ]
+    }
+  ]
+}

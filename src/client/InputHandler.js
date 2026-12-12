@@ -501,7 +501,7 @@ class InputHandler {
 
         // Check quiz option buttons before movement so bottom-row UI taps are not
         // interpreted as movement targets.
-        if (typeof currentQuiz !== 'undefined' && currentQuiz && currentQuiz.options && typeof ctx !== 'undefined') {
+        if (typeof currentQuiz !== 'undefined' && currentQuiz && currentQuiz.options && !currentQuiz.showBankReveal && typeof ctx !== 'undefined') {
             if (currentQuiz.mode === 'need_comparison') {
                 if (typeof window !== 'undefined' && window.NeedQuizMode) {
                     const res = window.NeedQuizMode.handleClick(clickedX, clickedY, currentQuiz);

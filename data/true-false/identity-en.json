@@ -1,0 +1,707 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Identity",
+  "categoryKey": "identity",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Identity category (72 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 18,
+    "hard": 6
+  },
+  "design": {
+    "goal": "Test comprehension of what the Identity verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "identity-tf-001",
+      "category": "Identity",
+      "statement": "God chose us in Christ because we had already made ourselves holy and without defect before him.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_cause",
+      "tags": [
+        "chosen",
+        "holiness",
+        "grace"
+      ],
+      "explanation": "Ephesians 1:4 places God's choosing before the foundation of the world and makes holiness and love its purpose, not its precondition.",
+      "evidence": "he chose us in him before the foundation of the world",
+      "sourceVerseId": 1558,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 1:4",
+          "text": "even as he chose us in him before the foundation of the world, that we would be holy and without defect before him in love,"
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-002",
+      "category": "Identity",
+      "statement": "We are his workmanship, and the good works we do are the reason we were created in Christ Jesus.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "workmanship",
+        "good-works",
+        "purpose"
+      ],
+      "explanation": "Ephesians 2:10 makes good works the purpose for which believers were created in Christ Jesus, not the cause of that creation; God prepared those works beforehand for them to walk in.",
+      "evidence": "created in Christ Jesus for good works",
+      "sourceVerseId": 1546,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 2:10",
+          "text": "For we are his workmanship, created in Christ Jesus for good works, which God prepared before that we would walk in them."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-003",
+      "category": "Identity",
+      "statement": "The old man was crucified with Christ so that the body of sin might be done away with and believers might no longer be in bondage to sin.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "old-man",
+        "sin",
+        "freedom"
+      ],
+      "explanation": "Romans 6:6 states the purpose of the old man's crucifixion with Christ: the body of sin is done away with, ending bondage to sin.",
+      "evidence": "that the body of sin might be done away with",
+      "sourceVerseId": 1560,
+      "supportingVerses": [
+        {
+          "reference": "Romans 6:6",
+          "text": "knowing this, that our old man was crucified with him, that the body of sin might be done away with, so that we would no longer be in bondage to sin."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-004",
+      "category": "Identity",
+      "statement": "The psalmist's thanksgiving is grounded in being fearfully and wonderfully made, and he adds that his soul knows God's works are wonderful.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "self-worth",
+        "thanksgiving",
+        "creation"
+      ],
+      "explanation": "Psalms 139:14 ties the speaker's thanks to his own fearful and wonderful making and then extends the thought: God's works are wonderful, and his soul knows it very well.",
+      "evidence": "I am fearfully and wonderfully made",
+      "sourceVerseId": 1551,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 139:14",
+          "text": "I will give thanks to you, for I am fearfully and wonderfully made. Your works are wonderful. My soul knows that very well."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-005",
+      "category": "Identity",
+      "statement": "Our citizenship is on earth, and from there we wait for a Savior.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "citizenship",
+        "heaven",
+        "savior"
+      ],
+      "explanation": "Philippians 3:20 locates the believer's citizenship in heaven and says the Savior is awaited from there; the claim reverses the location.",
+      "evidence": "our citizenship is in heaven",
+      "sourceVerseId": 1563,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 3:20",
+          "text": "For our citizenship is in heaven, from where we also wait for a Savior, the Lord Jesus Christ,"
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-006",
+      "category": "Identity",
+      "statement": "Believers are called the body of Christ, and each is said to be a member of it individually.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "body-of-christ",
+        "membership"
+      ],
+      "explanation": "1 Corinthians 12:27 says \"you are the body of Christ, and members individually,\" joining the corporate identity to each member's place in it.",
+      "evidence": "the body of Christ, and members individually",
+      "sourceVerseId": 1548,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 12:27",
+          "text": "Now you are the body of Christ, and members individually."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-007",
+      "category": "Identity",
+      "statement": "Because we are children, the passage says we are heirs of Christ and joint heirs with God.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "word_swap",
+      "tags": [
+        "sonship",
+        "inheritance",
+        "heirs"
+      ],
+      "explanation": "Romans 8:16-17 reasons from the Spirit's testimony that we are children to the conclusion that we are \"heirs of God and joint heirs with Christ.\" The statement swaps the two.",
+      "evidence": "heirs of God and joint heirs with Christ",
+      "sourceVerseId": 1540,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:16-17",
+          "text": "The Spirit himself testifies with our spirit that we are children of God; and if children, then heirs— heirs of God and joint heirs with Christ, if indeed we suffer with him, that we may also be glorified with him."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-008",
+      "category": "Identity",
+      "statement": "Salvation is by grace through faith, and the passage denies that it originates from ourselves, calling it God's gift.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "grace",
+        "faith",
+        "gift"
+      ],
+      "explanation": "Ephesians 2:8 attributes salvation to grace through faith, says \"not of yourselves,\" and identifies it as the gift of God.",
+      "evidence": "and that not of yourselves; it is the gift of God",
+      "sourceVerseId": 1583,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 2:8",
+          "text": "for by grace you have been saved through faith, and that not of yourselves; it is the gift of God,"
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-009",
+      "category": "Identity",
+      "statement": "God created man in the image of the angels, and in that image he created him.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "creation",
+        "image-of-god"
+      ],
+      "explanation": "Genesis 1:27 says God created man \"in his own image\" and repeats that man was made in God's image, so the claim swaps God's likeness for the likeness of angels. Human identity is grounded in God himself, not in another creature.",
+      "evidence": "God created man in his own image",
+      "sourceVerseId": 1543,
+      "supportingVerses": [
+        {
+          "reference": "Genesis 1:27",
+          "text": "God created man in his own image. In God’s image he created him"
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-010",
+      "category": "Identity",
+      "statement": "The one who overcomes is promised hidden manna and a white stone inscribed with a new name that no one knows except the one who receives it.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "detail",
+      "tags": [
+        "overcomer",
+        "new-name",
+        "reward"
+      ],
+      "explanation": "Revelation 2:17 promises the overcomer hidden manna and a white stone with a new name written on it, known only to its recipient.",
+      "evidence": "a white stone, and on the stone a new name written",
+      "sourceVerseId": 1596,
+      "supportingVerses": [
+        {
+          "reference": "Revelation 2:17",
+          "text": "He who has an ear, let him hear what the Spirit says to the assemblies. To him who overcomes, to him I will give of the hidden manna, and I will give him a white stone, and on the stone a new name written which no one knows but he who receives it."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-011",
+      "category": "Identity",
+      "statement": "Those addressed chose the speaker first, and he then appointed them to go and bear fruit.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "sequence",
+      "tags": [
+        "choosing",
+        "fruit",
+        "discipleship"
+      ],
+      "explanation": "John 15:16 reverses that order: \"You didn't choose me, but I chose you and appointed you,\" with fruit-bearing as the purpose of his choice.",
+      "evidence": "but I chose you and appointed you",
+      "sourceVerseId": 1564,
+      "supportingVerses": [
+        {
+          "reference": "John 15:16",
+          "text": "You didn’t choose me, but I chose you and appointed you, that you should go and bear fruit, and that your fruit should remain; that whatever you will ask of the Father in my name, he may give it to you."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-012",
+      "category": "Identity",
+      "statement": "The distinctions of Jew and Greek, slave and free, male and female are named and then set aside: the passage concludes that believers are all one in Christ Jesus.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "unity",
+        "equality",
+        "in-christ"
+      ],
+      "explanation": "Galatians 3:28 names those distinctions and then denies that they divide believers, concluding that \"you are all one in Christ Jesus.\"",
+      "evidence": "you are all one in Christ Jesus",
+      "sourceVerseId": 1581,
+      "supportingVerses": [
+        {
+          "reference": "Galatians 3:28",
+          "text": "There is neither Jew nor Greek, there is neither slave nor free man, there is neither male nor female; for you are all one in Christ Jesus."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-013",
+      "category": "Identity",
+      "statement": "The speaker says he lives the life he now lives in the flesh by his own faithfulness and resolve.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_cause",
+      "tags": [
+        "crucified-with-christ",
+        "faith",
+        "indwelling"
+      ],
+      "explanation": "Galatians 2:20 says the life the speaker now lives in the flesh he lives \"by faith in the Son of God,\" who loved him and gave himself up for him. The claim replaces that ground with self-reliance.",
+      "evidence": "I live by faith in the Son of God",
+      "sourceVerseId": 1601,
+      "supportingVerses": [
+        {
+          "reference": "Galatians 2:20",
+          "text": "I have been crucified with Christ, and it is no longer I who live, but Christ lives in me. That life which I now live in the flesh, I live by faith in the Son of God, who loved me and gave himself up for me."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-014",
+      "category": "Identity",
+      "statement": "Anyone in Christ is a new creation: the old things have passed away and all things have become new.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "new-creation",
+        "in-christ"
+      ],
+      "explanation": "2 Corinthians 5:17 describes anyone in Christ as a new creation whose old things have passed away and for whom all things have become new. The statement preserves all three of the verse's claims.",
+      "evidence": "The old things have passed away. Behold, all things have become new.",
+      "sourceVerseId": 1541,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 5:17",
+          "text": "Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-015",
+      "category": "Identity",
+      "statement": "Yahweh says his thoughts toward the people he is addressing are thoughts of peace and not of evil, aimed at giving them hope and a future.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "peace",
+        "future",
+        "hope"
+      ],
+      "explanation": "Jeremiah 29:11 has Yahweh name his own thoughts as peace rather than evil, with hope and a future as their aim. The statement keeps both the contrast and the purpose.",
+      "evidence": "thoughts of peace, and not of evil",
+      "sourceVerseId": 1545,
+      "supportingVerses": [
+        {
+          "reference": "Jeremiah 29:11",
+          "text": "For I know the thoughts that I think toward you,” says Yahweh, “thoughts of peace, and not of evil, to give you hope and a future."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-016",
+      "category": "Identity",
+      "statement": "Believers are called a chosen race, a royal priesthood, and God's own possession so that they may secure a place of honor among the nations.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "chosen",
+        "priesthood",
+        "proclamation"
+      ],
+      "explanation": "1 Peter 2:9 gives the purpose as proclaiming the excellence of the one who called them out of darkness into his marvelous light, not gaining honor among the nations.",
+      "evidence": "that you may proclaim the excellence of him",
+      "sourceVerseId": 1544,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 2:9",
+          "text": "But you are a chosen race, a royal priesthood, a holy nation, a people for God’s own possession, that you may proclaim the excellence of him who called you out of darkness into his marvelous light."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-017",
+      "category": "Identity",
+      "statement": "Believers are no longer strangers and foreigners but fellow citizens with the saints and members of God's household.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "contrast",
+      "tags": [
+        "household",
+        "citizenship",
+        "belonging"
+      ],
+      "explanation": "Ephesians 2:19 contrasts the old status of strangers and foreigners with the new status of fellow citizens and members of God's household.",
+      "evidence": "no longer strangers and foreigners, but you are fellow citizens with the saints",
+      "sourceVerseId": 1567,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 2:19",
+          "text": "So then you are no longer strangers and foreigners, but you are fellow citizens with the saints and of the household of God,"
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-018",
+      "category": "Identity",
+      "statement": "You are all children of God through your own good works.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "sonship",
+        "faith",
+        "works"
+      ],
+      "explanation": "Galatians 3:26 makes faith in Christ Jesus the means by which people become God's children, so \"good works\" replaces the condition the verse actually states.",
+      "evidence": "through faith in Christ Jesus",
+      "sourceVerseId": 1539,
+      "supportingVerses": [
+        {
+          "reference": "Galatians 3:26",
+          "text": "For you are all children of God, through faith in Christ Jesus."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-019",
+      "category": "Identity",
+      "statement": "The psalm grounds the claim \"we are his\" in the fact that Yahweh made us, and it calls his people the sheep of his pasture.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "creator",
+        "belonging",
+        "sheep"
+      ],
+      "explanation": "Psalms 100:3 says \"It is he who has made us, and we are his,\" then adds that we are his people and the sheep of his pasture. The statement keeps both the ground and the image.",
+      "evidence": "It is he who has made us, and we are his",
+      "sourceVerseId": 1565,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 100:3",
+          "text": "Know that Yahweh, he is God. It is he who has made us, and we are his. We are his people, and the sheep of his pasture."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-020",
+      "category": "Identity",
+      "statement": "God tells Jacob not to fear because he has redeemed him and called him by name, and the verse ends by claiming him as God's own.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "redemption",
+        "belonging",
+        "fear"
+      ],
+      "explanation": "Isaiah 43:1 grounds \"Don't be afraid\" in redemption and in God's personal call by name, then closes with \"You are mine.\" The statement keeps both grounds and the closing claim.",
+      "evidence": "I have redeemed you. I have called you by your name.",
+      "sourceVerseId": 1553,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 43:1",
+          "text": "But now Yahweh who created you, Jacob, and he who formed you, Israel, says:“Don’t be afraid, for I have redeemed you. I have called you by your name. You are mine."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-021",
+      "category": "Identity",
+      "statement": "Those addressed were once darkness but are now light in the Lord, and they are told to walk as children of darkness.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "light",
+        "walk",
+        "identity"
+      ],
+      "explanation": "Ephesians 5:8 says those addressed were once darkness but are now light in the Lord, and it concludes, \"Walk as children of light.\" The claim keeps the first half but reverses the command that matches their new identity.",
+      "evidence": "Walk as children of light",
+      "sourceVerseId": 1575,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 5:8",
+          "text": "For you were once darkness, but are now light in the Lord. Walk as children of light."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-022",
+      "category": "Identity",
+      "statement": "The branches can bear much fruit while remaining apart from the vine.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "vine",
+        "fruit",
+        "abiding"
+      ],
+      "explanation": "John 15:5 makes fruit depend on remaining in Christ and adds that apart from him a branch can do nothing, so fruit apart from the vine is ruled out.",
+      "evidence": "apart from me you can do nothing",
+      "sourceVerseId": 1552,
+      "supportingVerses": [
+        {
+          "reference": "John 15:5",
+          "text": "I am the vine. You are the branches. He who remains in me and I in him bears much fruit, for apart from me you can do nothing."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-023",
+      "category": "Identity",
+      "statement": "God formed man from the dust of the ground, breathed the breath of life into his nostrils, and the man became a living soul.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "creation",
+        "breath-of-life"
+      ],
+      "explanation": "Genesis 2:7 traces human life to God's forming from dust and his breath, with the result that man became a living soul. The statement preserves the sequence and the result.",
+      "evidence": "breathed into his nostrils the breath of life",
+      "sourceVerseId": 1555,
+      "supportingVerses": [
+        {
+          "reference": "Genesis 2:7",
+          "text": "Yahweh God formed man from the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-024",
+      "category": "Identity",
+      "statement": "The speaker no longer calls his hearers servants, because a servant doesn't know what his lord is doing; he calls them friends because he has made known to them what he heard from the Father.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "friendship",
+        "servants",
+        "revelation"
+      ],
+      "explanation": "John 15:15 gives both grounds: a servant doesn't know what his lord does, and the disciples were told everything the speaker heard from the Father. The change from servants to friends rests on that disclosure.",
+      "evidence": "for the servant doesn’t know what his lord does",
+      "sourceVerseId": 1542,
+      "supportingVerses": [
+        {
+          "reference": "John 15:15",
+          "text": "No longer do I call you servants, for the servant doesn’t know what his lord does. But I have called you friends, for everything that I heard from my Father, I have made known to you."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-025",
+      "category": "Identity",
+      "statement": "All things work together for good for those who are called according to their own purpose.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "purpose",
+        "providence",
+        "calling"
+      ],
+      "explanation": "Romans 8:28 speaks of being called according to God's purpose, not the believer's own purpose, and ties the good to those who love God.",
+      "evidence": "called according to his purpose",
+      "sourceVerseId": 1609,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:28",
+          "text": "We know that all things work together for good for those who love God, for those who are called according to his purpose."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-026",
+      "category": "Identity",
+      "statement": "To those who received him and believed in his name, he gave the right to become God's children.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "sonship",
+        "receiving-christ",
+        "authority"
+      ],
+      "explanation": "John 1:12 gives those who received him and believed in his name the right to become God's children, not servants or anything less.",
+      "evidence": "the right to become God’s children",
+      "sourceVerseId": 1658,
+      "supportingVerses": [
+        {
+          "reference": "John 1:12",
+          "text": "But as many as received him, to them he gave the right to become God’s children, to those who believe in his name:"
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-027",
+      "category": "Identity",
+      "statement": "The one joined to the Lord remains a separate spirit alongside him.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "union-with-christ",
+        "spirit"
+      ],
+      "explanation": "1 Corinthians 6:17 says the one joined to the Lord is \"one spirit,\" not a separate spirit standing alongside him.",
+      "evidence": "joined to the Lord is one spirit",
+      "sourceVerseId": 1572,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 6:17",
+          "text": "But he who is joined to the Lord is one spirit."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-028",
+      "category": "Identity",
+      "statement": "The body is a temple of the Holy Spirit, and the passage says you are your own because you were bought with a price.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "body",
+        "holy-spirit",
+        "temple",
+        "belonging"
+      ],
+      "explanation": "1 Corinthians 6:19-20 says the opposite of the second clause: \"You are not your own, for you were bought with a price.\" Because believers belong to God, the passage concludes that they should glorify him in body and spirit.",
+      "evidence": "You are not your own, for you were bought with a price.",
+      "sourceVerseId": 1547,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 6:19-20",
+          "text": "Or don’t you know that your body is a temple of the Holy Spirit who is in you, whom you have from God? You are not your own, for you were bought with a price. Therefore glorify God in your body and in your spirit, which are God’s."
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-029",
+      "category": "Identity",
+      "statement": "Yahweh tells Samuel that man looks at outward appearance while Yahweh himself looks at the heart.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "heart",
+        "outward-appearance",
+        "discernment"
+      ],
+      "explanation": "1 Samuel 16:7 contrasts human judgment by outward appearance with Yahweh's attention to the heart, which is why stature was not the basis for his choice.",
+      "evidence": "man looks at the outward appearance, but Yahweh looks at the heart",
+      "sourceVerseId": 1562,
+      "supportingVerses": [
+        {
+          "reference": "1 Samuel 16:7",
+          "text": "But Yahweh said to Samuel, “Don’t look on his face, or on the height of his stature, because I have rejected him; for I don’t see as man sees. For man looks at the outward appearance, but Yahweh looks at the heart.”"
+        }
+      ]
+    },
+    {
+      "id": "identity-tf-030",
+      "category": "Identity",
+      "statement": "There is now no condemnation for those in Christ Jesus, and this holds however they walk.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "condemnation",
+        "walk",
+        "assurance"
+      ],
+      "explanation": "Romans 8:1 attaches the promise to those in Christ Jesus who don't walk according to the flesh but according to the Spirit, so the added clause drops the walk the verse requires.",
+      "evidence": "but according to the Spirit",
+      "sourceVerseId": 1556,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:1",
+          "text": "There is therefore now no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit."
+        }
+      ]
+    }
+  ]
+}

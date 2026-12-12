@@ -3211,9 +3211,191 @@ class Renderer {
         this.ctx.shadowBlur = 0;
     }
 
+    displayBankQuestion(quiz) {
+        if (!quiz) return;
+        const ctx = this.ctx;
+        const W = Viewport.width;
+        const H = Viewport.height;
+        const panelX = 10;
+        const panelW = W - 20;
+        const innerX = panelX + 10;
+        const innerW = panelW - 20;
+        const buttonY = UILayout.getQuizButtonY(H);
+        const panelBottom = buttonY - 8;
+        const topLimit = (UILayout.playableTop || 69) + 6;
+
+        ctx.save();
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        const statementLines = this._wrapTextWithLimit(
+            quiz.bankStatement || '',
+            innerW,
+            6,
+            'bold 15px Arial'
+        );
+        const verseLines = this._wrapTextWithLimit(
+            quiz.promptText || quiz.verseText || '',
+            innerW,
+            9,
+            '12px Arial'
+        );
+
+        const stmtLH = 19;
+        const verseLH = 15;
+        const refH = 14;
+        const pad = 10;
+        const gap = 8;
+        let height = pad + statementLines.length * stmtLH + gap + verseLines.length * verseLH + refH + pad;
+
+        let renderVerseLines = verseLines.slice();
+        while (height > panelBottom - topLimit && renderVerseLines.length > 1) {
+            renderVerseLines.pop();
+            height -= verseLH;
+        }
+        let renderStatementLines = statementLines.slice();
+        while (height > panelBottom - topLimit && renderStatementLines.length > 1) {
+            renderStatementLines.pop();
+            height -= stmtLH;
+        }
+
+        const top = Math.max(topLimit, panelBottom - height);
+        ctx.fillStyle = '#101526';
+        ctx.fillRect(panelX, top, panelW, panelBottom - top);
+        ctx.strokeStyle = 'rgba(112, 142, 230, 0.85)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(panelX + 0.5, top + 0.5, panelW - 1, panelBottom - top - 1);
+
+        let y = top + pad;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 15px Arial';
+        for (let i = 0; i < renderStatementLines.length; i++) {
+            ctx.fillText(renderStatementLines[i], innerX, y);
+            y += stmtLH;
+        }
+
+        y += 4;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.beginPath();
+        ctx.moveTo(innerX, y);
+        ctx.lineTo(innerX + innerW, y);
+        ctx.stroke();
+        y += 6;
+
+        ctx.fillStyle = '#cfd8f7';
+        ctx.font = '12px Arial';
+        for (let i = 0; i < renderVerseLines.length; i++) {
+            ctx.fillText(renderVerseLines[i], innerX, y);
+            y += verseLH;
+        }
+
+        ctx.fillStyle = '#8fa3cc';
+        ctx.font = '11px Arial';
+        ctx.fillText(quiz.verseReference || '', innerX, y + 1);
+
+        ctx.restore();
+        this.displayQuizOptions(quiz);
+    }
+
+    displayBankReveal(quiz) {
+        if (!quiz) return;
+        const ctx = this.ctx;
+        const W = Viewport.width;
+        const H = Viewport.height;
+        const panelX = 10;
+        const panelW = W - 20;
+        const innerX = panelX + 12;
+        const innerW = panelW - 24;
+        const panelBottom = H - 10;
+        const topLimit = (UILayout.playableTop || 69) + 6;
+
+        ctx.save();
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        const verdict = quiz.bankAnswer ? 'TRUE' : 'FALSE';
+        const verdictColor = quiz.bankAnswer ? '#4CAF50' : '#ff6b6b';
+        const userCorrect = quiz.userWasCorrect === true;
+        const header = userCorrect ? '✓ Correct' : '✗ Not quite';
+        const headerColor = userCorrect ? '#4CAF50' : '#ffb74d';
+
+        const explanationLines = this._wrapTextWithLimit(
+            quiz.bankExplanation || '',
+            innerW,
+            8,
+            '13px Arial'
+        );
+        const evidenceLines = this._wrapTextWithLimit(
+            'Key phrase: “' + (quiz.bankEvidence || '') + '”',
+            innerW,
+            3,
+            'italic 12px Arial'
+        );
+
+        const headerH = 24;
+        const verdictH = 20;
+        const explLH = 17;
+        const evidLH = 16;
+        const refH = 14;
+        const pad = 12;
+        const gap = 8;
+        let height = pad + headerH + verdictH + 6 + explanationLines.length * explLH + gap + evidenceLines.length * evidLH + refH + pad;
+
+        let renderExplanation = explanationLines.slice();
+        while (height > panelBottom - topLimit && renderExplanation.length > 1) {
+            renderExplanation.pop();
+            height -= explLH;
+        }
+
+        const top = Math.max(topLimit, panelBottom - height);
+        ctx.fillStyle = '#101526';
+        ctx.fillRect(panelX, top, panelW, panelBottom - top);
+        ctx.strokeStyle = userCorrect ? 'rgba(76, 175, 80, 0.9)' : 'rgba(255, 107, 107, 0.9)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(panelX + 0.5, top + 0.5, panelW - 1, panelBottom - top - 1);
+
+        let y = top + pad;
+        ctx.fillStyle = headerColor;
+        ctx.font = 'bold 19px Arial';
+        ctx.fillText(header, innerX, y);
+        y += headerH;
+
+        ctx.fillStyle = verdictColor;
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText('The statement is ' + verdict + '.', innerX, y);
+        y += verdictH + 6;
+
+        ctx.fillStyle = '#e6ebff';
+        ctx.font = '13px Arial';
+        for (let i = 0; i < renderExplanation.length; i++) {
+            ctx.fillText(renderExplanation[i], innerX, y);
+            y += explLH;
+        }
+
+        y += gap;
+        ctx.fillStyle = '#ffd166';
+        ctx.font = 'italic 12px Arial';
+        for (let i = 0; i < evidenceLines.length; i++) {
+            ctx.fillText(evidenceLines[i], innerX, y);
+            y += evidLH;
+        }
+
+        ctx.fillStyle = '#8fa3cc';
+        ctx.font = '11px Arial';
+        ctx.fillText(quiz.verseReference || '', innerX, y + 1);
+
+        ctx.restore();
+    }
+
     displayBibleVerse(verseText, verseReference, quiz) {
         if (quiz && quiz.mode === 'cloze') {
             this.displayClozeOptions(quiz);
+            return;
+        }
+
+        if (quiz && quiz.bankQuestion) {
+            if (quiz.showBankReveal) this.displayBankReveal(quiz);
+            else this.displayBankQuestion(quiz);
             return;
         }
 

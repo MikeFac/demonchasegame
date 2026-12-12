@@ -1,0 +1,535 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Deliverance",
+  "categoryKey": "deliverance",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Deliverance category (21 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 22,
+  "targetQuestions": 21,
+  "answerDistribution": {
+    "true": 11,
+    "false": 11
+  },
+  "difficultyDistribution": {
+    "easy": 4,
+    "medium": 14,
+    "hard": 4
+  },
+  "design": {
+    "goal": "Test comprehension of what the Deliverance verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "deliverance-tf-001",
+      "category": "Deliverance",
+      "statement": "Matthew 28:20 limits Jesus' promise to be with his disciples to the duration of their mission, after which it lapses.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "scope_shift",
+      "tags": [
+        "presence",
+        "great-commission",
+        "end-of-age"
+      ],
+      "explanation": "The promise in Matthew 28:20 is \"I am with you always, even to the end of the age.\" Its horizon is the end of the age, not the completion of the disciples' task.",
+      "evidence": "I am with you always, even to the end of the age",
+      "sourceVerseId": 1630,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 28:20",
+          "text": "teaching them to observe all things that I commanded you. Behold, I am with you always, even to the end of the age.” Amen."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-002",
+      "category": "Deliverance",
+      "statement": "Revelation 12:11 names the Lamb's blood and the word of their testimony as the ground of the victory, adding that they did not love their life even to death.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "detail",
+      "tags": [
+        "overcoming",
+        "lamb",
+        "testimony"
+      ],
+      "explanation": "Revelation 12:11 says, \"They overcame him because of the Lamb’s blood, and because of the word of their testimony. They didn’t love their life, even to death.\" All three details belong to the verse.",
+      "evidence": "because of the Lamb’s blood, and because of the word of their testimony",
+      "sourceVerseId": 1631,
+      "supportingVerses": [
+        {
+          "reference": "Revelation 12:11",
+          "text": "They overcame him because of the Lamb’s blood, and because of the word of their testimony. They didn’t love their life, even to death."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-003",
+      "category": "Deliverance",
+      "statement": "Jesus sends his disciples out in the same way the Father sent him, and he greets them with peace.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "sending",
+        "peace",
+        "father"
+      ],
+      "explanation": "John 20:21 has Jesus say, \"Peace be to you. As the Father has sent me, even so I send you.\" His sending of them mirrors the Father's sending of him.",
+      "evidence": "As the Father has sent me, even so I send you",
+      "sourceVerseId": 1629,
+      "supportingVerses": [
+        {
+          "reference": "John 20:21",
+          "text": "Jesus therefore said to them again, “Peace be to you. As the Father has sent me, even so I send you.”"
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-004",
+      "category": "Deliverance",
+      "statement": "The parable concludes that the heavenly Father will forgive those who refuse to forgive their brothers from their hearts.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "forgiveness",
+        "parable",
+        "judgment"
+      ],
+      "explanation": "Matthew 18:34-35 says the lord \"delivered him to the tormentors until he should pay all that was due to him,\" and then applies it: \"So my heavenly Father will also do to you, if you don’t each forgive your brother from your hearts.\" The Father's response to withheld forgiveness is judgment, not forgiveness.",
+      "evidence": "So my heavenly Father will also do to you, if you don’t each forgive your brother from your hearts",
+      "sourceVerseId": 1640,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 18:34-35",
+          "text": "His lord was angry, and delivered him to the tormentors until he should pay all that was due to him. So my heavenly Father will also do to you, if you don’t each forgive your brother from your hearts for his misdeeds.”"
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-005",
+      "category": "Deliverance",
+      "statement": "Proverbs 11:9 sets the godless man's mouth, which destroys his neighbour, against the righteous being delivered through knowledge.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "contrast",
+      "tags": [
+        "speech",
+        "knowledge",
+        "deliverance"
+      ],
+      "explanation": "Proverbs 11:9 contrasts the godless man who destroys his neighbour with his mouth and the righteous who \"will be delivered through knowledge.\" The verse's contrast is between destructive speech and the knowledge that delivers.",
+      "evidence": "but the righteous will be delivered through knowledge",
+      "sourceVerseId": 1639,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 11:9",
+          "text": "With his mouth the godless man destroys his neighbour, but the righteous will be delivered through knowledge."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-006",
+      "category": "Deliverance",
+      "statement": "Matthew 6:12 asks forgiveness for our debts and joins that request to our own forgiving of our debtors.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "forgiveness",
+        "debts",
+        "prayer"
+      ],
+      "explanation": "Matthew 6:12 asks, \"Forgive us our debts, as we also forgive our debtors.\" The petition for forgiveness and the forgiving of debtors stand together in the same request.",
+      "evidence": "Forgive us our debts, as we also forgive our debtors",
+      "sourceVerseId": 1624,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:12",
+          "text": "Forgive us our debts, as we also forgive our debtors."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-007",
+      "category": "Deliverance",
+      "statement": "Matthew 6:13 asks God to bring us into temptation and then to deliver us from the evil one.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "prayer",
+        "temptation",
+        "evil-one"
+      ],
+      "explanation": "Matthew 6:13 asks, \"Bring us not into temptation, but deliver us from the evil one.\" The request is to be kept out of temptation, not led into it, and then to be delivered from the evil one.",
+      "evidence": "Bring us not into temptation",
+      "sourceVerseId": 1620,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:13",
+          "text": "Bring us not into temptation, but deliver us from the evil one."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-008",
+      "category": "Deliverance",
+      "statement": "First John 3:8 traces sin to the devil and says the Son of God was revealed in order to destroy the works of the devil.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "devil",
+        "son-of-god",
+        "destroying-works"
+      ],
+      "explanation": "1 John 3:8 grounds sin in the devil, who \"has been sinning from the beginning,\" and says the Son of God was revealed \"that he might destroy the works of the devil.\"",
+      "evidence": "that he might destroy the works of the devil",
+      "sourceVerseId": 1636,
+      "supportingVerses": [
+        {
+          "reference": "1 John 3:8",
+          "text": "He who sins is of the devil, for the devil has been sinning from the beginning. To this end the Son of God was revealed: that he might destroy the works of the devil."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-009",
+      "category": "Deliverance",
+      "statement": "James says God resists the humble and gives grace to the proud.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "pride",
+        "humility",
+        "grace"
+      ],
+      "explanation": "James 4:6 quotes, \"God resists the proud, but gives grace to the humble.\" The statement exchanges the two groups and so reverses the verse.",
+      "evidence": "God resists the proud, but gives grace to the humble",
+      "sourceVerseId": 1632,
+      "supportingVerses": [
+        {
+          "reference": "James 4:6",
+          "text": "But he gives more grace. Therefore it says, “God resists the proud, but gives grace to the humble.”"
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-010",
+      "category": "Deliverance",
+      "statement": "Mark 16:17 names casting out demons in Jesus' name and speaking with new languages as signs that accompany those who believe.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "signs",
+        "casting-out-demons",
+        "new-languages"
+      ],
+      "explanation": "Mark 16:17 says these signs \"will accompany those who believe,\" and names both casting out demons in Jesus' name and speaking with new languages as part of that list.",
+      "evidence": "in my name they will cast out demons; they will speak with new languages",
+      "sourceVerseId": 1622,
+      "supportingVerses": [
+        {
+          "reference": "Mark 16:17",
+          "text": "These signs will accompany those who believe: in my name they will cast out demons; they will speak with new languages;"
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-011",
+      "category": "Deliverance",
+      "statement": "Mark 1:39 says Jesus preached in the synagogues of Galilee but left the casting out of demons to others.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "scope_shift",
+      "tags": [
+        "preaching",
+        "galilee",
+        "casting-out-demons"
+      ],
+      "explanation": "Mark 1:39 describes him as \"preaching and casting out demons\" throughout the synagogues of Galilee. Both activities are attributed to Jesus himself, not divided between him and others.",
+      "evidence": "preaching and casting out demons",
+      "sourceVerseId": 1638,
+      "supportingVerses": [
+        {
+          "reference": "Mark 1:39",
+          "text": "He went into their synagogues throughout all Galilee, preaching and casting out demons."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-012",
+      "category": "Deliverance",
+      "statement": "According to 1 John 1:9, God forgives us because we have been faithful and righteous.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "confession",
+        "forgiveness",
+        "character-of-god"
+      ],
+      "explanation": "In 1 John 1:9 the faithfulness and righteousness belong to God: \"If we confess our sins, he is faithful and righteous to forgive us the sins.\" Our part is confession; the ground of forgiveness is his character, not ours.",
+      "evidence": "he is faithful and righteous to forgive us the sins",
+      "sourceVerseId": 1626,
+      "supportingVerses": [
+        {
+          "reference": "1 John 1:9",
+          "text": "If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-013",
+      "category": "Deliverance",
+      "statement": "In Mark 1:25 Jesus first silences the spirit and then commands it to come out of the man.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "sequence",
+      "tags": [
+        "rebuke",
+        "unclean-spirit",
+        "authority"
+      ],
+      "explanation": "Mark 1:25 records Jesus' rebuke: \"Be quiet, and come out of him!\" The silencing comes first, and the expulsion follows it in the same command.",
+      "evidence": "Be quiet, and come out of him",
+      "sourceVerseId": 1637,
+      "supportingVerses": [
+        {
+          "reference": "Mark 1:25",
+          "text": "Jesus rebuked him, saying, “Be quiet, and come out of him!”"
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-014",
+      "category": "Deliverance",
+      "statement": "James puts submission to God before resisting the devil, and promises that the devil will flee from the one who resists.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "submission",
+        "resisting-devil",
+        "promise"
+      ],
+      "explanation": "James 4:7 reads, \"Be subject therefore to God. Resist the devil, and he will flee from you.\" Submission is named first, and the devil's flight is the promised result of resisting him.",
+      "evidence": "Resist the devil, and he will flee from you",
+      "sourceVerseId": 1621,
+      "supportingVerses": [
+        {
+          "reference": "James 4:7",
+          "text": "Be subject therefore to God. Resist the devil, and he will flee from you."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-015",
+      "category": "Deliverance",
+      "statement": "The command to cleanse ourselves from all defilement of the flesh says nothing about defilement of the spirit.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "purity",
+        "flesh-and-spirit",
+        "holiness"
+      ],
+      "explanation": "2 Corinthians 7:1 commands us to \"cleanse ourselves from all defilement of flesh and spirit.\" The verse names the spirit as well as the flesh, so a command that mentions only the flesh leaves out half of what is written.",
+      "evidence": "cleanse ourselves from all defilement of flesh and spirit",
+      "sourceVerseId": 1623,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 7:1",
+          "text": "Having therefore these promises, beloved, let’s cleanse ourselves from all defilement of flesh and spirit, perfecting holiness in the fear of God."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-016",
+      "category": "Deliverance",
+      "statement": "Matthew 4:24 reports that people brought the sick and demonized to Jesus, but that he healed the demonized while leaving the diseased unhealed.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "healing",
+        "crowds",
+        "demonized"
+      ],
+      "explanation": "Matthew 4:24 lists the sick, those with diseases and torments, the demonized, epileptics, and paralytics, then says \"and he healed them.\" The healing is not limited to one group on that list.",
+      "evidence": "demonized, epileptics, and paralytics; and he healed them",
+      "sourceVerseId": 1635,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 4:24",
+          "text": "The report about him went out into all Syria. They brought to him all who were sick, afflicted with various diseases and torments, demonized, epileptics, and paralytics; and he healed them."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-017",
+      "category": "Deliverance",
+      "statement": "In Mark 11:23 Jesus locates the condition for the promise in the speaker's own heart, where doubt is excluded and belief that what he says is happening takes its place.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "mountain-moving",
+        "doubt",
+        "belief"
+      ],
+      "explanation": "Mark 11:23 says whoever speaks to the mountain and \"doesn’t doubt in his heart, but believes that what he says is happening\" will \"have whatever he says.\" The condition is inward — belief rather than doubt — not the size of the obstacle.",
+      "evidence": "doesn’t doubt in his heart, but believes that what he says is happening",
+      "sourceVerseId": 1627,
+      "supportingVerses": [
+        {
+          "reference": "Mark 11:23",
+          "text": "For most certainly I tell you, whoever may tell this mountain, ‘Be taken up and cast into the sea,’ and doesn’t doubt in his heart, but believes that what he says is happening, he shall have whatever he says."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-018",
+      "category": "Deliverance",
+      "statement": "The command to heal the sick and cast out demons is paired with an instruction to collect payment for ministry.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "ministry",
+        "giving",
+        "healing"
+      ],
+      "explanation": "Matthew 10:8 commands healing, cleansing, and casting out demons, then adds, \"Freely you received, so freely give.\" An instruction to collect payment reverses that.",
+      "evidence": "Freely you received, so freely give",
+      "sourceVerseId": 1628,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 10:8",
+          "text": "Heal the sick, cleanse the lepers, and cast out demons. Freely you received, so freely give."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-019",
+      "category": "Deliverance",
+      "statement": "Ephesians 4:27 instructs believers to give the devil a place rather than refuse him a foothold.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "devil",
+        "foothold",
+        "resisting"
+      ],
+      "explanation": "Ephesians 4:27 says \"don’t give place to the devil.\" The command refuses the devil a foothold; it does not instruct believers to grant him one.",
+      "evidence": "don’t give place to the devil",
+      "sourceVerseId": 1625,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 4:27",
+          "text": "and don’t give place to the devil."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-020",
+      "category": "Deliverance",
+      "statement": "Paul commanded the spirit to come out of her in the name of Jesus Christ, and it came out that very hour.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "paul",
+        "deliverance",
+        "name-of-jesus"
+      ],
+      "explanation": "Acts 16:18 records Paul saying, \"I command you in the name of Jesus Christ to come out of her!\" and then notes, \"It came out that very hour\" — the command is in Jesus' name and the deliverance is immediate.",
+      "evidence": "I command you in the name of Jesus Christ to come out of her!” It came out that very hour",
+      "sourceVerseId": 1634,
+      "supportingVerses": [
+        {
+          "reference": "Acts 16:18",
+          "text": "She was doing this for many days. But Paul, becoming greatly annoyed, turned and said to the spirit, “I command you in the name of Jesus Christ to come out of her!” It came out that very hour."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-021",
+      "category": "Deliverance",
+      "statement": "Luke 10:19 gives authority to tread on serpents and scorpions and over all the power of the enemy, and adds that nothing will in any way hurt you.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "authority",
+        "enemy",
+        "protection"
+      ],
+      "explanation": "Luke 10:19 gives \"authority to tread on serpents and scorpions, and over all the power of the enemy,\" and then promises, \"Nothing will in any way hurt you.\" Both the commission and the protection are stated.",
+      "evidence": "authority to tread on serpents and scorpions, and over all the power of the enemy",
+      "sourceVerseId": 1633,
+      "supportingVerses": [
+        {
+          "reference": "Luke 10:19",
+          "text": "Behold, I give you authority to tread on serpents and scorpions, and over all the power of the enemy. Nothing will in any way hurt you."
+        }
+      ]
+    },
+    {
+      "id": "deliverance-tf-022",
+      "category": "Deliverance",
+      "statement": "First John 1:9 promises forgiveness for confessed sins but stops short of promising cleansing from unrighteousness.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "confession",
+        "forgiveness",
+        "cleansing"
+      ],
+      "explanation": "1 John 1:9 joins the two promises: \"he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness.\" Cleansing is promised as surely as forgiveness.",
+      "evidence": "to forgive us the sins and to cleanse us from all unrighteousness",
+      "sourceVerseId": 1626,
+      "supportingVerses": [
+        {
+          "reference": "1 John 1:9",
+          "text": "If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness."
+        }
+      ]
+    }
+  ]
+}

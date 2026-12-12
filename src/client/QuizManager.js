@@ -795,8 +795,72 @@
         };
     }
 
-    // 4. True/False mode (uses quizData.trueFalse or auto-generates)
+    // Comprehension banks (data/true-false/*.json) replace the old
+    // reference/category true-false questions when available.
+    function canUseTrueFalseBank(verse) {
+        if (typeof window === 'undefined' || !window.TrueFalseBank || !window.TrueFalseBank.isReady()) {
+            return false;
+        }
+        try {
+            if (typeof I18n !== 'undefined' && typeof I18n.getLang === 'function' && I18n.getLang() !== 'en') {
+                return false;
+            }
+        } catch (err) {
+            // If i18n is unavailable, assume English.
+        }
+        // Never replace a mission focus test or a fight-specific verse.
+        if (missionFinalFocusTest || missionQuizRuntime.currentFightNumber > 0) return false;
+        if (verse && verse.isMissionFocusVerse) return false;
+        return true;
+    }
+
+    function buildBankTrueFalseQuiz(question) {
+        const bankVerse = question && question.supportingVerses && question.supportingVerses[0];
+        if (!bankVerse || !question.statement) return null;
+
+        const isTrue = question.answer === true;
+        const trueLabel = typeof t === 'function' ? t('quiz.trueFalse') : 'TRUE';
+        const falseLabel = typeof t === 'function' ? t('quiz.falseOption') : 'FALSE';
+
+        return {
+            mode: 'true_false',
+            promptText: bankVerse.text,
+            questionLabel: 'True or false?',
+            options: [
+                { text: trueLabel, isCorrect: isTrue },
+                { text: falseLabel, isCorrect: !isTrue }
+            ],
+            correctAnswer: isTrue ? trueLabel : falseLabel,
+            verseReference: bankVerse.reference,
+            verseText: bankVerse.text,
+            contentCategory: question.category,
+            answerRevealText: bankVerse.text,
+            bankQuestion: true,
+            bankId: question.id,
+            bankStatement: question.statement,
+            bankExplanation: question.explanation,
+            bankEvidence: question.evidence,
+            bankAnswer: isTrue,
+            bankDifficulty: question.difficulty,
+            bankTrapType: question.trapType,
+            bankTags: question.tags,
+            showBankReveal: false,
+            userWasCorrect: null,
+            verseWordCount: bankVerse.text.trim().split(/\s+/).length
+        };
+    }
+
+    // 4. True/False mode (uses a comprehension bank, quizData.trueFalse, or auto-generates)
     function generateTrueFalseQuiz(verse) {
+        if (canUseTrueFalseBank(verse)) {
+            const category = vQuality || (verse && verse.Category);
+            const bankQuestion = window.TrueFalseBank.pick(category);
+            if (bankQuestion) {
+                const bankQuiz = buildBankTrueFalseQuiz(bankQuestion);
+                if (bankQuiz) return bankQuiz;
+            }
+        }
+
         let qd = verse.quizData && verse.quizData.trueFalse;
         if (!qd) {
             qd = autoGenerateTrueFalse(verse);
@@ -1254,6 +1318,9 @@
         // Cloze quizzes have their own handler
         if (currentQuiz.mode === 'cloze') return;
 
+        // The bank reveal is already showing; ignore extra taps on the old buttons.
+        if (currentQuiz.showBankReveal) return;
+
         // Need-comparison items are not tied to a verse in organizedVerses, so
         // they score without the quality-index bookkeeping below.
         if (currentQuiz.mode === 'need_comparison') {
@@ -1279,6 +1346,10 @@
         }
 
         const isCorrect = selectedOption.isCorrect;
+        if (currentQuiz.bankQuestion) {
+            currentQuiz.showBankReveal = true;
+            currentQuiz.userWasCorrect = isCorrect;
+        }
         const activeQuality = (currentQuiz.contentCategory && organizedVerses && organizedVerses[currentQuiz.contentCategory])
             ? currentQuiz.contentCategory
             : vQuality;
@@ -1340,7 +1411,7 @@
 
             const correctVerse = organizedVerses[vQuality] && organizedVerses[vQuality][currentVerseIndex];
             answerFullVerse = currentQuiz.answerRevealText || (correctVerse ? correctVerse.Text : '');
-            setAnswerResultTimeout(4500);
+            setAnswerResultTimeout(currentQuiz.bankQuestion ? 9000 : 4500);
 
             // Track verse learning via music (if available)
             if (typeof window.MusicManager !== 'undefined' && window.MusicManager.recordVerseLearned) {
@@ -1356,7 +1427,7 @@
             qualityIndex[activeQuality] = (qualityIndex[activeQuality] + 1) % currentQualityEntries.length;
             const wrongVerse = currentQualityEntries[currentVerseIndex];
             answerFullVerse = currentQuiz.answerRevealText || (wrongVerse ? wrongVerse.Text : '');
-            setAnswerResultTimeout(4500);
+            setAnswerResultTimeout(currentQuiz.bankQuestion ? 9000 : 4500);
 
             if (!incorrectAnswerReferences.includes(currentReference)) {
                 incorrectAnswerReferences.push(currentReference);

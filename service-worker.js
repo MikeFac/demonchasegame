@@ -1,4 +1,4 @@
-var CACHE_NAME = 'versebattles-v14';
+var CACHE_NAME = 'versebattles-v15';
 
 // HTML routes that should behave like part of the installable app.
 var APP_NAVIGATION_PATHS = {
@@ -173,6 +173,11 @@ self.addEventListener('fetch', function (event) {
     if (url.pathname.startsWith('/audio/')) return;  // Verse songs - managed by VerseSongService
     if (url.pathname.startsWith('/public/audio')) return;
     if (url.pathname.startsWith('/missions/') && url.pathname.endsWith('.json')) {
+        event.respondWith(fetch(event.request));
+        return;
+    }
+    // True/False banks are content, not app shell: always fetch fresh.
+    if (url.pathname.startsWith('/data/true-false/')) {
         event.respondWith(fetch(event.request));
         return;
     }

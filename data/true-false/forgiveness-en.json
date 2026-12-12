@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Forgiveness",
+  "categoryKey": "forgiveness",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Forgiveness category (94 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 16,
+    "false": 14
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 19,
+    "hard": 5
+  },
+  "design": {
+    "goal": "Test comprehension of what the Forgiveness verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "forgiveness-tf-001",
+      "category": "Forgiveness",
+      "statement": "Our redemption and the forgiveness of our trespasses come through our own obedience, according to the riches of his grace.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "redemption",
+        "blood-of-christ",
+        "grace"
+      ],
+      "explanation": "Ephesians 1:7 says redemption and the forgiveness of trespasses are ours in him, through his blood, according to the riches of his grace. The claim swaps Christ's blood for our own obedience, a means the verse never names.",
+      "evidence": "we have our redemption through his blood",
+      "sourceVerseId": 1092,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 1:7",
+          "text": "In him we have our redemption through his blood, the forgiveness of our trespasses, according to the riches of his grace"
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-002",
+      "category": "Forgiveness",
+      "statement": "Jesus asked the Father to forgive those who were crucifying him, giving as the reason that they did not know what they were doing.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "crucifixion",
+        "ignorance",
+        "intercession"
+      ],
+      "explanation": "Luke 23:33-34 records that after they crucified him, Jesus prayed, \"Father, forgive them, for they don't know what they are doing.\" The statement keeps both the request and the reason the verse supplies.",
+      "evidence": "Father, forgive them, for they don’t know what they are doing.",
+      "sourceVerseId": 1133,
+      "supportingVerses": [
+        {
+          "reference": "Luke 23:33-34",
+          "text": "When they came to the place that is called “The Skull”, they crucified him there with the criminals, one on the right and the other on the left. Jesus said,“Father, forgive them, for they don’t know what they are doing.” Dividing his garments among them, they cast lots."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-003",
+      "category": "Forgiveness",
+      "statement": "Jesus makes forgiving others while at prayer conditional on the offender having first apologised, so that the Father may forgive you.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "prayer",
+        "forgiving-others",
+        "conditions"
+      ],
+      "explanation": "Mark 11:25 says to forgive \"if you have anything against anyone\" — no apology or request from the offender is required. The claim adds a condition the verse does not state, so it is false.",
+      "evidence": "forgive, if you have anything against anyone",
+      "sourceVerseId": 1081,
+      "supportingVerses": [
+        {
+          "reference": "Mark 11:25",
+          "text": "Whenever you stand praying, forgive, if you have anything against anyone; so that your Father, who is in heaven, may also forgive you your transgressions."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-004",
+      "category": "Forgiveness",
+      "statement": "The psalmist says forgiveness is found with God, and makes that forgiveness the reason God is feared.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "forgiveness-with-god",
+        "fear",
+        "reverence"
+      ],
+      "explanation": "Psalms 130:4 reads, \"But there is forgiveness with you, therefore you are feared.\" The verse makes forgiveness the ground of that fear rather than an alternative to it, and the statement follows that logic.",
+      "evidence": "there is forgiveness with you, therefore you are feared",
+      "sourceVerseId": 1143,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 130:4",
+          "text": "But there is forgiveness with you, therefore you are feared."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-005",
+      "category": "Forgiveness",
+      "statement": "John says Jesus is the atoning sacrifice for our sins, but not for the whole world.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "scope_shift",
+      "tags": [
+        "atonement",
+        "whole-world",
+        "scope"
+      ],
+      "explanation": "1 John 2:2 widens the sacrifice: he is the atoning sacrifice for our sins, \"not for ours only, but also for the whole world.\" The claim turns that \"not only ... but also\" into an exclusion, reversing the scope the verse gives.",
+      "evidence": "not for ours only, but also for the whole world",
+      "sourceVerseId": 1144,
+      "supportingVerses": [
+        {
+          "reference": "1 John 2:2",
+          "text": "And he is the atoning sacrifice for our sins, and not for ours only, but also for the whole world."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-006",
+      "category": "Forgiveness",
+      "statement": "Jeremiah says no one will need to teach his neighbor to know Yahweh, because all will know him, from least to greatest — a promise grounded in God's forgiveness of their iniquity.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "new-covenant",
+        "knowledge-of-god",
+        "least-to-greatest"
+      ],
+      "explanation": "Jeremiah 31:34 says they will no longer teach one another to know Yahweh, \"for they will all know me, from their least to their greatest,\" and grounds that in \"I will forgive their iniquity.\" The statement keeps both the universal knowledge and its stated ground.",
+      "evidence": "for they will all know me, from their least to their greatest",
+      "sourceVerseId": 1127,
+      "supportingVerses": [
+        {
+          "reference": "Jeremiah 31:34",
+          "text": "They will no longer each teach his neighbor, and every man teach his brother, saying, ‘Know Yahweh;’ for they will all know me, from their least to their greatest,” says Yahweh, “for I will forgive their iniquity, and I will remember their sin no more.”"
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-007",
+      "category": "Forgiveness",
+      "statement": "Peter calls the crowd to be baptized in Jesus' name for the forgiveness of sins and to receive the Holy Spirit, treating repentance as optional.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "repentance",
+        "baptism",
+        "peters-sermon"
+      ],
+      "explanation": "Acts 2:38 begins \"Repent and be baptized, every one of you,\" joining repentance to baptism in the name of Jesus Christ for forgiveness of sins. Calling repentance optional drops a command the verse states.",
+      "evidence": "Repent and be baptized, every one of you",
+      "sourceVerseId": 1094,
+      "supportingVerses": [
+        {
+          "reference": "Acts 2:38",
+          "text": "Peter said to them, “Repent and be baptized, every one of you, in the name of Jesus Christ for the forgiveness of sins, and you will receive the gift of the Holy Spirit."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-008",
+      "category": "Forgiveness",
+      "statement": "Hatred stirs up strife, while love covers only the wrongs that are easy to overlook.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "scope_shift",
+      "tags": [
+        "love",
+        "strife",
+        "covering"
+      ],
+      "explanation": "Proverbs 10:12 says love \"covers all wrongs,\" not a selected few. Restricting the claim to wrongs that are easy to overlook narrows the scope the verse gives it.",
+      "evidence": "love covers all wrongs",
+      "sourceVerseId": 1091,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 10:12",
+          "text": "Hatred stirs up strife, but love covers all wrongs."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-009",
+      "category": "Forgiveness",
+      "statement": "Paul describes believers as rescued from darkness and brought into the Kingdom of God's beloved Son, in whom they have redemption — the forgiveness of sins.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "redemption",
+        "darkness",
+        "kingdom"
+      ],
+      "explanation": "Colossians 1:13-14 describes deliverance out of darkness, transfer into the Kingdom of the Son God loves, and redemption — the forgiveness of sins — in him. The statement keeps those elements in the order the verse gives them.",
+      "evidence": "in whom we have our redemption, the forgiveness of our sins",
+      "sourceVerseId": 1122,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 1:13-14",
+          "text": "who delivered us out of the power of darkness, and translated us into the Kingdom of the Son of his love, in whom we have our redemption, the forgiveness of our sins."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-010",
+      "category": "Forgiveness",
+      "statement": "Jesus says that withholding forgiveness from others has no bearing on whether the Father forgives our own trespasses.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "unforgiveness",
+        "father",
+        "trespasses"
+      ],
+      "explanation": "Matthew 6:15 states the opposite: if you do not forgive men their trespasses, neither will your Father forgive yours. Withholding forgiveness is directly tied to not being forgiven.",
+      "evidence": "neither will your Father forgive your trespasses",
+      "sourceVerseId": 1083,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:15",
+          "text": "But if you don’t forgive men their trespasses, neither will your Father forgive your trespasses."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-011",
+      "category": "Forgiveness",
+      "statement": "The psalm measures God's removal of transgressions by the distance of east from west, and compares his compassion to a father's compassion on his children.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "metaphor",
+      "tags": [
+        "east-from-west",
+        "fathers-compassion",
+        "distance"
+      ],
+      "explanation": "Psalms 103:12-13 uses the east-to-west distance for the removal of transgressions, then likens Yahweh's compassion to a father's compassion on his children. The statement preserves both images.",
+      "evidence": "As far as the east is from the west, so far has he removed our transgressions from us.",
+      "sourceVerseId": 1090,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 103:12-13",
+          "text": "As far as the east is from the west, so far has he removed our transgressions from us. Like a father has compassion on his children, so Yahweh has compassion on those who fear him."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-012",
+      "category": "Forgiveness",
+      "statement": "James joins mutual confession to mutual prayer and gives healing as the aim, adding that the insistent prayer of a righteous person is powerfully effective.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "confession",
+        "prayer",
+        "healing"
+      ],
+      "explanation": "James 5:16 links confession to one another with prayer for one another, names healing as the aim, and calls the insistent prayer of a righteous person powerfully effective. All three elements are in the verse.",
+      "evidence": "Confess your sins to one another and pray for one another, that you may be healed.",
+      "sourceVerseId": 1088,
+      "supportingVerses": [
+        {
+          "reference": "James 5:16",
+          "text": "Confess your sins to one another and pray for one another, that you may be healed. The insistent prayer of a righteous person is powerfully effective."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-013",
+      "category": "Forgiveness",
+      "statement": "Daniel says mercies and forgiveness belong to the Lord our God because the people have been faithful to him.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "mercy",
+        "rebellion",
+        "daniel"
+      ],
+      "explanation": "Daniel 9:9 names rebellion, not faithfulness, as the setting: mercies and forgiveness belong to the Lord our God \"for we have rebelled against him.\" The stated reason is replaced with its opposite.",
+      "evidence": "for we have rebelled against him",
+      "sourceVerseId": 1104,
+      "supportingVerses": [
+        {
+          "reference": "Daniel 9:9",
+          "text": "To the Lord our God belong mercies and forgiveness, for we have rebelled against him."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-014",
+      "category": "Forgiveness",
+      "statement": "Concealing his sins prospers a man, while the one who confesses and renounces them finds no mercy.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "contrast",
+      "tags": [
+        "concealing",
+        "confessing",
+        "mercy"
+      ],
+      "explanation": "Proverbs 28:13 sets the two side by side: the one who conceals does not prosper, while the one who confesses and renounces finds mercy. The claim swaps the outcomes.",
+      "evidence": "whoever confesses and renounces them finds mercy",
+      "sourceVerseId": 1102,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 28:13",
+          "text": "He who conceals his sins doesn’t prosper, but whoever confesses and renounces them finds mercy."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-015",
+      "category": "Forgiveness",
+      "statement": "Paul sets God's own forgiveness of us in Christ as the standard for how we are to forgive each other.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "inference",
+      "tags": [
+        "forgiving-others",
+        "standard",
+        "kindness"
+      ],
+      "explanation": "Ephesians 4:32 commands kindness, tenderheartedness, and forgiveness, then supplies the measure: \"just as God also in Christ forgave you.\" The statement restates that standard correctly, so it is true.",
+      "evidence": "just as God also in Christ forgave you",
+      "sourceVerseId": 1082,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 4:32",
+          "text": "And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-016",
+      "category": "Forgiveness",
+      "statement": "God invites his people to reason together, but says that sins red as crimson will stay crimson whatever happens.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "scarlet",
+        "snow",
+        "pardon"
+      ],
+      "explanation": "Isaiah 1:18 promises that scarlet sins \"shall be as white as snow\" and crimson \"as wool.\" The claim reverses the promised change and leaves the sins crimson instead.",
+      "evidence": "they shall be as white as snow",
+      "sourceVerseId": 1099,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 1:18",
+          "text": "“Come now, and let’s reason together,” says Yahweh:“Though your sins are as scarlet, they shall be as white as snow. Though they are red like crimson, they shall be as wool."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-017",
+      "category": "Forgiveness",
+      "statement": "Jesus moves Peter's proposed limit well past seven, telling him to forgive until seventy times seven.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "peters-question",
+        "seventy-times-seven",
+        "limit"
+      ],
+      "explanation": "Matthew 18:21-22 records Jesus declining Peter's \"until seven times\" and answering \"until seventy times seven.\" The statement keeps both the rejected number and the number Jesus gives.",
+      "evidence": "I don’t tell you until seven times, but, until seventy times seven",
+      "sourceVerseId": 1084,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 18:21-22",
+          "text": "Then Peter came and said to him, “Lord, how often shall my brother sin against me, and I forgive him? Until seven times?” Jesus said to him,“I don’t tell you until seven times, but, until seventy times seven."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-018",
+      "category": "Forgiveness",
+      "statement": "God's promise to hear from heaven, forgive sin, and heal the land is conditioned on his people humbling themselves and praying, with turning from their wicked ways not required.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "humbling",
+        "healing-land",
+        "turning"
+      ],
+      "explanation": "2 Chronicles 7:14 lists humbling, prayer, seeking God's face, and turning from wicked ways together as the condition for hearing, forgiving, and healing. Removing the turning changes the stated condition.",
+      "evidence": "and turn from their wicked ways",
+      "sourceVerseId": 1116,
+      "supportingVerses": [
+        {
+          "reference": "2 Chronicles 7:14",
+          "text": "if my people who are called by my name will humble themselves, pray, seek my face, and turn from their wicked ways, then I will hear from heaven, will forgive their sin, and will heal their land."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-019",
+      "category": "Forgiveness",
+      "statement": "Paul says there is now no condemnation for those in Christ Jesus who walk according to the Spirit rather than the flesh.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "no-condemnation",
+        "in-christ",
+        "walking"
+      ],
+      "explanation": "Romans 8:1 attaches freedom from condemnation to those in Christ Jesus \"who don't walk according to the flesh, but according to the Spirit.\" The statement keeps that qualifier instead of stopping at the familiar phrase \"no condemnation.\"",
+      "evidence": "no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit",
+      "sourceVerseId": 1123,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:1",
+          "text": "There is therefore now no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-020",
+      "category": "Forgiveness",
+      "statement": "Confessing our sins is met by a God who is faithful and righteous, and whose response includes cleansing from all unrighteousness as well as forgiveness.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "confession",
+        "faithfulness",
+        "cleansing"
+      ],
+      "explanation": "1 John 1:9 makes God's faithfulness and righteousness the ground of forgiveness when we confess, and joins cleansing from all unrighteousness to that forgiveness. The statement keeps both halves, so it is true.",
+      "evidence": "faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness",
+      "sourceVerseId": 1080,
+      "supportingVerses": [
+        {
+          "reference": "1 John 1:9",
+          "text": "If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-021",
+      "category": "Forgiveness",
+      "statement": "Isaiah calls the wicked to forsake his way, and says God will freely pardon him without any need to return to Yahweh.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "return",
+        "pardon",
+        "wicked"
+      ],
+      "explanation": "Isaiah 55:7 calls the wicked to forsake his way and adds \"Let him return to Yahweh\" before the promise of mercy and free pardon. The claim drops that return while keeping the pardon.",
+      "evidence": "he will freely pardon",
+      "sourceVerseId": 1108,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 55:7",
+          "text": "Let the wicked forsake his way, and the unrighteous man his thoughts.Let him return to Yahweh, and he will have mercy on him, to our God, for he will freely pardon."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-022",
+      "category": "Forgiveness",
+      "statement": "Jesus says a brother who sins and returns seven times in a single day, saying he repents, is still to be forgiven.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "repeated-sin",
+        "repentance",
+        "seventy-times"
+      ],
+      "explanation": "Luke 17:3-4 extends forgiveness to a brother who sins seven times in one day and returns each time saying he repents. The statement matches the verse's repeated-sin scenario.",
+      "evidence": "seven times in the day, and seven times returns",
+      "sourceVerseId": 1096,
+      "supportingVerses": [
+        {
+          "reference": "Luke 17:3-4",
+          "text": "Be careful. If your brother sins against you, rebuke him. If he repents, forgive him. If he sins against you seven times in the day, and seven times returns, saying, ‘I repent,’ you shall forgive him.”"
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-023",
+      "category": "Forgiveness",
+      "statement": "The Lord is described as good, ready to forgive, and abundant in loving kindness toward all who call on him.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "readiness-to-forgive",
+        "loving-kindness",
+        "calling"
+      ],
+      "explanation": "Psalms 86:5 calls the Lord good, ready to forgive, and abundant in loving kindness to all who call on him. The statement reproduces each of those descriptions, so it is true.",
+      "evidence": "ready to forgive, abundant in loving kindness",
+      "sourceVerseId": 1120,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 86:5",
+          "text": "For you, Lord, are good, and ready to forgive, abundant in loving kindness to all those who call on you."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-024",
+      "category": "Forgiveness",
+      "statement": "Micah praises God for treading iniquities under foot and casting sins into the depths of the sea, yet says God's anger is retained forever.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "anger",
+        "depths-of-the-sea",
+        "loving-kindness"
+      ],
+      "explanation": "Micah 7:18-19 says God does not retain his anger forever because he delights in loving kindness, and that he casts sins into the depths of the sea. The claim asserts an anger kept forever, which the verse denies.",
+      "evidence": "He doesn’t retain his anger forever",
+      "sourceVerseId": 1130,
+      "supportingVerses": [
+        {
+          "reference": "Micah 7:18-19",
+          "text": "Who is a God like you, who pardons iniquity, and passes over the disobedience of the remnant of his heritage? He doesn’t retain his anger forever, because he delights in loving kindness. He will again have compassion on us. He will tread our iniquities under foot. You will cast all their sins into the depths of the sea."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-025",
+      "category": "Forgiveness",
+      "statement": "Jesus says the woman's many sins are forgiven, giving her great love as the stated reason, and adds that one forgiven little loves little.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "detail",
+      "tags": [
+        "great-love",
+        "many-sins",
+        "forgiven-little"
+      ],
+      "explanation": "Luke 7:47 says her many sins \"are forgiven, for she loved much,\" then adds that one to whom little is forgiven loves little. The statement tracks both the verdict and the reason given.",
+      "evidence": "her sins, which are many, are forgiven, for she loved much",
+      "sourceVerseId": 1115,
+      "supportingVerses": [
+        {
+          "reference": "Luke 7:47",
+          "text": "Therefore I tell you, her sins, which are many, are forgiven, for she loved much. But one to whom little is forgiven, loves little.”"
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-026",
+      "category": "Forgiveness",
+      "statement": "God says he blots out transgressions for his own sake, and that he will not remember the sins.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "blotting-out",
+        "own-sake",
+        "not-remember"
+      ],
+      "explanation": "Isaiah 43:25 says God himself blots out transgressions \"for my own sake\" and will not remember the sins. The statement keeps both the ground he names and the promise.",
+      "evidence": "blots out your transgressions for my own sake",
+      "sourceVerseId": 1129,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 43:25",
+          "text": "I, even I, am he who blots out your transgressions for my own sake; and I will not remember your sins."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-027",
+      "category": "Forgiveness",
+      "statement": "Jesus says that judging and condemning others carry no matching consequence for the person who does them.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "judging",
+        "condemnation",
+        "measure"
+      ],
+      "explanation": "Luke 6:37 pairs each command with its consequence — do not judge and you will not be judged, do not condemn and you will not be condemned. The claim denies the pairing the verse makes explicit.",
+      "evidence": "Don’t judge, and you won’t be judged.",
+      "sourceVerseId": 1086,
+      "supportingVerses": [
+        {
+          "reference": "Luke 6:37",
+          "text": "Don’t judge, and you won’t be judged. Don’t condemn, and you won’t be condemned. Set free, and you will be set free."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-028",
+      "category": "Forgiveness",
+      "statement": "The petition asks God to forgive debts in the same way the one praying also forgives his own debtors.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "debts",
+        "lords-prayer",
+        "measure"
+      ],
+      "explanation": "Matthew 6:12 asks, \"Forgive us our debts, as we also forgive our debtors,\" applying the same standard in both directions. The statement captures that reciprocal \"as,\" so it is true.",
+      "evidence": "as we also forgive our debtors",
+      "sourceVerseId": 1093,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:12",
+          "text": "Forgive us our debts, as we also forgive our debtors."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-029",
+      "category": "Forgiveness",
+      "statement": "Jesus says the gift is to be left before the altar while the worshipper goes to be reconciled, and the offering comes after that.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "sequence",
+      "tags": [
+        "altar",
+        "reconciliation",
+        "gift"
+      ],
+      "explanation": "Matthew 5:23-24 orders the worshipper to leave the gift before the altar, be reconciled first, and then come and offer the gift. The statement follows the sequence the verse lays out.",
+      "evidence": "First be reconciled to your brother, and then come and offer your gift.",
+      "sourceVerseId": 1113,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 5:23-24",
+          "text": "“If therefore you are offering your gift at the altar, and there remember that your brother has anything against you, leave your gift there before the altar, and go your way. First be reconciled to your brother, and then come and offer your gift."
+        }
+      ]
+    },
+    {
+      "id": "forgiveness-tf-030",
+      "category": "Forgiveness",
+      "statement": "God promises that he will remember their sins and iniquities no more, and adds that he will bring them up again on a later day.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "remembering-sins",
+        "covenant",
+        "promise"
+      ],
+      "explanation": "Hebrews 10:17 gives God's promise as \"I will remember their sins and their iniquities no more.\" The claim adds a later review that the promise itself excludes.",
+      "evidence": "I will remember their sins and their iniquities no more.",
+      "sourceVerseId": 1124,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 10:17",
+          "text": "“I will remember their sins and their iniquities no more.”"
+        }
+      ]
+    }
+  ]
+}

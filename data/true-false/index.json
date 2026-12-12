@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "generatedAt": "2026-12-12",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "categoryCount": 21,
+  "totals": {
+    "questions": 581,
+    "true": 288,
+    "false": 293,
+    "easy": 121,
+    "medium": 366,
+    "hard": 94
+  },
+  "categories": [
+    {
+      "category": "Courage",
+      "categoryKey": "courage",
+      "file": "data/true-false/courage-en.json",
+      "targetQuestions": 15,
+      "totalQuestions": 15,
+      "answerDistribution": {
+        "true": 7,
+        "false": 8
+      },
+      "difficultyDistribution": {
+        "easy": 3,
+        "medium": 9,
+        "hard": 3
+      }
+    },
+    {
+      "category": "Deliverance",
+      "categoryKey": "deliverance",
+      "file": "data/true-false/deliverance-en.json",
+      "targetQuestions": 21,
+      "totalQuestions": 22,
+      "answerDistribution": {
+        "true": 11,
+        "false": 11
+      },
+      "difficultyDistribution": {
+        "easy": 4,
+        "medium": 14,
+        "hard": 4
+      }
+    },
+    {
+      "category": "Endurance",
+      "categoryKey": "endurance",
+      "file": "data/true-false/endurance-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 19,
+        "hard": 5
+      }
+    },
+    {
+      "category": "Faith",
+      "categoryKey": "faith",
+      "file": "data/true-false/faith-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 8,
+        "medium": 17,
+        "hard": 5
+      }
+    },
+    {
+      "category": "Focus",
+      "categoryKey": "focus",
+      "file": "data/true-false/focus-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 7,
+        "medium": 19,
+        "hard": 4
+      }
+    },
+    {
+      "category": "Forgiveness",
+      "categoryKey": "forgiveness",
+      "file": "data/true-false/forgiveness-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 16,
+        "false": 14
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 19,
+        "hard": 5
+      }
+    },
+    {
+      "category": "Good News",
+      "categoryKey": "good-news",
+      "file": "data/true-false/good-news-en.json",
+      "targetQuestions": 20,
+      "totalQuestions": 20,
+      "answerDistribution": {
+        "true": 10,
+        "false": 10
+      },
+      "difficultyDistribution": {
+        "easy": 4,
+        "medium": 13,
+        "hard": 3
+      }
+    },
+    {
+      "category": "Healing",
+      "categoryKey": "healing",
+      "file": "data/true-false/healing-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 20,
+        "hard": 4
+      }
+    },
+    {
+      "category": "Hope",
+      "categoryKey": "hope",
+      "file": "data/true-false/hope-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 20,
+        "hard": 4
+      }
+    },
+    {
+      "category": "Humility",
+      "categoryKey": "humility",
+      "file": "data/true-false/humility-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 17,
+        "hard": 7
+      }
+    },
+    {
+      "category": "Identity",
+      "categoryKey": "identity",
+      "file": "data/true-false/identity-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 18,
+        "hard": 6
+      }
+    },
+    {
+      "category": "Joy",
+      "categoryKey": "joy",
+      "file": "data/true-false/joy-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 20,
+        "hard": 4
+      }
+    },
+    {
+      "category": "Knowledge",
+      "categoryKey": "knowledge",
+      "file": "data/true-false/knowledge-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 7,
+        "medium": 19,
+        "hard": 4
+      }
+    },
+    {
+      "category": "Love",
+      "categoryKey": "love",
+      "file": "data/true-false/love-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 20,
+        "hard": 4
+      }
+    },
+    {
+      "category": "Power",
+      "categoryKey": "power",
+      "file": "data/true-false/power-en.json",
+      "targetQuestions": 20,
+      "totalQuestions": 20,
+      "answerDistribution": {
+        "true": 10,
+        "false": 10
+      },
+      "difficultyDistribution": {
+        "easy": 4,
+        "medium": 13,
+        "hard": 3
+      }
+    },
+    {
+      "category": "Praise",
+      "categoryKey": "praise",
+      "file": "data/true-false/praise-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 19,
+        "hard": 5
+      }
+    },
+    {
+      "category": "Prayer",
+      "categoryKey": "prayer",
+      "file": "data/true-false/prayer-en.json",
+      "targetQuestions": 24,
+      "totalQuestions": 24,
+      "answerDistribution": {
+        "true": 11,
+        "false": 13
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 15,
+        "hard": 3
+      }
+    },
+    {
+      "category": "Prophecy",
+      "categoryKey": "prophecy",
+      "file": "data/true-false/prophecy-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 18,
+        "hard": 6
+      }
+    },
+    {
+      "category": "Prosperity",
+      "categoryKey": "prosperity",
+      "file": "data/true-false/prosperity-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 14,
+        "false": 16
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 18,
+        "hard": 6
+      }
+    },
+    {
+      "category": "Purity",
+      "categoryKey": "purity",
+      "file": "data/true-false/purity-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 15,
+        "false": 15
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 21,
+        "hard": 3
+      }
+    },
+    {
+      "category": "Wisdom",
+      "categoryKey": "wisdom",
+      "file": "data/true-false/wisdom-en.json",
+      "targetQuestions": 30,
+      "totalQuestions": 30,
+      "answerDistribution": {
+        "true": 14,
+        "false": 16
+      },
+      "difficultyDistribution": {
+        "easy": 6,
+        "medium": 18,
+        "hard": 6
+      }
+    }
+  ]
+}

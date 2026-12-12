@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Hope",
+  "categoryKey": "hope",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Hope category (97 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 20,
+    "hard": 4
+  },
+  "design": {
+    "goal": "Test comprehension of what the Hope verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "hope-tf-001",
+      "category": "Hope",
+      "statement": "Proverbs 13:12 says hope deferred makes the heart glad, but a longing fulfilled is a tree of life.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "deferred-hope",
+        "longing",
+        "heart"
+      ],
+      "explanation": "Proverbs 13:12 says \"Hope deferred makes the heart sick, but when longing is fulfilled, it is a tree of life.\" The statement reverses the first clause, making deferred hope a cause of gladness.",
+      "evidence": "Hope deferred makes the heart sick",
+      "sourceVerseId": 1213,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 13:12",
+          "text": "Hope deferred makes the heart sick, but when longing is fulfilled, it is a tree of life."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-002",
+      "category": "Hope",
+      "statement": "The prayer in Romans 15:13 asks that believers abound in hope through their own disciplined effort rather than through the power of the Holy Spirit.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "prayer",
+        "holy-spirit",
+        "abounding"
+      ],
+      "explanation": "Romans 15:13 prays that the God of hope would fill believers with joy and peace in believing, \"that you may abound in hope in the power of the Holy Spirit.\" The power named is the Spirit's, not the believer's discipline.",
+      "evidence": "abound in hope in the power of the Holy Spirit",
+      "sourceVerseId": 1176,
+      "supportingVerses": [
+        {
+          "reference": "Romans 15:13",
+          "text": "Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-003",
+      "category": "Hope",
+      "statement": "Job 13:15 says that even with no hope, Job will still maintain his ways before God.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "resolute-faith",
+        "suffering",
+        "integrity"
+      ],
+      "explanation": "Job 13:15 says, \"I have no hope. Nevertheless, I will maintain my ways before him.\" The resolve to keep his ways stands despite the stated absence of hope.",
+      "evidence": "I have no hope. Nevertheless, I will maintain my ways before him.",
+      "sourceVerseId": 1262,
+      "supportingVerses": [
+        {
+          "reference": "Job 13:15",
+          "text": "Behold, he will kill me. I have no hope. Nevertheless, I will maintain my ways before him."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-004",
+      "category": "Hope",
+      "statement": "Romans 8:18 considers the sufferings of this present time worthy to be compared with the glory to be revealed, and even greater than it.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "suffering",
+        "glory",
+        "comparison"
+      ],
+      "explanation": "Romans 8:18 says \"the sufferings of this present time are not worthy to be compared with the glory which will be revealed toward us.\" The statement flips that verdict and then adds a comparison the verse denies.",
+      "evidence": "are not worthy to be compared with the glory which will be revealed toward us",
+      "sourceVerseId": 1249,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:18",
+          "text": "For I consider that the sufferings of this present time are not worthy to be compared with the glory which will be revealed toward us."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-005",
+      "category": "Hope",
+      "statement": "Romans 5:5 grounds the believer's hope in God's love poured into the heart through the Holy Spirit, so that hope does not disappoint.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "gods-love",
+        "holy-spirit",
+        "assurance"
+      ],
+      "explanation": "Romans 5:5 says hope \"doesn't disappoint us, because God's love has been poured into our hearts through the Holy Spirit who was given to us.\" The statement draws the same link between the poured-out love and a hope that holds.",
+      "evidence": "hope doesn’t disappoint us, because God’s love has been poured into our hearts",
+      "sourceVerseId": 1186,
+      "supportingVerses": [
+        {
+          "reference": "Romans 5:5",
+          "text": "and hope doesn’t disappoint us, because God’s love has been poured into our hearts through the Holy Spirit who was given to us."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-006",
+      "category": "Hope",
+      "statement": "Hebrews 6:19 pictures hope as an anchor of the soul, both sure and steadfast.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "anchor",
+        "soul",
+        "steadfastness"
+      ],
+      "explanation": "Hebrews 6:19 calls hope \"an anchor of the soul, a hope both sure and steadfast.\" The statement unpacks that image without changing it.",
+      "evidence": "This hope we have as an anchor of the soul, a hope both sure and steadfast",
+      "sourceVerseId": 1203,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 6:19",
+          "text": "This hope we have as an anchor of the soul, a hope both sure and steadfast and entering into that which is within the veil,"
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-007",
+      "category": "Hope",
+      "statement": "1 Peter 5:10 says the God of all grace will perfect, establish, strengthen, and settle you before you suffer.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "sequence",
+      "tags": [
+        "grace",
+        "suffering",
+        "restoration"
+      ],
+      "explanation": "1 Peter 5:10 places God's restoring work \"after you have suffered a little while.\" The statement puts that work before the suffering, reversing the order.",
+      "evidence": "after you have suffered a little while, perfect, establish, strengthen, and settle you",
+      "sourceVerseId": 1251,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 5:10",
+          "text": "But may the God of all grace, who called you to his eternal glory by Christ Jesus, after you have suffered a little while, perfect, establish, strengthen, and settle you."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-008",
+      "category": "Hope",
+      "statement": "Hebrews 3:6 says Christ is faithful as a Son over his house, and that we are his house if we hold fast our confidence and the glorying of our hope firm to the end.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "christs-faithfulness",
+        "house",
+        "steadfastness"
+      ],
+      "explanation": "Hebrews 3:6 calls Christ faithful as a Son over his house and then says, \"We are his house, if we hold fast our confidence and the glorying of our hope firm to the end.\" The statement keeps both the title and the condition.",
+      "evidence": "We are his house, if we hold fast our confidence and the glorying of our hope firm to the end",
+      "sourceVerseId": 1237,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 3:6",
+          "text": "but Christ is faithful as a Son over his house. We are his house, if we hold fast our confidence and the glorying of our hope firm to the end."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-009",
+      "category": "Hope",
+      "statement": "Proverbs 10:28 says the prospect of the righteous is joy, and that the hope of the wicked will stand firm.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "righteous",
+        "wicked",
+        "outcome"
+      ],
+      "explanation": "Proverbs 10:28 says the prospect of the righteous is joy, \"but the hope of the wicked will perish.\" The statement reverses the outcome for the wicked.",
+      "evidence": "but the hope of the wicked will perish",
+      "sourceVerseId": 1255,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 10:28",
+          "text": "The prospect of the righteous is joy, but the hope of the wicked will perish."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-010",
+      "category": "Hope",
+      "statement": "Romans 15:4 says the things written beforehand were written for our learning, so that through perseverance and the encouragement of the Scriptures we might have hope.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "scripture",
+        "perseverance",
+        "encouragement"
+      ],
+      "explanation": "Romans 15:4 states that whatever was written before was written for our learning, \"that through perseverance and through encouragement of the Scriptures we might have hope.\" The statement preserves both means that the verse names.",
+      "evidence": "through perseverance and through encouragement of the Scriptures we might have hope",
+      "sourceVerseId": 1182,
+      "supportingVerses": [
+        {
+          "reference": "Romans 15:4",
+          "text": "For whatever things were written before were written for our learning, that through perseverance and through encouragement of the Scriptures we might have hope."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-011",
+      "category": "Hope",
+      "statement": "Romans 8:28 limits the promise that all things work together for good to those who are called, and says nothing about loving God.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "providence",
+        "calling",
+        "love-of-god"
+      ],
+      "explanation": "Romans 8:28 says all things work together for good \"for those who love God, for those who are called according to his purpose.\" Both descriptions are given, so dropping love for God omits a stated condition.",
+      "evidence": "for those who love God, for those who are called according to his purpose",
+      "sourceVerseId": 1221,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:28",
+          "text": "We know that all things work together for good for those who love God, for those who are called according to his purpose."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-012",
+      "category": "Hope",
+      "statement": "Philippians 1:6 expresses confidence that God, having begun a good work, will abandon it before the day of Jesus Christ.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "confidence",
+        "good-work",
+        "completion"
+      ],
+      "explanation": "Philippians 1:6 is confident \"that he who began a good work in you will complete it until the day of Jesus Christ.\" The statement replaces completion with abandonment.",
+      "evidence": "he who began a good work in you will complete it until the day of Jesus Christ",
+      "sourceVerseId": 1273,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 1:6",
+          "text": "being confident of this very thing, that he who began a good work in you will complete it until the day of Jesus Christ."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-013",
+      "category": "Hope",
+      "statement": "1 Peter 3:15 tells believers to be ready to give a reason for the hope in them, and to do it with humility and fear.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "defense",
+        "humility",
+        "readiness"
+      ],
+      "explanation": "1 Peter 3:15 says to be \"always ready to give an answer to everyone who asks you a reason concerning the hope that is in you, with humility and fear.\" The statement keeps both the readiness and the manner of answering.",
+      "evidence": "Always be ready to give an answer to everyone who asks you a reason concerning the hope that is in you, with humility and fear",
+      "sourceVerseId": 1197,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 3:15",
+          "text": "But sanctify the Lord God in your hearts. Always be ready to give an answer to everyone who asks you a reason concerning the hope that is in you, with humility and fear,"
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-014",
+      "category": "Hope",
+      "statement": "1 Thessalonians 5:8 makes faith and love the helmet and the hope of salvation the breastplate.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "armor",
+        "faith-love",
+        "salvation"
+      ],
+      "explanation": "1 Thessalonians 5:8 speaks of \"putting on the breastplate of faith and love, and for a helmet, the hope of salvation.\" The statement swaps the two pieces of armor.",
+      "evidence": "putting on the breastplate of faith and love, and for a helmet, the hope of salvation",
+      "sourceVerseId": 1202,
+      "supportingVerses": [
+        {
+          "reference": "1 Thessalonians 5:8",
+          "text": "But since we belong to the day, let’s be sober, putting on the breastplate of faith and love, and for a helmet, the hope of salvation."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-015",
+      "category": "Hope",
+      "statement": "Acts 24:15 describes a hope toward God that includes a resurrection of the dead for the just but not for the unjust.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "resurrection",
+        "justice",
+        "hope"
+      ],
+      "explanation": "Acts 24:15 says the hope is \"that there will be a resurrection of the dead, both of the just and unjust.\" Restricting it to the just drops the unjust, whom the verse also names.",
+      "evidence": "there will be a resurrection of the dead, both of the just and unjust",
+      "sourceVerseId": 1269,
+      "supportingVerses": [
+        {
+          "reference": "Acts 24:15",
+          "text": "having hope toward God, which these also themselves look for, that there will be a resurrection of the dead, both of the just and unjust."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-016",
+      "category": "Hope",
+      "statement": "1 Thessalonians 4:13 says believers are not to grieve over those who have fallen asleep in the same way as those who have no hope.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "grief",
+        "death",
+        "hope"
+      ],
+      "explanation": "1 Thessalonians 4:13 says Paul does not want the brothers ignorant about those who have fallen asleep, \"so that you don’t grieve like the rest, who have no hope.\" The verse distinguishes the believers' grief from the hopeless grief of those without hope.",
+      "evidence": "so that you don’t grieve like the rest, who have no hope",
+      "sourceVerseId": 1235,
+      "supportingVerses": [
+        {
+          "reference": "1 Thessalonians 4:13",
+          "text": "But we don’t want you to be ignorant, brothers, concerning those who have fallen asleep, so that you don’t grieve like the rest, who have no hope."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-017",
+      "category": "Hope",
+      "statement": "1 Peter 1:3 says believers were born again to a living hope through their own obedience rather than through the resurrection of Jesus Christ.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "new-birth",
+        "resurrection",
+        "mercy"
+      ],
+      "explanation": "1 Peter 1:3 says God, according to his great mercy, caused us \"to be born again to a living hope through the resurrection of Jesus Christ from the dead.\" The new birth is grounded in Christ's resurrection, not in human obedience.",
+      "evidence": "to a living hope through the resurrection of Jesus Christ from the dead",
+      "sourceVerseId": 1181,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 1:3",
+          "text": "Blessed be the God and Father of our Lord Jesus Christ, who according to his great mercy caused us to be born again to a living hope through the resurrection of Jesus Christ from the dead,"
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-018",
+      "category": "Hope",
+      "statement": "Psalms 39:7 answers its own question about what the psalmist waits for by saying that his hope is in the Lord.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "waiting",
+        "trust",
+        "lord"
+      ],
+      "explanation": "Psalms 39:7 asks, \"Now, Lord, what do I wait for?\" and answers, \"My hope is in you.\" The statement accurately restates where the psalmist's expectation rests.",
+      "evidence": "My hope is in you.",
+      "sourceVerseId": 1183,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 39:7",
+          "text": "Now, Lord, what do I wait for? My hope is in you."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-019",
+      "category": "Hope",
+      "statement": "Zephaniah 3:17 says God is among his people as a mighty one who saves, and that he will rejoice over them with singing.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "gods-presence",
+        "salvation",
+        "rejoicing"
+      ],
+      "explanation": "Zephaniah 3:17 says Yahweh your God is among you, \"a mighty one who will save,\" and that \"He will rejoice over you with singing.\" The statement restates both the saving presence and the rejoicing.",
+      "evidence": "He will rejoice over you with singing.",
+      "sourceVerseId": 1198,
+      "supportingVerses": [
+        {
+          "reference": "Zephaniah 3:17",
+          "text": "Yahweh, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-020",
+      "category": "Hope",
+      "statement": "Revelation 21:4 promises that God will wipe away every tear, though death, mourning, and pain will continue.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "tears",
+        "death",
+        "renewal"
+      ],
+      "explanation": "Revelation 21:4 says God \"will wipe away every tear from their eyes,\" adding that \"Death will be no more; neither will there be mourning, nor crying, nor pain any more.\" The added clause has death and pain continuing, contrary to the verse.",
+      "evidence": "Death will be no more; neither will there be mourning, nor crying, nor pain any more",
+      "sourceVerseId": 1190,
+      "supportingVerses": [
+        {
+          "reference": "Revelation 21:4",
+          "text": "He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away.”"
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-021",
+      "category": "Hope",
+      "statement": "In Lamentations 3:24 the soul's reason for hoping in Yahweh is that Yahweh is its portion.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "portion",
+        "soul",
+        "trust"
+      ],
+      "explanation": "Lamentations 3:24 has the soul say, \"Yahweh is my portion,\" and then conclude, \"Therefore I will hope in him.\" The hope rests on Yahweh himself being its portion.",
+      "evidence": "Therefore I will hope in him",
+      "sourceVerseId": 1201,
+      "supportingVerses": [
+        {
+          "reference": "Lamentations 3:24",
+          "text": "“Yahweh is my portion,” says my soul.“Therefore I will hope in him.”"
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-022",
+      "category": "Hope",
+      "statement": "Romans 8:24 reasons that hope by its nature concerns what is not yet seen, since no one hopes for what he already sees.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "unseen",
+        "salvation",
+        "reasoning"
+      ],
+      "explanation": "Romans 8:24 argues, \"hope that is seen is not hope. For who hopes for that which he sees?\" The conclusion that hope is directed at the unseen follows from the verse's own reasoning.",
+      "evidence": "hope that is seen is not hope. For who hopes for that which he sees?",
+      "sourceVerseId": 1206,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:24",
+          "text": "For we were saved in hope, but hope that is seen is not hope. For who hopes for that which he sees?"
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-023",
+      "category": "Hope",
+      "statement": "Isaiah 40:31 says that those who wait for Yahweh will grow weary as they run, though they will not faint as they walk.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "waiting",
+        "strength",
+        "eagles"
+      ],
+      "explanation": "Isaiah 40:31 promises that those who wait for Yahweh \"will run, and not be weary\" and \"will walk, and not faint.\" The statement reverses the first promise by making weariness the result of running.",
+      "evidence": "They will run, and not be weary.",
+      "sourceVerseId": 1179,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 40:31",
+          "text": "but those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-024",
+      "category": "Hope",
+      "statement": "God's thoughts toward his people are thoughts of peace and not of evil, and his aim is to give them hope and a future.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "gods-plans",
+        "peace",
+        "future"
+      ],
+      "explanation": "Jeremiah 29:11 says God's thoughts toward his people are \"thoughts of peace, and not of evil, to give you hope and a future.\" The statement keeps both the contrast with evil and the stated aim of giving hope and a future.",
+      "evidence": "thoughts of peace, and not of evil, to give you hope and a future",
+      "sourceVerseId": 1175,
+      "supportingVerses": [
+        {
+          "reference": "Jeremiah 29:11",
+          "text": "For I know the thoughts that I think toward you,” says Yahweh, “thoughts of peace, and not of evil, to give you hope and a future."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-025",
+      "category": "Hope",
+      "statement": "Titus 3:7 says we are made heirs according to the hope of eternal life because we were justified by our own good works.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "grace",
+        "justification",
+        "inheritance"
+      ],
+      "explanation": "Titus 3:7 says that \"being justified by his grace, we might be made heirs according to the hope of eternal life.\" Justification is by his grace, so substituting good works changes the basis the verse gives.",
+      "evidence": "being justified by his grace, we might be made heirs according to the hope of eternal life",
+      "sourceVerseId": 1196,
+      "supportingVerses": [
+        {
+          "reference": "Titus 3:7",
+          "text": "that being justified by his grace, we might be made heirs according to the hope of eternal life."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-026",
+      "category": "Hope",
+      "statement": "Ephesians 1:18 prays for enlightened hearts so believers may know the hope of his calling, but locates the riches of his glorious inheritance in the angels rather than in the saints.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "calling",
+        "inheritance",
+        "enlightenment"
+      ],
+      "explanation": "Ephesians 1:18 speaks of \"the riches of the glory of his inheritance in the saints.\" Naming angels instead of the saints relocates what the verse places among God's holy people.",
+      "evidence": "the riches of the glory of his inheritance in the saints",
+      "sourceVerseId": 1207,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 1:18",
+          "text": "having the eyes of your hearts enlightened, that you may know what is the hope of his calling, and what are the riches of the glory of his inheritance in the saints,"
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-027",
+      "category": "Hope",
+      "statement": "Zechariah 9:12 calls its hearers prisoners of hope and promises to restore double to them.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "prisoners-of-hope",
+        "restoration",
+        "stronghold"
+      ],
+      "explanation": "Zechariah 9:12 calls them \"prisoners of hope\" and promises, \"I will restore double to you.\" The statement keeps both the image and the promise.",
+      "evidence": "you prisoners of hope! Even today I declare that I will restore double to you",
+      "sourceVerseId": 1257,
+      "supportingVerses": [
+        {
+          "reference": "Zechariah 9:12",
+          "text": "Turn to the stronghold, you prisoners of hope! Even today I declare that I will restore double to you."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-028",
+      "category": "Hope",
+      "statement": "Psalms 71:5 calls the Lord Yahweh both his hope and his confidence from his youth.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "confidence",
+        "youth",
+        "lord"
+      ],
+      "explanation": "Psalms 71:5 addresses God as \"my hope, Lord Yahweh, my confidence from my youth.\" The statement keeps both titles and the time frame that the verse gives.",
+      "evidence": "you are my hope, Lord Yahweh, my confidence from my youth",
+      "sourceVerseId": 1194,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 71:5",
+          "text": "For you are my hope, Lord Yahweh, my confidence from my youth."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-029",
+      "category": "Hope",
+      "statement": "Colossians 1:27 names the mystery among the Gentiles as Christ above you, the hope of glory.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "mystery",
+        "indwelling",
+        "glory"
+      ],
+      "explanation": "Colossians 1:27 identifies the mystery as \"Christ in you, the hope of glory.\" Changing \"in you\" to \"above you\" replaces the indwelling that the verse actually names.",
+      "evidence": "which is Christ in you, the hope of glory",
+      "sourceVerseId": 1184,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 1:27",
+          "text": "to whom God was pleased to make known what are the riches of the glory of this mystery among the Gentiles, which is Christ in you, the hope of glory."
+        }
+      ]
+    },
+    {
+      "id": "hope-tf-030",
+      "category": "Hope",
+      "statement": "Psalms 130:7 calls Israel to hope in Yahweh because there is loving kindness and abundant redemption with him.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "loving-kindness",
+        "redemption",
+        "israel"
+      ],
+      "explanation": "Psalms 130:7 calls Israel to \"hope in Yahweh, for there is loving kindness with Yahweh,\" adding that \"Abundant redemption is with him.\" The statement gives both reasons the verse supplies for hoping in him.",
+      "evidence": "Abundant redemption is with him.",
+      "sourceVerseId": 1252,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 130:7",
+          "text": "Israel, hope in Yahweh, for there is loving kindness with Yahweh.Abundant redemption is with him."
+        }
+      ]
+    }
+  ]
+}

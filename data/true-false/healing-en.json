@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Healing",
+  "categoryKey": "healing",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Healing category (97 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 20,
+    "hard": 4
+  },
+  "design": {
+    "goal": "Test comprehension of what the Healing verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [
+    "Removed 1 duplicate row(s) with the same reference and text."
+  ],
+  "questions": [
+    {
+      "id": "healing-tf-001",
+      "category": "Healing",
+      "statement": "Deuteronomy 7:15 promises to take away all sickness from the people and to lay Egypt's evil diseases on those who hate them.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "detail",
+      "tags": [
+        "sickness",
+        "egypt",
+        "enemies"
+      ],
+      "explanation": "Deuteronomy 7:15 says Yahweh \"will take away from you all sickness\" and \"will put none of the evil diseases of Egypt\" on you, \"but will lay them on all those who hate you.\" Both halves of the statement are in the verse.",
+      "evidence": "will lay them on all those who hate you",
+      "sourceVerseId": 512,
+      "supportingVerses": [
+        {
+          "reference": "Deuteronomy 7:15",
+          "text": "Yahweh will take away from you all sickness; and he will put none of the evil diseases of Egypt, which you know, on you, but will lay them on all those who hate you."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-002",
+      "category": "Healing",
+      "statement": "Isaiah 53:5 says the punishment that brought us peace fell on us rather than on him.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "atonement",
+        "peace",
+        "servant"
+      ],
+      "explanation": "Isaiah 53:5 says \"The punishment that brought our peace was on him,\" not on us. Reversing who bore the punishment inverts the verse's central contrast.",
+      "evidence": "The punishment that brought our peace was on him",
+      "sourceVerseId": 497,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 53:5",
+          "text": "But he was pierced for our transgressions. He was crushed for our iniquities. The punishment that brought our peace was on him, and by his wounds we are healed."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-003",
+      "category": "Healing",
+      "statement": "Proverbs 16:24 compares pleasant words to a honeycomb that is sweet to the soul and health to the bones.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "words",
+        "honeycomb",
+        "health"
+      ],
+      "explanation": "Proverbs 16:24 says, \"Pleasant words are a honeycomb, sweet to the soul, and health to the bones.\" The statement preserves both effects the image carries — sweetness to the soul and health to the bones.",
+      "evidence": "Pleasant words are a honeycomb",
+      "sourceVerseId": 523,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 16:24",
+          "text": "Pleasant words are a honeycomb, sweet to the soul, and health to the bones."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-004",
+      "category": "Healing",
+      "statement": "James 5:15 makes the prayer of faith the means of healing the sick, but says nothing about what happens if that person has sinned.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "prayer",
+        "faith",
+        "forgiveness"
+      ],
+      "explanation": "James 5:15 adds a second promise the statement drops: \"If he has committed sins, he will be forgiven.\" The verse addresses sin directly, so claiming silence on it is false.",
+      "evidence": "If he has committed sins, he will be forgiven.",
+      "sourceVerseId": 492,
+      "supportingVerses": [
+        {
+          "reference": "James 5:15",
+          "text": "and the prayer of faith will heal him who is sick, and the Lord will raise him up. If he has committed sins, he will be forgiven."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-005",
+      "category": "Healing",
+      "statement": "Mark 16:18 says believers will lay hands on the sick, but that recovery comes through medical treatment rather than through that laying on of hands.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "believers",
+        "laying-on-hands",
+        "recovery"
+      ],
+      "explanation": "Mark 16:18 says believers \"shall lay hands on the sick and they shall recover.\" Recovery is tied to that laying on of hands; substituting medical treatment replaces the means the verse gives.",
+      "evidence": "lay hands on the sick and they shall recover",
+      "sourceVerseId": 1657,
+      "supportingVerses": [
+        {
+          "reference": "Mark 16:18",
+          "text": "Those who believe - they shall lay hands on the sick and they shall recover."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-006",
+      "category": "Healing",
+      "statement": "Psalms 147:3 pictures God healing the brokenhearted and binding up their wounds.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "brokenhearted",
+        "wounds",
+        "compassion"
+      ],
+      "explanation": "Psalms 147:3 says \"He heals the broken in heart, and binds up their wounds.\" The statement unpacks both images — healing the broken heart and bandaging wounds — without changing them.",
+      "evidence": "He heals the broken in heart",
+      "sourceVerseId": 499,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 147:3",
+          "text": "He heals the broken in heart, and binds up their wounds."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-007",
+      "category": "Healing",
+      "statement": "2 Chronicles 7:14 makes the healing of the land follow on humbling, prayer, seeking God's face, and turning from wicked ways.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "humility",
+        "repentance",
+        "healing-land"
+      ],
+      "explanation": "2 Chronicles 7:14 lists the conditions — humble themselves, pray, seek my face, turn from their wicked ways — and then promises, \"I will hear from heaven, will forgive their sin, and will heal their land.\" The healing is the result of that sequence.",
+      "evidence": "will forgive their sin, and will heal their land",
+      "sourceVerseId": 519,
+      "supportingVerses": [
+        {
+          "reference": "2 Chronicles 7:14",
+          "text": "if my people who are called by my name will humble themselves, pray, seek my face, and turn from their wicked ways, then I will hear from heaven, will forgive their sin, and will heal their land."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-008",
+      "category": "Healing",
+      "statement": "Psalms 41:3 says Yahweh sustains the sick person on his sickbed but does not restore him from his bed of illness.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "sustaining",
+        "restoration",
+        "sickbed"
+      ],
+      "explanation": "Psalms 41:3 promises both: Yahweh \"will sustain him on his sickbed, and restore him from his bed of illness.\" The statement keeps the first half and denies the second, which the verse explicitly affirms.",
+      "evidence": "restore him from his bed of illness",
+      "sourceVerseId": 498,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 41:3",
+          "text": "Yahweh will sustain him on his sickbed, and restore him from his bed of illness."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-009",
+      "category": "Healing",
+      "statement": "1 Peter 2:24 says we were healed by our own efforts at righteous living rather than by his wounds.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "atonement",
+        "wounds",
+        "righteousness"
+      ],
+      "explanation": "1 Peter 2:24 ends with \"You were healed by his wounds.\" The verse does say believers died to sins to live to righteousness, but it locates healing in his wounds, not in our effort.",
+      "evidence": "You were healed by his wounds.",
+      "sourceVerseId": 493,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 2:24",
+          "text": "He himself bore our sins in his body on the tree, that we, having died to sins, might live to righteousness. You were healed by his wounds."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-010",
+      "category": "Healing",
+      "statement": "Jeremiah 30:17a records Yahweh promising to restore health and to heal wounds.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "restoration",
+        "wounds",
+        "promise"
+      ],
+      "explanation": "Jeremiah 30:17a has Yahweh say, \"I will restore health to you, and I will heal you of your wounds.\" The statement restates both promises accurately and adds nothing.",
+      "evidence": "I will restore health to you, and I will heal you of your wounds",
+      "sourceVerseId": 505,
+      "supportingVerses": [
+        {
+          "reference": "Jeremiah 30:17a",
+          "text": "For I will restore health to you, and I will heal you of your wounds,” says Yahweh"
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-011",
+      "category": "Healing",
+      "statement": "Acts 10:38 says Jesus healed all who were oppressed by the devil because the crowds brought the sick to him.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "anointing",
+        "oppression",
+        "gods-presence"
+      ],
+      "explanation": "Acts 10:38 gives a different reason: Jesus went about \"healing all who were oppressed by the devil, for God was with him.\" The cause named is God's presence with him, not the crowd's activity.",
+      "evidence": "healing all who were oppressed by the devil, for God was with him",
+      "sourceVerseId": 529,
+      "supportingVerses": [
+        {
+          "reference": "Acts 10:38",
+          "text": "how God anointed Jesus of Nazareth with the Holy Spirit and with power, who went about doing good and healing all who were oppressed by the devil, for God was with him."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-012",
+      "category": "Healing",
+      "statement": "James 5:14 directs the sick person to call for the elders, who pray over him and anoint him with oil in the Lord's name.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "elders",
+        "anointing",
+        "prayer"
+      ],
+      "explanation": "James 5:14 tells the sick to \"call for the elders of the assembly,\" who are to \"pray over him, anointing him with oil in the name of the Lord.\" Prayer and anointing in the Lord's name are both specified.",
+      "evidence": "anointing him with oil in the name of the Lord",
+      "sourceVerseId": 507,
+      "supportingVerses": [
+        {
+          "reference": "James 5:14",
+          "text": "Is any among you sick? Let him call for the elders of the assembly, and let them pray over him, anointing him with oil in the name of the Lord;"
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-013",
+      "category": "Healing",
+      "statement": "Proverbs 4:20-22 says the words a father urges his son to keep are life to those who find them, but claims nothing about the health of the body.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "words",
+        "life",
+        "health"
+      ],
+      "explanation": "Proverbs 4:20-22 says those words are \"life to those who find them, and health to their whole body.\" The verse makes an explicit bodily claim, so the statement's denial of one is false.",
+      "evidence": "health to their whole body",
+      "sourceVerseId": 503,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 4:20-22",
+          "text": "My son, attend to my words. Turn your ear to my sayings. Let them not depart from your eyes. Keep them in the center of your heart. For they are life to those who find them, and health to their whole body."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-014",
+      "category": "Healing",
+      "statement": "Exodus 15:26 promises that God will put none of Egypt's diseases on the people, whether or not they listen to his voice or keep his statutes.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "covenant",
+        "obedience",
+        "disease"
+      ],
+      "explanation": "Exodus 15:26 attaches the promise to a condition: \"If you will diligently listen to Yahweh your God's voice... and keep all his statutes, I will put none of the diseases on you.\" Removing the condition changes a conditional promise into an unconditional one.",
+      "evidence": "I will put none of the diseases on you",
+      "sourceVerseId": 508,
+      "supportingVerses": [
+        {
+          "reference": "Exodus 15:26",
+          "text": "He said, “If you will diligently listen to Yahweh your God’s voice, and will do that which is right in his eyes, and will pay attention to his commandments, and keep all his statutes, I will put none of the diseases on you which I have put on the Egyptians; for I am Yahweh who heals you.”"
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-015",
+      "category": "Healing",
+      "statement": "Deuteronomy 32:39 says Yahweh kills and makes alive, wounds and heals, and that no one can deliver out of his hand.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "detail",
+      "tags": [
+        "sovereignty",
+        "wounds",
+        "deliverance"
+      ],
+      "explanation": "Deuteronomy 32:39 says, \"I kill and I make alive. I wound and I heal. There is no one who can deliver out of my hand.\" The statement reproduces all three claims without softening them.",
+      "evidence": "I kill and I make alive. I wound and I heal.",
+      "sourceVerseId": 541,
+      "supportingVerses": [
+        {
+          "reference": "Deuteronomy 32:39",
+          "text": "“See now that I myself am he. There is no god with me. I kill and I make alive. I wound and I heal. There is no one who can deliver out of my hand."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-016",
+      "category": "Healing",
+      "statement": "3 John 1:2 prays that the beloved's health and prosperity would match the prospering of his soul.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "health",
+        "prosperity",
+        "soul"
+      ],
+      "explanation": "3 John 1:2 prays that the beloved \"may prosper in all things and be healthy, even as your soul prospers.\" The soul's prospering is the measure for the prayer about body and circumstances.",
+      "evidence": "be healthy, even as your soul prospers",
+      "sourceVerseId": 501,
+      "supportingVerses": [
+        {
+          "reference": "3 John 1:2",
+          "text": "Beloved, I pray that you may prosper in all things and be healthy, even as your soul prospers."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-017",
+      "category": "Healing",
+      "statement": "Revelation 21:4 says God will wipe away every tear, but that death, mourning, crying, and pain will remain.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "new-creation",
+        "death",
+        "tears"
+      ],
+      "explanation": "Revelation 21:4 says the opposite: \"Death will be no more; neither will there be mourning, nor crying, nor pain any more.\" The statement keeps the wiping of tears but reverses the removal of death and sorrow.",
+      "evidence": "Death will be no more; neither will there be mourning, nor crying, nor pain any more.",
+      "sourceVerseId": 560,
+      "supportingVerses": [
+        {
+          "reference": "Revelation 21:4",
+          "text": "He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-018",
+      "category": "Healing",
+      "statement": "Psalms 30:2 credits the speaker's healing to the fact that he cried out to Yahweh.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "prayer",
+        "healing",
+        "thanksgiving"
+      ],
+      "explanation": "Psalms 30:2 says, \"Yahweh my God, I cried to you, and you have healed me.\" The cry and the healing are joined as cause and result in the verse's own wording.",
+      "evidence": "I cried to you, and you have healed me.",
+      "sourceVerseId": 522,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 30:2",
+          "text": "Yahweh my God, I cried to you, and you have healed me."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-019",
+      "category": "Healing",
+      "statement": "2 Kings 20:5 ties God's promise to heal Hezekiah to having heard his prayer and seen his tears.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "prayer",
+        "tears",
+        "promise"
+      ],
+      "explanation": "2 Kings 20:5 has Yahweh say, \"I have heard your prayer. I have seen your tears. Behold, I will heal you.\" The healing is announced as God's response to Hezekiah's prayer and tears.",
+      "evidence": "I have heard your prayer. I have seen your tears. Behold, I will heal you.",
+      "sourceVerseId": 557,
+      "supportingVerses": [
+        {
+          "reference": "2 Kings 20:5",
+          "text": "Turn back, and tell Hezekiah the prince of my people, ‘Yahweh, the God of David your father, says, “I have heard your prayer. I have seen your tears. Behold, I will heal you. On the third day, you will go up to Yahweh’s house."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-020",
+      "category": "Healing",
+      "statement": "Matthew 4:23 describes Jesus healing the sick but says nothing about him teaching or preaching.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "jesus-ministry",
+        "teaching",
+        "preaching"
+      ],
+      "explanation": "Matthew 4:23 names three activities: \"teaching in their synagogues, preaching the Good News of the Kingdom, and healing every disease and every sickness among the people.\" Teaching and preaching come before the healing, so the claim that the verse omits them is false.",
+      "evidence": "teaching in their synagogues, preaching the Good News of the Kingdom, and healing",
+      "sourceVerseId": 500,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 4:23",
+          "text": "Jesus went about in all Galilee, teaching in their synagogues, preaching the Good News of the Kingdom, and healing every disease and every sickness among the people. "
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-021",
+      "category": "Healing",
+      "statement": "Matthew 10:1 says Jesus gave the twelve authority to heal diseases, but no authority over unclean spirits.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "disciples",
+        "authority",
+        "unclean-spirits"
+      ],
+      "explanation": "Matthew 10:1 gives both: authority \"over unclean spirits, to cast them out, and to heal every disease and every sickness.\" Dropping the authority over spirits contradicts the verse.",
+      "evidence": "authority over unclean spirits, to cast them out, and to heal",
+      "sourceVerseId": 506,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 10:1",
+          "text": "He called to himself his twelve disciples, and gave them authority over unclean spirits, to cast them out, and to heal every disease and every sickness."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-022",
+      "category": "Healing",
+      "statement": "Mark 5:34 connects the woman's cure to her faith and sends her away in peace, cured of her disease.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "faith",
+        "peace",
+        "cure"
+      ],
+      "explanation": "Mark 5:34 has Jesus say, \"Daughter, your faith has made you well. Go in peace, and be cured of your disease.\" Faith is named as the reason, and the dismissal includes both peace and cure.",
+      "evidence": "your faith has made you well",
+      "sourceVerseId": 536,
+      "supportingVerses": [
+        {
+          "reference": "Mark 5:34",
+          "text": "He said to her,“Daughter, your faith has made you well. Go in peace, and be cured of your disease.”"
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-023",
+      "category": "Healing",
+      "statement": "Matthew 10:8 commands healing the sick and cleansing lepers, and adds that those who receive such power should charge for their services.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "freely-give",
+        "lepers",
+        "commission"
+      ],
+      "explanation": "Matthew 10:8 says, \"Freely you received, so freely give.\" The verse forbids charging, so the added clause about payment contradicts its closing command.",
+      "evidence": "Freely you received, so freely give",
+      "sourceVerseId": 509,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 10:8",
+          "text": "Heal the sick, cleanse the lepers, and cast out demons. Freely you received, so freely give."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-024",
+      "category": "Healing",
+      "statement": "Psalms 107:20 says God sends his word, heals them by it, and delivers them from their graves.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "word-of-god",
+        "healing",
+        "deliverance"
+      ],
+      "explanation": "Psalms 107:20 attributes three actions to God's sent word: \"He sends his word, and heals them, and delivers them from their graves.\" Healing and rescue from the grave both hang on that word.",
+      "evidence": "He sends his word, and heals them, and delivers them",
+      "sourceVerseId": 515,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 107:20",
+          "text": "He sends his word, and heals them, and delivers them from their graves."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-025",
+      "category": "Healing",
+      "statement": "Luke 4:18 says he was sent to heal the brokenhearted and proclaim release to captives, but not to restore sight to the blind.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "anointing",
+        "captives",
+        "blind"
+      ],
+      "explanation": "Luke 4:18 includes \"recovering of sight to the blind\" in the same list of what he was sent to do. The statement keeps two items from the list and wrongly excludes a third.",
+      "evidence": "recovering of sight to the blind",
+      "sourceVerseId": 517,
+      "supportingVerses": [
+        {
+          "reference": "Luke 4:18",
+          "text": "“The Spirit of the Lord is on me, because he has anointed me to preach good news to the poor. He has sent me to heal the broken hearted, to proclaim release to the captives,  recovering of sight to the blind, to deliver those who are crushed,"
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-026",
+      "category": "Healing",
+      "statement": "Jeremiah 33:6 promises health, healing, and a cure, but mentions no gift of peace or truth.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "peace",
+        "truth",
+        "cure"
+      ],
+      "explanation": "Jeremiah 33:6 goes on to say, \"I will reveal to them abundance of peace and truth.\" Peace and truth are named in the same promise, so the claim that they are absent is false.",
+      "evidence": "I will reveal to them abundance of peace and truth",
+      "sourceVerseId": 496,
+      "supportingVerses": [
+        {
+          "reference": "Jeremiah 33:6",
+          "text": "behold, I will bring it health and healing, and I will cure them; and I will reveal to them abundance of peace and truth."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-027",
+      "category": "Healing",
+      "statement": "James 5:16 joins confession of sins to mutual prayer as the path to healing, and calls the righteous person's insistent prayer powerful.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "confession",
+        "prayer",
+        "righteous"
+      ],
+      "explanation": "James 5:16 says, \"Confess your sins to one another and pray for one another, that you may be healed,\" and adds that \"the insistent prayer of a righteous person is powerfully effective.\" Both halves appear in the statement.",
+      "evidence": "Confess your sins to one another and pray for one another, that you may be healed.",
+      "sourceVerseId": 502,
+      "supportingVerses": [
+        {
+          "reference": "James 5:16",
+          "text": "Confess your sins to one another and pray for one another, that you may be healed. The insistent prayer of a righteous person is powerfully effective."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-028",
+      "category": "Healing",
+      "statement": "Proverbs 17:22 says a crushed spirit works like good medicine, while a cheerful heart dries up the bones.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "cheerfulness",
+        "spirit",
+        "bones"
+      ],
+      "explanation": "Proverbs 17:22 says the opposite: \"A cheerful heart makes good medicine, but a crushed spirit dries up the bones.\" The statement swaps the two subjects and so reverses the proverb.",
+      "evidence": "A cheerful heart makes good medicine",
+      "sourceVerseId": 504,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 17:22",
+          "text": "A cheerful heart makes good medicine, but a crushed spirit dries up the bones."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-029",
+      "category": "Healing",
+      "statement": "Philippians 4:6-7 replaces anxiety with prayer and thanksgiving, and promises a peace that guards the heart and thoughts.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "anxiety",
+        "prayer",
+        "peace"
+      ],
+      "explanation": "Philippians 4:6-7 says to be anxious about nothing but to make requests known \"by prayer and petition with thanksgiving,\" and promises that God's peace \"will guard your hearts and your thoughts in Christ Jesus.\" The statement follows that sequence.",
+      "evidence": "peace of God, which surpasses all understanding, will guard your hearts",
+      "sourceVerseId": 514,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 4:6-7",
+          "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus."
+        }
+      ]
+    },
+    {
+      "id": "healing-tf-030",
+      "category": "Healing",
+      "statement": "Psalms 103:2-3 tells the soul not to forget Yahweh's benefits, naming forgiveness of all sins and healing of all diseases among them.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "forgiveness",
+        "benefits",
+        "praise"
+      ],
+      "explanation": "Psalms 103:2-3 commands the soul not to forget \"all his benefits,\" then names two of them: the one \"who forgives all your sins, who heals all your diseases.\" Forgiveness and healing are paired, both described as complete.",
+      "evidence": "who forgives all your sins, who heals all your diseases",
+      "sourceVerseId": 511,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 103:2-3",
+          "text": "Praise Yahweh, my soul, and don’t forget all his benefits, who forgives all your sins, who heals all your diseases,"
+        }
+      ]
+    }
+  ]
+}

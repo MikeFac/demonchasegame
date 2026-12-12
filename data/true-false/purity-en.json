@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Purity",
+  "categoryKey": "purity",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Purity category (101 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 21,
+    "hard": 3
+  },
+  "design": {
+    "goal": "Test comprehension of what the Purity verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [
+    "Removed 1 duplicate row(s) with the same reference and text."
+  ],
+  "questions": [
+    {
+      "id": "purity-tf-001",
+      "category": "Purity",
+      "statement": "Hebrews 13:4 holds marriage in honor and the marriage bed undefiled, and says God will judge the sexually immoral and adulterers.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "marriage",
+        "judgment",
+        "sexual-immorality"
+      ],
+      "explanation": "Hebrews 13:4 both honors marriage, saying \"let the bed be undefiled,\" and warns that \"God will judge the sexually immoral and adulterers.\" The verse keeps the honor and the warning together.",
+      "evidence": "God will judge the sexually immoral and adulterers",
+      "sourceVerseId": 883,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 13:4",
+          "text": "Let marriage be held in honor among all, and let the bed be undefiled; but God will judge the sexually immoral and adulterers."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-002",
+      "category": "Purity",
+      "statement": "Psalms 119:37 asks God to turn the speaker's eyes toward worthless things and to revive him in God's ways.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "eyes",
+        "worthless-things",
+        "revival"
+      ],
+      "explanation": "Psalms 119:37 prays, \"Turn my eyes away from looking at worthless things. Revive me in your ways.\" The psalmist asks to be turned away from worthless things, not toward them.",
+      "evidence": "Turn my eyes away from looking at worthless things",
+      "sourceVerseId": 903,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 119:37",
+          "text": "Turn my eyes away from looking at worthless things. Revive me in your ways."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-003",
+      "category": "Purity",
+      "statement": "2 Corinthians 7:1 urges believers to cleanse themselves from every defilement of flesh and spirit, perfecting holiness in the fear of God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "holiness",
+        "cleansing",
+        "fear-of-god"
+      ],
+      "explanation": "2 Corinthians 7:1 says, \"let's cleanse ourselves from all defilement of flesh and spirit, perfecting holiness in the fear of God.\" The call covers both flesh and spirit and is set in the fear of God.",
+      "evidence": "perfecting holiness in the fear of God",
+      "sourceVerseId": 899,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 7:1",
+          "text": "Having therefore these promises, beloved, let’s cleanse ourselves from all defilement of flesh and spirit, perfecting holiness in the fear of God."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-004",
+      "category": "Purity",
+      "statement": "Ezekiel 36:25-27 says God will cleanse his people from their filthiness and idols, but leaves them to replace their own stony heart with a heart of flesh.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "new-heart",
+        "cleansing",
+        "gods-work"
+      ],
+      "explanation": "Ezekiel 36:25-27 makes the change God's own work: \"I will take away the stony heart out of your flesh, and I will give you a heart of flesh.\" The statement keeps the cleansing but turns the heart replacement into the people's own task.",
+      "evidence": "I will take away the stony heart out of your flesh, and I will give you a heart of flesh",
+      "sourceVerseId": 954,
+      "supportingVerses": [
+        {
+          "reference": "Ezekiel 36:25-27",
+          "text": "I will sprinkle clean water on you, and you will be clean. I will cleanse you from all your filthiness and from all your idols. I will also give you a new heart, and I will put a new spirit within you. I will take away the stony heart out of your flesh, and I will give you a heart of flesh. I will put my Spirit within you, and cause you to walk in my statutes. You will keep my ordinances and do them."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-005",
+      "category": "Purity",
+      "statement": "James 1:27 defines pure and undefiled religion as visiting orphans and widows in their affliction and keeping oneself unstained by the world.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "pure-religion",
+        "widows",
+        "world"
+      ],
+      "explanation": "James 1:27 says, \"Pure religion and undefiled before our God and Father is this: to visit the fatherless and widows in their affliction, and to keep oneself unstained by the world.\" Both the mercy and the separation belong to the definition.",
+      "evidence": "to visit the fatherless and widows in their affliction",
+      "sourceVerseId": 911,
+      "supportingVerses": [
+        {
+          "reference": "James 1:27",
+          "text": "Pure religion and undefiled before our God and Father is this: to visit the fatherless and widows in their affliction, and to keep oneself unstained by the world."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-006",
+      "category": "Purity",
+      "statement": "1 Thessalonians 4 calls abstaining from sexual immorality God's will, but treats controlling one's own body as a separate matter the passage leaves out.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "sanctification",
+        "self-control",
+        "gods-will"
+      ],
+      "explanation": "1 Thessalonians 4:3-5 joins the two instructions: abstain from sexual immorality and \"know how to control his own body in sanctification and honor.\" Self-control belongs to the same command, so the passage does not leave it out.",
+      "evidence": "know how to control his own body in sanctification and honor",
+      "sourceVerseId": 886,
+      "supportingVerses": [
+        {
+          "reference": "1 Thessalonians 4:3-5",
+          "text": "For this is the will of God: your sanctification, that you abstain from sexual immorality, that each one of you know how to control his own body in sanctification and honor, not in the passion of lust, even as the Gentiles who don’t know God,"
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-007",
+      "category": "Purity",
+      "statement": "Psalms 51:10 asks God to create a clean heart and to renew a right spirit within the speaker.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "clean-heart",
+        "renewal",
+        "prayer"
+      ],
+      "explanation": "Psalms 51:10 prays, \"Create in me a clean heart, O God. Renew a right spirit within me.\" Both requests ask God to do the creating and the renewing, which is what the statement says.",
+      "evidence": "Create in me a clean heart, O God",
+      "sourceVerseId": 885,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 51:10",
+          "text": "Create in me a clean heart, O God.Renew a right spirit within me."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-008",
+      "category": "Purity",
+      "statement": "1 Corinthians 6:18 says to flee sexual immorality, but adds that this sin is committed outside the body and so does not affect the sinner himself.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "sexual-immorality",
+        "body",
+        "sin"
+      ],
+      "explanation": "1 Corinthians 6:18 quotes the saying that every other sin is outside the body, then draws a contrast: \"he who commits sexual immorality sins against his own body.\" The statement keeps the quotation and drops the contrast the verse itself draws.",
+      "evidence": "he who commits sexual immorality sins against his own body",
+      "sourceVerseId": 884,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 6:18",
+          "text": "Flee sexual immorality! “Every sin that a man does is outside the body,” but he who commits sexual immorality sins against his own body."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-009",
+      "category": "Purity",
+      "statement": "Romans 13:14 tells believers to put on the Lord Jesus Christ while still making provision for the flesh and its lusts.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "flesh",
+        "lusts",
+        "jesus"
+      ],
+      "explanation": "Romans 13:14 says to put on Christ \"and make no provision for the flesh, for its lusts.\" The statement keeps the first command but reverses the second.",
+      "evidence": "make no provision for the flesh, for its lusts",
+      "sourceVerseId": 890,
+      "supportingVerses": [
+        {
+          "reference": "Romans 13:14",
+          "text": "But put on the Lord Jesus Christ, and make no provision for the flesh, for its lusts."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-010",
+      "category": "Purity",
+      "statement": "Psalms 24:3-4 identifies the one who may stand in God's holy place as the person with clean hands and a pure heart who has not sworn deceitfully.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "clean-hands",
+        "pure-heart",
+        "holiness"
+      ],
+      "explanation": "Psalms 24:3-4 asks who may stand in God's holy place and answers, \"He who has clean hands and a pure heart; who has not lifted up his soul to falsehood, and has not sworn deceitfully.\" Clean hands, a pure heart, and truthful speech all belong to the answer.",
+      "evidence": "He who has clean hands and a pure heart; who has not lifted up his soul to falsehood, and has not sworn deceitfully",
+      "sourceVerseId": 892,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 24:3-4",
+          "text": "Who may ascend to Yahweh’s hill? Who may stand in his holy place? He who has clean hands and a pure heart; who has not lifted up his soul to falsehood, and has not sworn deceitfully."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-011",
+      "category": "Purity",
+      "statement": "Galatians 5:19-21 lists uncleanness and lustfulness among the deeds of the flesh and warns that those who practice such things will not inherit God's Kingdom.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "deeds-of-the-flesh",
+        "kingdom",
+        "warning"
+      ],
+      "explanation": "Galatians 5:19-21 names \"uncleanness, lustfulness\" among the deeds of the flesh and concludes that \"those who practice such things will not inherit God's Kingdom.\" Both the list and the warning stand in the verse.",
+      "evidence": "those who practice such things will not inherit God’s Kingdom",
+      "sourceVerseId": 888,
+      "supportingVerses": [
+        {
+          "reference": "Galatians 5:19-21",
+          "text": "Now the deeds of the flesh are obvious, which are: adultery, sexual immorality, uncleanness, lustfulness, idolatry, sorcery, hatred, strife, jealousies, outbursts of anger, rivalries, divisions, heresies, envy, murders, drunkenness, orgies, and things like these; of which I forewarn you, even as I also forewarned you, that those who practice such things will not inherit God’s Kingdom."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-012",
+      "category": "Purity",
+      "statement": "2 Peter 2 says false teachers secretly bring in destructive heresies, and that many follow their immoral ways so that the way of truth is honored.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "false-teachers",
+        "truth",
+        "heresy"
+      ],
+      "explanation": "2 Peter 2:1-22 gives the opposite outcome: because many follow their immoral ways, \"the way of the truth will be maligned.\" The statement turns that slander of the truth into honor for it.",
+      "evidence": "the way of the truth will be maligned",
+      "sourceVerseId": 1378,
+      "supportingVerses": [
+        {
+          "reference": "2 Peter 2:1-22",
+          "text": "But false prophets also arose among the people, as false teachers will also be among you, who will secretly bring in destructive heresies, denying even the Master who bought them, bringing on themselves swift destruction. Many will follow their immoral ways, and as a result, the way of the truth will be maligned."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-013",
+      "category": "Purity",
+      "statement": "Colossians 3:5 tells believers to put to death sexual immorality and uncleanness, but describes covetousness as a minor matter rather than idolatry.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "covetousness",
+        "idolatry",
+        "put-to-death"
+      ],
+      "explanation": "Colossians 3:5 ends its list with \"covetousness, which is idolatry.\" The verse labels covetousness as idolatry, so the statement swaps that label for a much softer one.",
+      "evidence": "covetousness, which is idolatry",
+      "sourceVerseId": 889,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 3:5",
+          "text": "Put to death therefore your members which are on the earth: sexual immorality, uncleanness, depraved passion, evil desire, and covetousness, which is idolatry."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-014",
+      "category": "Purity",
+      "statement": "Titus 1:15 places the defilement of those who are unbelieving in their mind and conscience, so that nothing is pure to them.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "conscience",
+        "defilement",
+        "inward"
+      ],
+      "explanation": "Titus 1:15 says that \"to those who are defiled and unbelieving, nothing is pure; but both their mind and their conscience are defiled.\" The defilement is located in mind and conscience, which is the ground the verse gives for nothing being pure to them.",
+      "evidence": "both their mind and their conscience are defiled",
+      "sourceVerseId": 896,
+      "supportingVerses": [
+        {
+          "reference": "Titus 1:15",
+          "text": "To the pure, all things are pure, but to those who are defiled and unbelieving, nothing is pure; but both their mind and their conscience are defiled."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-015",
+      "category": "Purity",
+      "statement": "1 John 1:9 says God is faithful and righteous to forgive the sins we confess and to cleanse us from all unrighteousness.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "confession",
+        "forgiveness",
+        "cleansing"
+      ],
+      "explanation": "1 John 1:9 promises that \"if we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness.\" Forgiveness and cleansing are both named in the verse.",
+      "evidence": "faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness",
+      "sourceVerseId": 887,
+      "supportingVerses": [
+        {
+          "reference": "1 John 1:9",
+          "text": "If we confess our sins, he is faithful and righteous to forgive us the sins and to cleanse us from all unrighteousness."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-016",
+      "category": "Purity",
+      "statement": "Philippians 4:8 lists true, honorable, just, and pure things to think about, but says lovely and good-report things may be set aside.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "thoughts",
+        "lovely",
+        "good-report"
+      ],
+      "explanation": "Philippians 4:8 includes \"whatever things are lovely, whatever things are of good report\" in the same list of things to think about. Dropping those items misstates the scope of the verse's instruction.",
+      "evidence": "whatever things are lovely, whatever things are of good report",
+      "sourceVerseId": 891,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 4:8",
+          "text": "Finally, brothers, whatever things are true, whatever things are honorable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue and if there is anything worthy of praise, think about these things."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-017",
+      "category": "Purity",
+      "statement": "1 Peter 1:22 says believers purified their souls in obeying the truth and are to love one another from the heart fervently.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "obedience",
+        "love",
+        "purification"
+      ],
+      "explanation": "1 Peter 1:22 speaks of those who \"have purified your souls in your obedience to the truth through the Spirit\" and then says, \"love one another from the heart fervently.\" Both the purification and the fervent love are stated in the verse.",
+      "evidence": "love one another from the heart fervently",
+      "sourceVerseId": 931,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 1:22",
+          "text": "Seeing you have purified your souls in your obedience to the truth through the Spirit in sincere brotherly affection, love one another from the heart fervently,"
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-018",
+      "category": "Purity",
+      "statement": "1 Corinthians 6:13 says the body is for sexual immorality, and that the Lord is for the body.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "body",
+        "sexual-immorality",
+        "lord"
+      ],
+      "explanation": "1 Corinthians 6:13 says, \"the body is not for sexual immorality, but for the Lord, and the Lord for the body.\" Removing the negation reverses the verse's claim about what the body is for.",
+      "evidence": "the body is not for sexual immorality, but for the Lord",
+      "sourceVerseId": 901,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 6:13",
+          "text": "“Foods for the belly, and the belly for foods,” but God will bring to nothing both it and them. But the body is not for sexual immorality, but for the Lord, and the Lord for the body."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-019",
+      "category": "Purity",
+      "statement": "Psalms 119:9 says a young man keeps his way pure by comparing himself with the example of his elders.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "word-of-god",
+        "purity",
+        "young-men"
+      ],
+      "explanation": "Psalms 119:9 answers its own question with \"By living according to your word,\" not by following the example of elders. The verse grounds purity in God's word, so the cause given in the statement is the wrong one.",
+      "evidence": "By living according to your word",
+      "sourceVerseId": 881,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 119:9",
+          "text": "How can a young man keep his way pure? By living according to your word."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-020",
+      "category": "Purity",
+      "statement": "Titus 2:5 includes being sober minded and chaste among its instructions, with the stated aim that God's word may not be blasphemed.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "chaste",
+        "blasphemy",
+        "conduct"
+      ],
+      "explanation": "Titus 2:5 lists being \"sober minded, chaste\" and closes with the purpose clause \"that God's word may not be blasphemed.\" The conduct and its stated aim both appear in the verse.",
+      "evidence": "that God’s word may not be blasphemed",
+      "sourceVerseId": 905,
+      "supportingVerses": [
+        {
+          "reference": "Titus 2:5",
+          "text": "to be sober minded, chaste, workers at home, kind, being in subjection to their own husbands, that God’s word may not be blasphemed."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-021",
+      "category": "Purity",
+      "statement": "Proverbs 6:32 says the man who commits adultery lacks understanding but does no lasting harm to himself.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "adultery",
+        "understanding",
+        "soul"
+      ],
+      "explanation": "Proverbs 6:32 calls the adulterer void of understanding and then says, \"He who does it destroys his own soul.\" The statement keeps the lack of understanding but replaces self-destruction with harmlessness.",
+      "evidence": "destroys his own soul",
+      "sourceVerseId": 922,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 6:32",
+          "text": "He who commits adultery with a woman is void of understanding. He who does it destroys his own soul."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-022",
+      "category": "Purity",
+      "statement": "Ephesians 5:3 forbids practicing sexual immorality and uncleanness among believers, though it allows such things to be named among them.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "scope_shift",
+      "tags": [
+        "sexual-immorality",
+        "speech",
+        "saints"
+      ],
+      "explanation": "Ephesians 5:3 says these things should \"not even be mentioned among you, as becomes saints.\" The verse's standard is stricter than the statement's, since it excludes the naming and not only the practice.",
+      "evidence": "let it not even be mentioned among you, as becomes saints",
+      "sourceVerseId": 904,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 5:3",
+          "text": "But sexual immorality, and all uncleanness or covetousness, let it not even be mentioned among you, as becomes saints;"
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-023",
+      "category": "Purity",
+      "statement": "Habakkuk 1:13 describes God as having eyes too pure to see evil and as unable to look on perversity.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "gods-purity",
+        "evil",
+        "perversity"
+      ],
+      "explanation": "Habakkuk 1:13 addresses God as one \"who have purer eyes than to see evil, and who cannot look on perversity.\" The statement restates both of those clauses accurately.",
+      "evidence": "purer eyes than to see evil, and who cannot look on perversity",
+      "sourceVerseId": 907,
+      "supportingVerses": [
+        {
+          "reference": "Habakkuk 1:13",
+          "text": "You who have purer eyes than to see evil, and who cannot look on perversity, why do you tolerate those who deal treacherously and keep silent when the wicked swallows up the man who is more righteous than he,"
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-024",
+      "category": "Purity",
+      "statement": "1 Timothy 4:12 tells a young believer not to let anyone despise his youth, but to be an example to those who believe in word, conduct, love, spirit, faith, and purity.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "example",
+        "youth",
+        "purity"
+      ],
+      "explanation": "1 Timothy 4:12 says, \"Let no man despise your youth; but be an example to those who believe, in word, in your way of life, in love, in spirit, in faith, and in purity.\" Purity is one of the listed areas, and youth is not treated as an excuse.",
+      "evidence": "in word, in your way of life, in love, in spirit, in faith, and in purity",
+      "sourceVerseId": 882,
+      "supportingVerses": [
+        {
+          "reference": "1 Timothy 4:12",
+          "text": "Let no man despise your youth; but be an example to those who believe, in word, in your way of life, in love, in spirit, in faith, and in purity."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-025",
+      "category": "Purity",
+      "statement": "1 Timothy 5:22 warns against laying hands hastily on anyone, and adds that sharing in other people's sins cannot be avoided.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "hands",
+        "sins",
+        "purity"
+      ],
+      "explanation": "1 Timothy 5:22 says, \"Don't be a participant in other people's sins. Keep yourself pure.\" The verse commands the opposite of the added clause: the reader is told to avoid sharing in those sins, not to accept it as unavoidable.",
+      "evidence": "Don’t be a participant in other people’s sins",
+      "sourceVerseId": 900,
+      "supportingVerses": [
+        {
+          "reference": "1 Timothy 5:22",
+          "text": "Lay hands hastily on no one. Don’t be a participant in other people’s sins. Keep yourself pure."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-026",
+      "category": "Purity",
+      "statement": "Matthew 5:8 pronounces a blessing on the pure in heart and adds the promise that they shall see God.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "purity-of-heart",
+        "seeing-god",
+        "beatitude"
+      ],
+      "explanation": "Matthew 5:8 says, \"Blessed are the pure in heart, for they shall see God.\" The verse pronounces the blessing on the pure in heart and attaches the promise that they shall see God.",
+      "evidence": "the pure in heart, for they shall see God",
+      "sourceVerseId": 880,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 5:8",
+          "text": "Blessed are the pure in heart, for they shall see God."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-027",
+      "category": "Purity",
+      "statement": "2 Corinthians 11:2 uses the image of a pure virgin promised to one husband to describe being presented to Christ.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "devotion",
+        "christ",
+        "marriage"
+      ],
+      "explanation": "2 Corinthians 11:2 says, \"I promised you in marriage to one husband, that I might present you as a pure virgin to Christ.\" The pure virgin image is exactly the picture the verse uses for presentation to Christ.",
+      "evidence": "present you as a pure virgin to Christ",
+      "sourceVerseId": 915,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 11:2",
+          "text": "For I am jealous over you with a godly jealousy. For I promised you in marriage to one husband, that I might present you as a pure virgin to Christ."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-028",
+      "category": "Purity",
+      "statement": "Luke 11:34-35 says the lamp of the body is the eye, and that an evil eye leaves the body full of light.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "eye",
+        "light",
+        "darkness"
+      ],
+      "explanation": "Luke 11:34-35 says that when the eye is good the body is full of light, \"but when it is evil, your body also is full of darkness.\" The statement assigns light where the verse assigns darkness.",
+      "evidence": "when it is evil, your body also is full of darkness",
+      "sourceVerseId": 909,
+      "supportingVerses": [
+        {
+          "reference": "Luke 11:34-35",
+          "text": "The lamp of the body is the eye. Therefore when your eye is good, your whole body is also full of light; but when it is evil, your body also is full of darkness. Therefore see whether the light that is in you isn’t darkness."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-029",
+      "category": "Purity",
+      "statement": "Ephesians 5:5 says no sexually immoral, unclean, or covetous person has any inheritance in the Kingdom of Christ and God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "inheritance",
+        "kingdom",
+        "covetousness"
+      ],
+      "explanation": "Ephesians 5:5 states that no sexually immoral person, unclean person, or covetous man \"has any inheritance in the Kingdom of Christ and God.\" The three categories and the exclusion are exactly what the verse says.",
+      "evidence": "has any inheritance in the Kingdom of Christ and God",
+      "sourceVerseId": 893,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 5:5",
+          "text": "Know this for sure, that no sexually immoral person, nor unclean person, nor covetous man ( who is an idolater), has any inheritance in the Kingdom of Christ and God."
+        }
+      ]
+    },
+    {
+      "id": "purity-tf-030",
+      "category": "Purity",
+      "statement": "James 4:8 tells sinners to cleanse their hands, but tells the double-minded that purifying their hearts is not required.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "repentance",
+        "double-minded",
+        "cleansing"
+      ],
+      "explanation": "James 4:8 gives both commands: \"Cleanse your hands, you sinners. Purify your hearts, you double-minded.\" The second command is addressed directly to the double-minded, so the statement drops an explicit instruction.",
+      "evidence": "Purify your hearts, you double-minded",
+      "sourceVerseId": 895,
+      "supportingVerses": [
+        {
+          "reference": "James 4:8",
+          "text": "Draw near to God, and he will draw near to you. Cleanse your hands, you sinners. Purify your hearts, you double-minded."
+        }
+      ]
+    }
+  ]
+}

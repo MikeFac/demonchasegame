@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Prophecy",
+  "categoryKey": "prophecy",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Prophecy category (45 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 18,
+    "hard": 6
+  },
+  "design": {
+    "goal": "Test comprehension of what the Prophecy verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "prophecy-tf-001",
+      "category": "Prophecy",
+      "statement": "Galatians 4:4 says that when the fullness of the time came, God sent out his Son, born to a woman and born under the law.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "incarnation",
+        "fullness-of-time",
+        "law"
+      ],
+      "explanation": "Galatians 4:4 ties the sending of the Son to \"when the fullness of the time came\" and describes him as \"born to a woman, born under the law.\"",
+      "evidence": "when the fullness of the time came, God sent out his Son, born to a woman, born under the law",
+      "sourceVerseId": 1416,
+      "supportingVerses": [
+        {
+          "reference": "Galatians 4:4",
+          "text": "But when the fullness of the time came, God sent out his Son, born to a woman, born under the law,"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-002",
+      "category": "Prophecy",
+      "statement": "Ephesians 2:19-20 says believers are built on the foundation of the apostles and prophets, with Peter as the chief cornerstone.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "church",
+        "foundation",
+        "cornerstone"
+      ],
+      "explanation": "Ephesians 2:19-20 names the foundation as the apostles and prophets and identifies \"Christ Jesus himself being the chief cornerstone.\" Peter is not the cornerstone in this verse.",
+      "evidence": "Christ Jesus himself being the chief cornerstone",
+      "sourceVerseId": 1389,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 2:19-20",
+          "text": "So then you are no longer strangers and foreigners, but you are fellow citizens with the saints and of the household of God, being built on the foundation of the apostles and prophets, Christ Jesus himself being the chief cornerstone;"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-003",
+      "category": "Prophecy",
+      "statement": "Acts 2:17 says God will pour out his Spirit on all flesh, so that young men will dream dreams and old men will see visions.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "holy-spirit",
+        "last-days",
+        "visions"
+      ],
+      "explanation": "Acts 2:17 assigns visions to the young men and dreams to the old men: \"Your young men will see visions. Your old men will dream dreams.\" The statement exchanges the two.",
+      "evidence": "Your young men will see visions. Your old men will dream dreams",
+      "sourceVerseId": 1419,
+      "supportingVerses": [
+        {
+          "reference": "Acts 2:17",
+          "text": "‘It will be in the last days, says God, that I will pour out my Spirit on all flesh. Your sons and your daughters will prophesy. Your young men will see visions. Your old men will dream dreams."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-004",
+      "category": "Prophecy",
+      "statement": "Matthew 1:22-23 presents the virgin's son as Immanuel, a name the verse itself interprets as 'God with us.'",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "immanuel",
+        "fulfillment",
+        "virgin"
+      ],
+      "explanation": "Matthew 1:22-23 quotes the prophecy of the virgin's son called Immanuel and then translates the name: \"which is, being interpreted, “God with us.”\" The verse supplies the interpretation itself.",
+      "evidence": "which is, being interpreted, “God with us.”",
+      "sourceVerseId": 1390,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 1:22-23",
+          "text": "Now all this has happened that it might be fulfilled which was spoken by the Lord through the prophet, saying, “Behold, the virgin shall be with child, and shall give birth to a son. They shall call his name Immanuel,” which is, being interpreted, “God with us.”"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-005",
+      "category": "Prophecy",
+      "statement": "Acts 2:31 says that in the resurrection of the Christ, his soul was left in Hades and his flesh saw decay.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "resurrection",
+        "hades",
+        "decay"
+      ],
+      "explanation": "Acts 2:31 makes the resurrection turn on two negations: \"his soul wasn’t left in Hades, and his flesh didn’t see decay.\" Removing both negations asserts exactly what the verse denies.",
+      "evidence": "his soul wasn’t left in Hades, and his flesh didn’t see decay",
+      "sourceVerseId": 1418,
+      "supportingVerses": [
+        {
+          "reference": "Acts 2:31",
+          "text": "he foreseeing this, spoke about the resurrection of the Christ, that his soul wasn’t left in Hades, and his flesh didn’t see decay."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-006",
+      "category": "Prophecy",
+      "statement": "Isaiah 53:12 says he bore the sins of many, but credits him with no intercession for anyone.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "omission",
+      "tags": [
+        "atonement",
+        "intercession",
+        "servant"
+      ],
+      "explanation": "Isaiah 53:12 says he \"bore the sins of many and made intercession for the transgressors.\" Dropping the intercession clause denies something the verse explicitly affirms.",
+      "evidence": "and made intercession for the transgressors",
+      "sourceVerseId": 1391,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 53:12",
+          "text": "Therefore I will give him a portion with the great. He will divide the plunder with the strong, because he poured out his soul to death and was counted with the transgressors; yet he bore the sins of many and made intercession for the transgressors."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-007",
+      "category": "Prophecy",
+      "statement": "Acts 13:33 says God fulfilled this to us, their children, by raising up Jesus, and cites the second psalm: 'You are my Son. Today I have become your father.'",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "resurrection",
+        "fulfillment",
+        "sonship"
+      ],
+      "explanation": "Acts 13:33 says God \"has fulfilled this to us, their children, in that he raised up Jesus,\" and grounds it in the second psalm's \"You are my Son. Today I have become your father.\"",
+      "evidence": "You are my Son. Today I have become your father",
+      "sourceVerseId": 1396,
+      "supportingVerses": [
+        {
+          "reference": "Acts 13:33",
+          "text": "that God has fulfilled this to us, their children, in that he raised up Jesus. As it is also written in the second psalm, ‘You are my Son. Today I have become your father.’"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-008",
+      "category": "Prophecy",
+      "statement": "In 2 Kings 20:5, Yahweh says he has heard Hezekiah's prayer and seen his tears, and will heal him.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "healing",
+        "prayer",
+        "hezekiah"
+      ],
+      "explanation": "2 Kings 20:5 has Yahweh say, \"I have heard your prayer. I have seen your tears. Behold, I will heal you,\" and promise that on the third day Hezekiah will go up to Yahweh's house.",
+      "evidence": "I have heard your prayer. I have seen your tears",
+      "sourceVerseId": 1415,
+      "supportingVerses": [
+        {
+          "reference": "2 Kings 20:5",
+          "text": "“Turn back, and tell Hezekiah the prince of my people, ‘Yahweh, the God of David your father, says, “I have heard your prayer. I have seen your tears. Behold, I will heal you. On the third day, you will go up to Yahweh’s house."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-009",
+      "category": "Prophecy",
+      "statement": "Isaiah 53:3 says he was respected and admired by men, a man of suffering and acquainted with disease.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "rejection",
+        "suffering",
+        "despised"
+      ],
+      "explanation": "Isaiah 53:3 says \"He was despised and rejected by men\" and that \"we didn’t respect him.\" Respect and admiration reverse both of those statements.",
+      "evidence": "He was despised and rejected by men",
+      "sourceVerseId": 1412,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 53:3",
+          "text": "He was despised and rejected by men, a man of suffering and acquainted with disease. He was despised as one from whom men hide their face; and we didn’t respect him."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-010",
+      "category": "Prophecy",
+      "statement": "Hebrews 1:9 says God anointed him with the oil of gladness above his fellows because he loved righteousness and hated iniquity.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "anointing",
+        "righteousness",
+        "gladness"
+      ],
+      "explanation": "Hebrews 1:9 gives the reason for the anointing: he loved righteousness and hated iniquity, therefore God anointed him with the oil of gladness above his fellows. The cause and the result are both stated.",
+      "evidence": "therefore God, your God, has anointed you with the oil of gladness above your fellows",
+      "sourceVerseId": 1388,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 1:9",
+          "text": "You have loved righteousness and hated iniquity; therefore God, your God, has anointed you with the oil of gladness above your fellows.”"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-011",
+      "category": "Prophecy",
+      "statement": "Hebrews 8:10-11 promises that God will put his laws into his people's minds and write them on their hearts, yet says they will still need to teach one another to know the Lord.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "new-covenant",
+        "knowledge-of-god",
+        "heart"
+      ],
+      "explanation": "Hebrews 8:10-11 promises that \"They will not teach every man his fellow citizen and every man his brother,\" because all will know God. The statement keeps the heart-writing promise but adds a need for mutual teaching that the verse denies.",
+      "evidence": "They will not teach every man his fellow citizen and every man his brother",
+      "sourceVerseId": 1383,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 8:10-11",
+          "text": "“For this is the covenant that I will make with the house of Israel after those days,” says the Lord: “I will put my laws into their mind; I will also write them on their heart. I will be their God, and they will be my people. They will not teach every man his fellow citizen and every man his brother, saying, ‘ Know the Lord,’ for all will know me, from their least to their greatest."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-012",
+      "category": "Prophecy",
+      "statement": "Isaiah 46:10 has God declare the end from the beginning and announce, 'My counsel will stand, and I will do all that I please.'",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "sovereignty",
+        "fulfillment",
+        "counsel"
+      ],
+      "explanation": "Isaiah 46:10 has God declare \"the end from the beginning\" and things not yet done, then add, \"My counsel will stand, and I will do all that I please.\" Both the foreknowledge and the settled purpose are claimed in the verse.",
+      "evidence": "My counsel will stand, and I will do all that I please",
+      "sourceVerseId": 1382,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 46:10",
+          "text": "I declare the end from the beginning, and from ancient times things that are not yet done. I say: My counsel will stand, and I will do all that I please."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-013",
+      "category": "Prophecy",
+      "statement": "1 Corinthians 12:10-11 says the Spirit gives different gifts according to how much faith each person has built up.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "spiritual-gifts",
+        "holy-spirit",
+        "distribution"
+      ],
+      "explanation": "1 Corinthians 12:10-11 says the one Spirit produces all these gifts, \"distributing to each one separately as he desires.\" The stated reason is the Spirit's own will, not the measure of each person's faith.",
+      "evidence": "distributing to each one separately as he desires",
+      "sourceVerseId": 1384,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 12:10-11",
+          "text": "and to another workings of miracles, and to another prophecy, and to another discerning of spirits, to another different kinds of languages, and to another the interpretation of languages. But the one and the same Spirit produces all of these, distributing to each one separately as he desires."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-014",
+      "category": "Prophecy",
+      "statement": "John 6:45 cites the prophets' words, 'They will all be taught by God,' and concludes that everyone who hears from the Father and has learned comes to him.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "teaching",
+        "father",
+        "drawing"
+      ],
+      "explanation": "John 6:45 cites the prophets — \"They will all be taught by God\" — and concludes that everyone who hears from the Father and has learned comes to him.",
+      "evidence": "They will all be taught by God",
+      "sourceVerseId": 1420,
+      "supportingVerses": [
+        {
+          "reference": "John 6:45",
+          "text": "It is written in the prophets, ‘They will all be taught by God.’ Therefore everyone who hears from the Father and has learned, comes to me."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-015",
+      "category": "Prophecy",
+      "statement": "Luke 4:18 gives the reason the Spirit of the Lord is on him: he was anointed to preach good news to the poor.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "anointing",
+        "poor",
+        "spirit"
+      ],
+      "explanation": "Luke 4:18 grounds the Spirit's presence in an anointing: \"because he has anointed me to preach good news to the poor.\" The verse then lists release for captives, sight for the blind, and freedom for the crushed.",
+      "evidence": "because he has anointed me to preach good news to the poor",
+      "sourceVerseId": 1393,
+      "supportingVerses": [
+        {
+          "reference": "Luke 4:18",
+          "text": "“The Spirit of the Lord is on me, because he has anointed me to preach good news to the poor. He has sent me to heal the broken hearted, to proclaim release to the captives,recovering of sight to the blind, to deliver those who are crushed,"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-016",
+      "category": "Prophecy",
+      "statement": "1 Corinthians 14:1 tells believers to pursue love and desire spiritual gifts, while treating tongues as the gift they should want most.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "spiritual-gifts",
+        "prophecy",
+        "love"
+      ],
+      "explanation": "1 Corinthians 14:1 tells readers to desire spiritual gifts \"but especially that you may prophesy.\" The added claim that tongues are the gift to want most contradicts the gift the verse singles out.",
+      "evidence": "but especially that you may prophesy",
+      "sourceVerseId": 1379,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 14:1",
+          "text": "Follow after love and earnestly desire spiritual gifts, but especially that you may prophesy."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-017",
+      "category": "Prophecy",
+      "statement": "Matthew 7:15 warns that false prophets do not look dangerous: they come in sheep's clothing while inwardly being ravening wolves.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "false-prophets",
+        "warning",
+        "wolves"
+      ],
+      "explanation": "Matthew 7:15 describes false prophets whose dress is \"sheep’s clothing\" while their inward nature is \"ravening wolves.\" The warning assumes the danger is hidden behind a harmless appearance.",
+      "evidence": "in sheep’s clothing, but inwardly are ravening wolves",
+      "sourceVerseId": 1405,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 7:15",
+          "text": "“Beware of false prophets, who come to you in sheep’s clothing, but inwardly are ravening wolves."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-018",
+      "category": "Prophecy",
+      "statement": "1 Corinthians 13:2 says that a person with prophecy, all knowledge, and mountain-moving faith is nothing if he lacks love.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "love",
+        "spiritual-gifts",
+        "prophecy"
+      ],
+      "explanation": "1 Corinthians 13:2 piles up prophecy, mysteries, knowledge, and mountain-moving faith, then concludes that without love \"I am nothing.\" The gifts do not compensate for the missing love.",
+      "evidence": "but don’t have love, I am nothing",
+      "sourceVerseId": 1385,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 13:2",
+          "text": "If I have the gift of prophecy, and know all mysteries and all knowledge, and if I have all faith, so as to remove mountains, but don’t have love, I am nothing."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-019",
+      "category": "Prophecy",
+      "statement": "Psalm 22:1 opens with the cry, 'My God, my God, why have you forgotten me?'",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "lament",
+        "abandonment",
+        "cry"
+      ],
+      "explanation": "Psalms 22:1 cries, \"My God, my God, why have you forsaken me?\" The complaint is abandonment, not forgetfulness, and the next line asks why help is far away.",
+      "evidence": "why have you forsaken me?",
+      "sourceVerseId": 1392,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 22:1",
+          "text": "My God, my God, why have you forsaken me?Why are you so far from helping me, and from the words of my groaning?"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-020",
+      "category": "Prophecy",
+      "statement": "Acts 26:23 says the Christ must suffer and, by the resurrection of the dead, be first to proclaim light only to the Gentiles.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "scope_shift",
+      "tags": [
+        "gentiles",
+        "resurrection",
+        "light"
+      ],
+      "explanation": "Acts 26:23 says the risen Christ would proclaim light \"both to these people and to the Gentiles.\" Changing \"both ... and\" to \"only\" narrows the mission the verse describes.",
+      "evidence": "light both to these people and to the Gentiles",
+      "sourceVerseId": 1406,
+      "supportingVerses": [
+        {
+          "reference": "Acts 26:23",
+          "text": "how the Christ must suffer, and how, by the resurrection of the dead, he would be first to proclaim light both to these people and to the Gentiles.”"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-021",
+      "category": "Prophecy",
+      "statement": "Deuteronomy 18:21-22 gives a test for prophets: if what a prophet speaks in Yahweh's name does not happen, Yahweh has not spoken it.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "testing-prophets",
+        "false-prophets",
+        "fulfillment"
+      ],
+      "explanation": "Deuteronomy 18:21-22 answers the question of how to know a word Yahweh has not spoken: \"if the thing doesn’t follow, nor happen, that is the thing which Yahweh has not spoken.\" Non-fulfillment is the test the passage gives.",
+      "evidence": "if the thing doesn’t follow, nor happen, that is the thing which Yahweh has not spoken",
+      "sourceVerseId": 1413,
+      "supportingVerses": [
+        {
+          "reference": "Deuteronomy 18:21-22",
+          "text": "You may say in your heart, “How shall we know the word which Yahweh has not spoken?” When a prophet speaks in Yahweh’s name, if the thing doesn’t follow, nor happen, that is the thing which Yahweh has not spoken. The prophet has spoken it presumptuously. You shall not be afraid of him."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-022",
+      "category": "Prophecy",
+      "statement": "Luke 1:33 says the child will reign over the house of Jacob for a season, after which his kingdom will end.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "kingdom",
+        "reign",
+        "forever"
+      ],
+      "explanation": "Luke 1:33 says he will reign over the house of Jacob \"forever\" and that \"There will be no end to his Kingdom.\" A limited reign that ends is the opposite of both clauses.",
+      "evidence": "There will be no end to his Kingdom",
+      "sourceVerseId": 1386,
+      "supportingVerses": [
+        {
+          "reference": "Luke 1:33",
+          "text": "and he will reign over the house of Jacob forever. There will be no end to his Kingdom.”"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-023",
+      "category": "Prophecy",
+      "statement": "1 John 2:18 treats the many antichrists who have already arisen as evidence that the final hour is still a long way off.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "end-times",
+        "antichrist",
+        "final-hour"
+      ],
+      "explanation": "1 John 2:18 says the many antichrists already present are how \"we know that it is the final hour.\" The statement turns that evidence into a reason for thinking the end is distant.",
+      "evidence": "By this we know that it is the final hour",
+      "sourceVerseId": 1381,
+      "supportingVerses": [
+        {
+          "reference": "1 John 2:18",
+          "text": "Little children, these are the end times, and as you heard that the Antichrist is coming, even now many antichrists have arisen. By this we know that it is the final hour."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-024",
+      "category": "Prophecy",
+      "statement": "Amos 3:7 says the Lord Yahweh will do nothing unless he reveals his secret to his servants the prophets.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "revelation",
+        "prophets",
+        "secret"
+      ],
+      "explanation": "Amos 3:7 makes revelation the precondition for God's action: he does nothing \"unless he reveals his secret to his servants the prophets.\" The statement keeps both the condition and the people who receive it.",
+      "evidence": "unless he reveals his secret to his servants the prophets",
+      "sourceVerseId": 1377,
+      "supportingVerses": [
+        {
+          "reference": "Amos 3:7",
+          "text": "Surely the Lord Yahweh will do nothing, unless he reveals his secret to his servants the prophets."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-025",
+      "category": "Prophecy",
+      "statement": "Jesus says that all of them will be made to stumble because of him that night, for it is written that the shepherd will be struck and the sheep scattered.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "stumbling",
+        "shepherd",
+        "fulfillment"
+      ],
+      "explanation": "Mark 14:27 has Jesus quote the written word — \"I will strike the shepherd, and the sheep will be scattered\" — as the reason all of them will stumble that night.",
+      "evidence": "I will strike the shepherd, and the sheep will be scattered",
+      "sourceVerseId": 1394,
+      "supportingVerses": [
+        {
+          "reference": "Mark 14:27",
+          "text": "Jesus said to them, “All of you will be made to stumble because of me tonight, for it is written, ‘I will strike the shepherd, and the sheep will be scattered.’"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-026",
+      "category": "Prophecy",
+      "statement": "John 19:28 presents Jesus' cry 'I am thirsty!' as an ordinary expression of physical thirst, with no connection to the fulfillment of Scripture.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "crucifixion",
+        "scripture-fulfilled",
+        "thirst"
+      ],
+      "explanation": "John 19:28 gives the purpose before the cry: Jesus, \"seeing that all things were now finished, that the Scripture might be fulfilled,\" said, \"I am thirsty!\" The verse ties the words to Scripture's fulfillment, not to thirst alone.",
+      "evidence": "that the Scripture might be fulfilled",
+      "sourceVerseId": 1397,
+      "supportingVerses": [
+        {
+          "reference": "John 19:28",
+          "text": "After this, Jesus, seeing that all things were now finished, that the Scripture might be fulfilled, said,“I am thirsty!”"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-027",
+      "category": "Prophecy",
+      "statement": "2 Timothy 3:16 calls every Scripture God-breathed and profitable for teaching, for reproof, for correction, and for instruction in righteousness.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "scripture",
+        "teaching",
+        "correction"
+      ],
+      "explanation": "2 Timothy 3:16 lists four uses of Scripture — teaching, reproof, correction, and instruction in righteousness — and grounds them all in its being God-breathed. The statement preserves the full list.",
+      "evidence": "God-breathed and profitable for teaching, for reproof, for correction, and for instruction in righteousness",
+      "sourceVerseId": 1380,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 3:16",
+          "text": "Every Scripture is God-breathed and profitable for teaching, for reproof, for correction, and for instruction in righteousness,"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-028",
+      "category": "Prophecy",
+      "statement": "Psalm 22:18 says they divided his garments among them and cast lots for his clothing.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "garments",
+        "lots",
+        "crucifixion"
+      ],
+      "explanation": "Psalms 22:18 states both actions plainly: \"They divide my garments among them. They cast lots for my clothing.\" Nothing is added or softened.",
+      "evidence": "They divide my garments among them. They cast lots for my clothing",
+      "sourceVerseId": 1401,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 22:18",
+          "text": "They divide my garments among them. They cast lots for my clothing."
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-029",
+      "category": "Prophecy",
+      "statement": "Luke 1:17 says he will go before him in the spirit and power of Elijah to turn the hearts of the children to their fathers.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "elijah",
+        "repentance",
+        "forerunner"
+      ],
+      "explanation": "Luke 1:17 quotes the mission as turning \"the hearts of the fathers to the children.\" The statement reverses which generation is turned toward which.",
+      "evidence": "to turn the hearts of the fathers to the children",
+      "sourceVerseId": 1414,
+      "supportingVerses": [
+        {
+          "reference": "Luke 1:17",
+          "text": "He will go before him in the spirit and power of Elijah, ‘to turn the hearts of the fathers to the children,’ and the disobedient to the wisdom of the just; to prepare a people prepared for the Lord.”"
+        }
+      ]
+    },
+    {
+      "id": "prophecy-tf-030",
+      "category": "Prophecy",
+      "statement": "Isaiah 53:9 says he had done no violence, yet deceit was found in his mouth.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "contrast",
+      "tags": [
+        "innocence",
+        "deceit",
+        "violence"
+      ],
+      "explanation": "Isaiah 53:9 says \"although he had done no violence, nor was any deceit in his mouth.\" Both claims are denials of guilt; the statement turns the second into an accusation.",
+      "evidence": "nor was any deceit in his mouth",
+      "sourceVerseId": 1400,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 53:9",
+          "text": "They made his grave with the wicked, and with a rich man in his death, although he had done no violence, nor was any deceit in his mouth."
+        }
+      ]
+    }
+  ]
+}

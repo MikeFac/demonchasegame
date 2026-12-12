@@ -392,6 +392,8 @@ class InputHandler3D extends InputHandler {
         if (typeof currentQuiz !== 'undefined' && currentQuiz && this._isDiscipleshipGridQuiz(currentQuiz)) {
             const buttons = this._getDiscipleshipQuizButtons(currentQuiz);
             if (buttons.length) quizTop = buttons[0].y - 8;
+        } else if (typeof currentQuiz !== 'undefined' && currentQuiz && currentQuiz.bankQuestion) {
+            quizTop = Math.min(quizTop, Viewport.height - 300);
         }
         this.controls = get3DControlLayout(
             this.canvas,

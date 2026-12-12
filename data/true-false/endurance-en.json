@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Endurance",
+  "categoryKey": "endurance",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Endurance category (96 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 19,
+    "hard": 5
+  },
+  "design": {
+    "goal": "Test comprehension of what the Endurance verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "endurance-tf-001",
+      "category": "Endurance",
+      "statement": "First Corinthians 9:24 says every runner in the race receives the prize, so running hard makes no difference.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "race",
+        "prize",
+        "effort"
+      ],
+      "explanation": "1 Corinthians 9:24 says those who run in a race all run, but one receives the prize, and then urges believers to run so that they may win. Saying every runner receives the prize reverses the verse's point.",
+      "evidence": "one receives the prize",
+      "sourceVerseId": 1442,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 9:24",
+          "text": "Don’t you know that those who run in a race all run, but one receives the prize? Run like that, so that you may win."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-002",
+      "category": "Endurance",
+      "statement": "James 1:12 says the crown of life is promised to those who are wise.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "reward",
+        "love-of-god",
+        "temptation"
+      ],
+      "explanation": "James 1:12 says the crown of life was promised to those who love him, not to those who are wise. The swap changes the group the promise is made to.",
+      "evidence": "promised to those who love him",
+      "sourceVerseId": 1427,
+      "supportingVerses": [
+        {
+          "reference": "James 1:12",
+          "text": "Blessed is a person who endures temptation, for when he has been approved, he will receive the crown of life which the Lord promised to those who love him."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-003",
+      "category": "Endurance",
+      "statement": "Jesus tells his disciples to cheer up because he has overcome the world, even though they have trouble in it.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "contrast",
+      "tags": [
+        "jesus",
+        "trouble",
+        "victory"
+      ],
+      "explanation": "John 16:33 has Jesus acknowledge that in the world you have trouble, then tell his disciples to cheer up because he has overcome the world. The statement keeps both halves of that contrast.",
+      "evidence": "I have overcome the world",
+      "sourceVerseId": 1440,
+      "supportingVerses": [
+        {
+          "reference": "John 16:33",
+          "text": "I have told you these things, that in me you may have peace. In the world you have trouble; but cheer up! I have overcome the world.”"
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-004",
+      "category": "Endurance",
+      "statement": "James 5:7-8 compares the believer's patience to a farmer waiting for the early and late rain.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "patience",
+        "farmer",
+        "coming-of-lord"
+      ],
+      "explanation": "James 5:7-8 tells believers to be patient until the coming of the Lord and illustrates it with the farmer who waits for the precious fruit of the earth until it receives the early and late rain. The comparison is the verse's own.",
+      "evidence": "until it receives the early and late rain",
+      "sourceVerseId": 1462,
+      "supportingVerses": [
+        {
+          "reference": "James 5:7-8",
+          "text": "Be patient therefore, brothers, until the coming of the Lord. Behold, the farmer waits for the precious fruit of the earth, being patient over it, until it receives the early and late rain. You also be patient. Establish your hearts, for the coming of the Lord is at hand."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-005",
+      "category": "Endurance",
+      "statement": "James 1:4 says that letting endurance do its perfect work leaves a believer complete but still lacking something.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "maturity",
+        "endurance",
+        "completeness"
+      ],
+      "explanation": "James 1:4 gives the opposite outcome: let endurance have its perfect work, that you may be perfect and complete, lacking in nothing. The verse ends in lacking nothing, not in lacking something.",
+      "evidence": "lacking in nothing",
+      "sourceVerseId": 1432,
+      "supportingVerses": [
+        {
+          "reference": "James 1:4",
+          "text": "Let endurance have its perfect work, that you may be perfect and complete, lacking in nothing."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-006",
+      "category": "Endurance",
+      "statement": "First Peter 5:8 commands believers to be sober and watchful, picturing the devil as a roaring lion seeking whom he may devour.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "devil",
+        "watchfulness",
+        "lion"
+      ],
+      "explanation": "1 Peter 5:8 joins the commands be sober and self-controlled and be watchful to the image of your adversary, the devil, walking around like a roaring lion, seeking whom he may devour. The statement keeps both the commands and the image.",
+      "evidence": "seeking whom he may devour",
+      "sourceVerseId": 1443,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 5:8",
+          "text": "Be sober and self-controlled. Be watchful. Your adversary, the devil, walks around like a roaring lion, seeking whom he may devour."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-007",
+      "category": "Endurance",
+      "statement": "First Corinthians 10:13 promises that God will keep believers from being tempted at all.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "scope_shift",
+      "tags": [
+        "temptation",
+        "gods-faithfulness",
+        "escape"
+      ],
+      "explanation": "1 Corinthians 10:13 does not say God removes temptation. It says he will not allow you to be tempted above what you are able, and will with the temptation also make the way of escape.",
+      "evidence": "will not allow you to be tempted above what you are able",
+      "sourceVerseId": 1430,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 10:13",
+          "text": "No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-008",
+      "category": "Endurance",
+      "statement": "Hebrews 6:15 presents patient endurance as coming before the obtaining of the promise.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "sequence",
+      "tags": [
+        "promise",
+        "patience",
+        "inheritance"
+      ],
+      "explanation": "Hebrews 6:15 reads, thus, having patiently endured, he obtained the promise. The endurance comes first and the obtaining of the promise follows, which is the order the statement gives.",
+      "evidence": "having patiently endured, he obtained the promise",
+      "sourceVerseId": 1476,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 6:15",
+          "text": "Thus, having patiently endured, he obtained the promise."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-009",
+      "category": "Endurance",
+      "statement": "Hebrews 10:36 says endurance is needed to receive the promise, and treats doing the will of God as optional.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "omission",
+      "tags": [
+        "reward",
+        "obedience",
+        "endurance"
+      ],
+      "explanation": "Hebrews 10:36 makes both things necessary: you need endurance so that, having done the will of God, you may receive the promise. Dropping the obedience clause and calling it optional misstates the verse.",
+      "evidence": "having done the will of God, you may receive the promise",
+      "sourceVerseId": 1425,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 10:36",
+          "text": "For you need endurance so that, having done the will of God, you may receive the promise."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-010",
+      "category": "Endurance",
+      "statement": "Revelation 14:12 identifies the perseverance of the saints with keeping God's commandments and the faith of Jesus.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "saints",
+        "commandments",
+        "faith"
+      ],
+      "explanation": "Revelation 14:12 says here is the perseverance of the saints, those who keep the commandments of God and the faith of Jesus. The statement restates that identification accurately.",
+      "evidence": "keep the commandments of God and the faith of Jesus",
+      "sourceVerseId": 1473,
+      "supportingVerses": [
+        {
+          "reference": "Revelation 14:12",
+          "text": "Here is the perseverance of the saints, those who keep the commandments of God and the faith of Jesus.”"
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-011",
+      "category": "Endurance",
+      "statement": "In 2 Timothy 4:7 the speaker says he finished the course but admits that he did not keep the faith.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "paul",
+        "faithfulness",
+        "finishing"
+      ],
+      "explanation": "2 Timothy 4:7 has the speaker claim all three: I have fought the good fight, I have finished the course, I have kept the faith. The added admission contradicts the verse's own third claim.",
+      "evidence": "I have kept the faith",
+      "sourceVerseId": 1471,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 4:7",
+          "text": "I have fought the good fight. I have finished the course. I have kept the faith."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-012",
+      "category": "Endurance",
+      "statement": "Romans 2:7 says eternal life goes to those who by perseverance seek glory, honor, and a good reputation.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "perseverance",
+        "eternal-life",
+        "glory"
+      ],
+      "explanation": "Romans 2:7 lists glory, honor, and incorruptibility as what such seekers pursue, not a good reputation. Replacing incorruptibility with reputation changes the object of the seeking.",
+      "evidence": "glory, honor, and incorruptibility",
+      "sourceVerseId": 1453,
+      "supportingVerses": [
+        {
+          "reference": "Romans 2:7",
+          "text": "to those who by perseverance in well-doing seek for glory, honor, and incorruptibility, eternal life;"
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-013",
+      "category": "Endurance",
+      "statement": "Romans 5:3-4 traces a chain in which suffering produces perseverance, perseverance produces proven character, and proven character produces hope.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "suffering",
+        "perseverance",
+        "hope"
+      ],
+      "explanation": "Romans 5:3-4 follows exactly that order: suffering produces perseverance, perseverance produces proven character, and proven character produces hope. The statement simply spells out the chain the verse gives.",
+      "evidence": "suffering produces perseverance",
+      "sourceVerseId": 1423,
+      "supportingVerses": [
+        {
+          "reference": "Romans 5:3-4",
+          "text": "Not only this, but we also rejoice in our sufferings, knowing that suffering produces perseverance; and perseverance, proven character; and proven character, hope;"
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-014",
+      "category": "Endurance",
+      "statement": "First Peter 2:20 says patiently enduring suffering while doing well is commendable with God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "suffering",
+        "commendation",
+        "patience"
+      ],
+      "explanation": "1 Peter 2:20 contrasts patiently enduring a beating for sin with patiently enduring suffering while doing well, and says the latter is commendable with God. The statement states that second half correctly.",
+      "evidence": "this is commendable with God",
+      "sourceVerseId": 1461,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 2:20",
+          "text": "For what glory is it if, when you sin, you patiently endure beating? But if when you do well, you patiently endure suffering, this is commendable with God."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-015",
+      "category": "Endurance",
+      "statement": "Hebrews 12:7 says believers endure because God treats them as strangers rather than as his children.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_cause",
+      "tags": [
+        "discipline",
+        "sonship",
+        "suffering"
+      ],
+      "explanation": "Hebrews 12:7 gives the opposite reason: it is for discipline that you endure, and God deals with you as with children. The verse grounds endurance in God's fatherly discipline, not in estrangement.",
+      "evidence": "God deals with you as with children",
+      "sourceVerseId": 1439,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 12:7",
+          "text": "It is for discipline that you endure. God deals with you as with children, for what son is there whom his father doesn’t discipline?"
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-016",
+      "category": "Endurance",
+      "statement": "Romans 8:24-25 says that hope, by definition, is hope for what a person can already see.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "hope",
+        "unseen",
+        "patience"
+      ],
+      "explanation": "Romans 8:24-25 argues the reverse: hope that is seen is not hope, and if we hope for what we don't see, we wait for it with patience. The statement reverses the verse's definition.",
+      "evidence": "hope that is seen is not hope",
+      "sourceVerseId": 1466,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:24-25",
+          "text": "For we were saved in hope, but hope that is seen is not hope. For who hopes for that which he sees? But if we hope for that which we don’t see, we wait for it with patience."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-017",
+      "category": "Endurance",
+      "statement": "Revelation 1:9 describes John as a partner in the oppression, Kingdom, and perseverance in Christ Jesus.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "john",
+        "perseverance",
+        "oppression"
+      ],
+      "explanation": "Revelation 1:9 calls John your brother and partner with you in the oppression, Kingdom, and perseverance in Christ Jesus. The statement lists the same three things the verse names.",
+      "evidence": "partner with you in the oppression, Kingdom, and perseverance",
+      "sourceVerseId": 1469,
+      "supportingVerses": [
+        {
+          "reference": "Revelation 1:9",
+          "text": "I John, your brother and partner with you in the oppression, Kingdom, and perseverance in Christ Jesus, was on the isle that is called Patmos because of God’s Word and the testimony of Jesus Christ."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-018",
+      "category": "Endurance",
+      "statement": "First Peter 4:12 tells believers to be astonished at their fiery trial and to treat it as a strange thing.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "trial",
+        "testing",
+        "surprise"
+      ],
+      "explanation": "1 Peter 4:12 commands the reverse: don't be astonished at the fiery trial, as though a strange thing happened to you. The verse forbids the reaction the statement recommends.",
+      "evidence": "as though a strange thing happened to you",
+      "sourceVerseId": 1446,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 4:12",
+          "text": "Beloved, don’t be astonished at the fiery trial which has come upon you to test you, as though a strange thing happened to you."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-019",
+      "category": "Endurance",
+      "statement": "Romans 12:12 holds together rejoicing in hope, enduring troubles, and continuing steadfastly in prayer.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "prayer",
+        "hope",
+        "troubles"
+      ],
+      "explanation": "Romans 12:12 reads, rejoicing in hope, enduring in troubles, continuing steadfastly in prayer. The statement restates those three activities without adding or removing any.",
+      "evidence": "continuing steadfastly in prayer",
+      "sourceVerseId": 1429,
+      "supportingVerses": [
+        {
+          "reference": "Romans 12:12",
+          "text": "rejoicing in hope, enduring in troubles, continuing steadfastly in prayer,"
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-020",
+      "category": "Endurance",
+      "statement": "Second Peter 3:9 explains the Lord's delay as patience, since he does not wish anyone to perish but wants all to come to repentance.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "patience",
+        "repentance",
+        "promise"
+      ],
+      "explanation": "2 Peter 3:9 says the Lord is not slow concerning his promise but is patient with us, not wishing that anyone should perish, but that all should come to repentance. The statement captures the reason the verse gives for the delay.",
+      "evidence": "not wishing that anyone should perish",
+      "sourceVerseId": 1468,
+      "supportingVerses": [
+        {
+          "reference": "2 Peter 3:9",
+          "text": "The Lord is not slow concerning his promise, as some count slowness; but he is patient with us, not wishing that anyone should perish, but that all should come to repentance."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-021",
+      "category": "Endurance",
+      "statement": "Second Timothy 2:10 says the speaker endures all things so that he himself may obtain salvation, rather than for the sake of the chosen ones.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "purpose",
+        "salvation",
+        "endurance"
+      ],
+      "explanation": "2 Timothy 2:10 gives the purpose plainly: I endure all things for the chosen ones' sake, that they also may obtain the salvation which is in Christ Jesus with eternal glory. The verse names their obtaining, not the speaker's own, as the aim of his endurance.",
+      "evidence": "that they also may obtain the salvation",
+      "sourceVerseId": 1489,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 2:10",
+          "text": "Therefore I endure all things for the chosen ones’ sake, that they also may obtain the salvation which is in Christ Jesus with eternal glory."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-022",
+      "category": "Endurance",
+      "statement": "Matthew 24:13 says that the one who endures for a season will be saved.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "endurance",
+        "salvation",
+        "perseverance"
+      ],
+      "explanation": "Matthew 24:13 says he who endures to the end will be saved. Limiting the endurance to a season shortens the very duration the verse specifies.",
+      "evidence": "endures to the end",
+      "sourceVerseId": 1457,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 24:13",
+          "text": "But he who endures to the end will be saved."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-023",
+      "category": "Endurance",
+      "statement": "Second Timothy 3:10-12 says that all who desire to live godly in Christ Jesus will suffer persecution.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "persecution",
+        "godliness",
+        "suffering"
+      ],
+      "explanation": "2 Timothy 3:10-12 states that all who desire to live godly in Christ Jesus will suffer persecution. The statement repeats the verse's own universal claim rather than adding one.",
+      "evidence": "will suffer persecution",
+      "sourceVerseId": 1452,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 3:10-12",
+          "text": "But you followed my teaching, conduct, purpose, faith, patience, love, steadfastness, persecutions, and sufferings— those things that happened to me at Antioch, Iconium, and Lystra. I endured those persecutions. The Lord delivered me out of them all. Yes, and all who desire to live godly in Christ Jesus will suffer persecution."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-024",
+      "category": "Endurance",
+      "statement": "Colossians 1:11 says the strength for endurance and patience with joy comes from the believers' own resolve.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "strength",
+        "patience",
+        "joy"
+      ],
+      "explanation": "Colossians 1:11 says believers are strengthened with all power, according to the might of his glory, for all endurance and perseverance with joy. The verse locates the strength in God's glorious might, not in human resolve.",
+      "evidence": "according to the might of his glory",
+      "sourceVerseId": 1428,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 1:11",
+          "text": "strengthened with all power, according to the might of his glory, for all endurance and perseverance with joy,"
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-025",
+      "category": "Endurance",
+      "statement": "Hebrews 6:12 urges believers to imitate those who inherited the promises through perseverance alone, setting faith aside.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "omission",
+      "tags": [
+        "inheritance",
+        "faith",
+        "perseverance"
+      ],
+      "explanation": "Hebrews 6:12 names both: imitators of those who through faith and perseverance inherited the promises. Dropping faith and calling perseverance sufficient leaves out half of what the verse requires.",
+      "evidence": "through faith and perseverance",
+      "sourceVerseId": 1474,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 6:12",
+          "text": "that you won’t be sluggish, but imitators of those who through faith and perseverance inherited the promises."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-026",
+      "category": "Endurance",
+      "statement": "Isaiah 40:31 says those who wait for Yahweh will run and not be weary and will walk and not faint.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "strength",
+        "waiting",
+        "weariness"
+      ],
+      "explanation": "Isaiah 40:31 promises renewed strength: they will mount up with wings like eagles, they will run and not be weary, they will walk and not faint. The statement preserves both the running and the walking.",
+      "evidence": "They will run, and not be weary",
+      "sourceVerseId": 1449,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 40:31",
+          "text": "but those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-027",
+      "category": "Endurance",
+      "statement": "Second Corinthians 4:16-18 calls the affliction light and momentary while calling the glory it produces an eternal weight.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "affliction",
+        "glory",
+        "renewal"
+      ],
+      "explanation": "2 Corinthians 4:16-18 calls our light affliction, which is for the moment, productive of an eternal weight of glory. The statement matches both the lightness of the affliction and the weight of the glory.",
+      "evidence": "an eternal weight of glory",
+      "sourceVerseId": 1456,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 4:16-18",
+          "text": "Therefore we don’t faint, but though our outward person is decaying, yet our inward person is renewed day by day. For our light affliction, which is for the moment, works for us more and more exceedingly an eternal weight of glory, while we don’t look at the things which are seen, but at the things which are not seen. For the things which are seen are temporal, but the things which are not seen are eternal."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-028",
+      "category": "Endurance",
+      "statement": "Galatians 6:9 promises that we will reap in due season whether or not we give up.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "harvest",
+        "perseverance",
+        "doing-good"
+      ],
+      "explanation": "Galatians 6:9 attaches the harvest to a condition: we will reap in due season if we don't give up. The statement keeps the promise but drops the condition.",
+      "evidence": "we will reap in due season",
+      "sourceVerseId": 1448,
+      "supportingVerses": [
+        {
+          "reference": "Galatians 6:9",
+          "text": "Let’s not be weary in doing good, for we will reap in due season if we don’t give up."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-029",
+      "category": "Endurance",
+      "statement": "Revelation 3:10 says the hour of testing is coming on the whole world to test those who dwell on the earth, and that those who kept the command to endure will be kept from it.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "testing",
+        "world",
+        "promise"
+      ],
+      "explanation": "Revelation 3:10 describes the hour of testing as coming on the whole world, to test those who dwell on the earth, and promises I also will keep you from it because you kept my command to endure. The statement preserves both the scope of the testing and the promise of being kept from it.",
+      "evidence": "keep you from the hour of testing",
+      "sourceVerseId": 1451,
+      "supportingVerses": [
+        {
+          "reference": "Revelation 3:10",
+          "text": "Because you kept my command to endure, I also will keep you from the hour of testing which is to come on the whole world, to test those who dwell on the earth."
+        }
+      ]
+    },
+    {
+      "id": "endurance-tf-030",
+      "category": "Endurance",
+      "statement": "James 5:11 draws a lesson from Job's perseverance and concludes that the Lord is full of compassion and mercy.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "job",
+        "perseverance",
+        "mercy"
+      ],
+      "explanation": "James 5:11 points to the perseverance of Job and the Lord's outcome, then says the Lord is full of compassion and mercy. The statement is the conclusion the verse itself draws.",
+      "evidence": "the Lord is full of compassion and mercy",
+      "sourceVerseId": 1434,
+      "supportingVerses": [
+        {
+          "reference": "James 5:11",
+          "text": "Behold, we call them blessed who endured. You have heard of the perseverance of Job and have seen the Lord in the outcome, and how the Lord is full of compassion and mercy."
+        }
+      ]
+    }
+  ]
+}

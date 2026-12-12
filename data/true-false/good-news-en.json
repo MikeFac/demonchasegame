@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Good News",
+  "categoryKey": "good-news",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Good News category (20 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 20,
+  "targetQuestions": 20,
+  "answerDistribution": {
+    "true": 10,
+    "false": 10
+  },
+  "difficultyDistribution": {
+    "easy": 4,
+    "medium": 13,
+    "hard": 3
+  },
+  "design": {
+    "goal": "Test comprehension of what the Good News verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "good-news-tf-001",
+      "category": "Good News",
+      "statement": "John rules out bloodline, the will of the flesh, and the will of man as the source of the new birth, tracing it to God instead.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "new-birth",
+        "children-of-god",
+        "believing"
+      ],
+      "explanation": "John 1:12 first says that those who received him were given \"the right to become God’s children\", then describes that birth as \"not of blood, nor of the will of the flesh, nor of the will of man, but of God.\" The statement's denial of human sources and its attribution to God both match the verse.",
+      "evidence": "not of blood, nor of the will of the flesh, nor of the will of man, but of God",
+      "sourceVerseId": 1535,
+      "supportingVerses": [
+        {
+          "reference": "John 1:12",
+          "text": "But as many as received him, to them he gave the right to become God’s children, to those who believe in his name: who were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-002",
+      "category": "Good News",
+      "statement": "Romans 3:23 makes the charge universal: no one is exempt from having sinned and fallen short of God's glory.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "sin",
+        "universal",
+        "glory-of-god"
+      ],
+      "explanation": "Romans 3:23 states the charge without exception: \"all have sinned, and fall short of the glory of God\". The statement only draws out that scope; it adds no condition the verse does not give.",
+      "evidence": "all have sinned, and fall short of the glory of God",
+      "sourceVerseId": 1522,
+      "supportingVerses": [
+        {
+          "reference": "Romans 3:23",
+          "text": "for all have sinned, and fall short of the glory of God;"
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-003",
+      "category": "Good News",
+      "statement": "In Luke 24:46-47 Jesus says repentance and remission of sins should be preached in his name to all the nations, beginning at Rome.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "word_swap",
+      "tags": [
+        "mission",
+        "repentance",
+        "jerusalem"
+      ],
+      "explanation": "Luke 24:46-47 says repentance and remission of sins should be preached in his name to all the nations, \"beginning at Jerusalem.\" Substituting Rome for Jerusalem moves the starting point the verse names.",
+      "evidence": "beginning at Jerusalem",
+      "sourceVerseId": 1531,
+      "supportingVerses": [
+        {
+          "reference": "Luke 24:46-47",
+          "text": "He said to them, “Thus it is written, and thus it was necessary for the Christ to suffer and to rise from the dead the third day, and that repentance and remission of sins should be preached in his name to all the nations, beginning at Jerusalem."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-004",
+      "category": "Good News",
+      "statement": "2 Corinthians 4:3 says that when the Good News is veiled, it is veiled in those who are being saved.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "veiled-gospel",
+        "perishing",
+        "dying"
+      ],
+      "explanation": "2 Corinthians 4:3 says that if the Good News is veiled, \"it is veiled in those who are dying.\" The statement replaces the dying with those being saved, inverting the group the veil is said to describe.",
+      "evidence": "it is veiled in those who are dying",
+      "sourceVerseId": 1538,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 4:3",
+          "text": "Even if our Good News is veiled, it is veiled in those who are dying."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-005",
+      "category": "Good News",
+      "statement": "The person Mark 16:16 describes as saved is one who both believes and is baptized.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "baptism",
+        "belief",
+        "salvation"
+      ],
+      "explanation": "Mark 16:16 reads, \"He who believes and is baptized will be saved\", naming both believing and baptism in its description. The statement matches the verse's own description rather than trimming it to one response.",
+      "evidence": "believes and is baptized will be saved",
+      "sourceVerseId": 1533,
+      "supportingVerses": [
+        {
+          "reference": "Mark 16:16",
+          "text": "He who believes and is baptized will be saved."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-006",
+      "category": "Good News",
+      "statement": "The child is to be named Jesus because he will save his people from their enemies.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "name-of-jesus",
+        "salvation",
+        "sins"
+      ],
+      "explanation": "Matthew 1:21 gives the reason for the name: \"it is he who shall save his people FROM their sins.\" Swapping sins for enemies changes what the child is said to save his people from.",
+      "evidence": "he who shall save his people FROM their sins",
+      "sourceVerseId": 1524,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 1:21",
+          "text": "She shall give birth to a son. You shall name him Jesus, for it is he who shall save his people FROM their sins."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-007",
+      "category": "Good News",
+      "statement": "1 Peter 3:18 says Christ suffered for sins once, the righteous on behalf of the unrighteous, in order to bring you to God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "atonement",
+        "suffering",
+        "access-to-god"
+      ],
+      "explanation": "1 Peter 3:18 says Christ \"suffered for sins once, the righteous for the unrighteous, that he might bring you to God.\" The statement preserves the once-for-all note, the righteous-for-unrighteous exchange, and the purpose of bringing us to God.",
+      "evidence": "suffered for sins once, the righteous for the unrighteous, that he might bring you to God",
+      "sourceVerseId": 1525,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 3:18",
+          "text": "Because Christ also suffered for sins once, the righteous for the unrighteous, that he might bring you to God."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-008",
+      "category": "Good News",
+      "statement": "1 Corinthians 15:3-4 reports that Christ died for our sins according to the Scriptures, was raised on the third day, and was buried afterward.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "sequence",
+      "tags": [
+        "resurrection",
+        "burial",
+        "order"
+      ],
+      "explanation": "1 Corinthians 15:3-4 gives the order as died, then \"he was buried, that he was raised on the third day according to the Scriptures.\" Placing the burial after the resurrection reverses the sequence the verse states.",
+      "evidence": "he was buried, that he was raised on the third day according to the Scriptures",
+      "sourceVerseId": 1527,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 15:3-4",
+          "text": "For I delivered to you first of all that which I also received: that Christ died for our sins according to the Scriptures, that he was buried, that he was raised on the third day according to the Scriptures."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-009",
+      "category": "Good News",
+      "statement": "Jesus tells his hearers not to let their heart be troubled, and says that in his Father's house are many homes and that he is going to prepare a place for them.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "troubled-heart",
+        "fathers-house",
+        "preparation"
+      ],
+      "explanation": "John 14:1-2 opens with the command not to let the heart be troubled, speaks of many homes in the Father's house, and adds, \"I am going to prepare a place for you.\" The statement follows the verse's content and its order.",
+      "evidence": "I am going to prepare a place for you",
+      "sourceVerseId": 1537,
+      "supportingVerses": [
+        {
+          "reference": "John 14:1-2",
+          "text": "“Don’t let your heart be troubled. Believe in God. Believe also in me. In my Father’s house are many homes. If it weren’t so, I would have told you. I am going to prepare a place for you."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-010",
+      "category": "Good News",
+      "statement": "Peter says those who repent and are baptized in the name of Jesus Christ for the forgiveness of sins will receive the gift of the Holy Spirit.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "repentance",
+        "baptism",
+        "holy-spirit"
+      ],
+      "explanation": "Acts 2:38 joins repentance, baptism in the name of Jesus Christ for the forgiveness of sins, and the promise \"you will receive the gift of the Holy Spirit.\" The statement restates all three parts without altering any of them.",
+      "evidence": "you will receive the gift of the Holy Spirit",
+      "sourceVerseId": 1532,
+      "supportingVerses": [
+        {
+          "reference": "Acts 2:38",
+          "text": "Peter said to them, “Repent and be baptized, every one of you, in the name of Jesus Christ for the forgiveness of sins, and you will receive the gift of the Holy Spirit.”"
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-011",
+      "category": "Good News",
+      "statement": "God sent his Son into the world in order to judge the world.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "salvation",
+        "judgment",
+        "purpose"
+      ],
+      "explanation": "John 3:17 gives the opposite purpose: God did not send the Son \"to judge the world, but that the world should be saved through him.\" Judgment is precisely what the verse says the mission was not for.",
+      "evidence": "but that the world should be saved through him",
+      "sourceVerseId": 1521,
+      "supportingVerses": [
+        {
+          "reference": "John 3:17",
+          "text": "For God didn’t send his Son into the world to judge the world, but that the world should be saved through him."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-012",
+      "category": "Good News",
+      "statement": "Jesus calls himself the door, and says that anyone who enters in by him will be saved and will find pasture.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "door",
+        "salvation",
+        "pasture"
+      ],
+      "explanation": "John 10:9 uses the door image: \"If anyone enters in by me, he will be saved, and will go in and go out and will find pasture.\" The statement unpacks the image accurately, since entry through Jesus is what the verse ties to salvation and pasture.",
+      "evidence": "he will be saved, and will go in and go out and will find pasture",
+      "sourceVerseId": 1529,
+      "supportingVerses": [
+        {
+          "reference": "John 10:9",
+          "text": "I am the door. If anyone enters in by me, he will be saved, and will go in and go out and will find pasture."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-013",
+      "category": "Good News",
+      "statement": "God gave his only born Son so that everyone in the world would have eternal life, whether or not they believe in him.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "faith-condition",
+        "eternal-life",
+        "belief"
+      ],
+      "explanation": "John 3:16 attaches the promise of life to believing: \"whoever believes in him should not perish, but have eternal life.\" The statement drops that condition and makes the gift unconditional, which is not what the verse says.",
+      "evidence": "whoever believes in him should not perish, but have eternal life",
+      "sourceVerseId": 1526,
+      "supportingVerses": [
+        {
+          "reference": "John 3:16",
+          "text": "For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-014",
+      "category": "Good News",
+      "statement": "John says that while we are of God, the whole world lies in the power of the evil one.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "contrast",
+      "tags": [
+        "world",
+        "evil-one",
+        "belonging"
+      ],
+      "explanation": "1 John 5:19 says, \"We know that we are of God, and the whole world lies in the power of the evil one.\" The statement keeps the verse's own \"we\" and its contrast between belonging to God and the world's subjection to the evil one.",
+      "evidence": "the whole world lies in the power of the evil one",
+      "sourceVerseId": 1641,
+      "supportingVerses": [
+        {
+          "reference": "1 John 5:19",
+          "text": "We know that we are of God, and the whole world lies in the power of the evil one."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-015",
+      "category": "Good News",
+      "statement": "Romans 6:23 says the wages of sin is death, but that eternal life is the reward God pays for faithful service.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "wages-of-sin",
+        "eternal-life",
+        "gift"
+      ],
+      "explanation": "Romans 6:23 contrasts death as sin's wage with \"the free gift of God is eternal life in Christ Jesus our Lord.\" Calling eternal life a reward paid for service replaces the verse's gift with the very wage-earning logic it sets in opposition.",
+      "evidence": "the free gift of God is eternal life in Christ Jesus our Lord",
+      "sourceVerseId": 1523,
+      "supportingVerses": [
+        {
+          "reference": "Romans 6:23",
+          "text": "For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-016",
+      "category": "Good News",
+      "statement": "Jesus says these signs will accompany everyone who hears about him: in his name they will cast out demons.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "signs",
+        "belief",
+        "demons"
+      ],
+      "explanation": "Mark 16:17 attaches the signs to \"those who believe\", not to everyone who hears about Jesus: \"in my name they will cast out demons.\" The statement swaps belief for hearing, widening the group the verse names.",
+      "evidence": "These signs will accompany those who believe",
+      "sourceVerseId": 1534,
+      "supportingVerses": [
+        {
+          "reference": "Mark 16:17",
+          "text": "These signs will accompany those who believe: in my name they will cast out demons."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-017",
+      "category": "Good News",
+      "statement": "Jesus contrasts the thief, who comes to steal, kill, and destroy, with his own coming, which is so that people may have life and have it abundantly.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "abundant-life",
+        "thief",
+        "contrast"
+      ],
+      "explanation": "John 10:10 sets the thief's purpose, to steal, kill, and destroy, against Jesus' own purpose: \"I came that they may have life, and may have it abundantly.\" The statement keeps both sides of that contrast in place, so it is true.",
+      "evidence": "I came that they may have life, and may have it abundantly",
+      "sourceVerseId": 1520,
+      "supportingVerses": [
+        {
+          "reference": "John 10:10",
+          "text": "The thief only comes to steal, kill, and destroy. I came that they may have life, and may have it abundantly."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-018",
+      "category": "Good News",
+      "statement": "Jesus says he is the way, the truth, and the life, while allowing that some people reach the Father without him.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "way-truth-life",
+        "exclusivity",
+        "father"
+      ],
+      "explanation": "John 14:6 keeps the three titles and adds an exclusive claim: \"No one comes to the Father, except through me.\" The statement retains the titles but appends an exception that the verse explicitly rules out.",
+      "evidence": "No one comes to the Father, except through me",
+      "sourceVerseId": 1528,
+      "supportingVerses": [
+        {
+          "reference": "John 14:6",
+          "text": "Jesus said to him, “I am the way, the truth, and the life. No one comes to the Father, except through me."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-019",
+      "category": "Good News",
+      "statement": "Ephesians 2:8-9 says salvation is by grace through faith and not of works, so that those who are saved may boast.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "grace",
+        "works",
+        "boasting"
+      ],
+      "explanation": "Ephesians 2:8-9 rules out works for a stated reason: \"not of works, that no one would boast.\" The verse's purpose clause excludes boasting, so the claim that it makes room for boasting reverses the stated purpose.",
+      "evidence": "not of works, that no one would boast",
+      "sourceVerseId": 1536,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 2:8-9",
+          "text": "for by grace you have been saved through faith, and that not of yourselves; it is the gift of God, not of works, that no one would boast."
+        }
+      ]
+    },
+    {
+      "id": "good-news-tf-020",
+      "category": "Good News",
+      "statement": "Isaiah 55:7 presents God's mercy and free pardon as his response to the wicked man who forsakes his way and returns to Yahweh.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "repentance",
+        "mercy",
+        "pardon"
+      ],
+      "explanation": "Isaiah 55:7 joins the command to forsake and return with a promise: when the wicked man returns, Yahweh \"will have mercy on him\" and \"will freely pardon.\" The pardon is God's response to the turning the verse calls for, exactly as the statement says.",
+      "evidence": "Let him return to Yahweh, and he will have mercy on him",
+      "sourceVerseId": 1530,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 55:7",
+          "text": "Let the wicked forsake his way, and the unrighteous man his thoughts. Let him return to Yahweh, and he will have mercy on him, to our God, for he will freely pardon."
+        }
+      ]
+    }
+  ]
+}

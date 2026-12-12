@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Focus",
+  "categoryKey": "focus",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Focus category (83 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 7,
+    "medium": 19,
+    "hard": 4
+  },
+  "design": {
+    "goal": "Test comprehension of what the Focus verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [
+    "Removed 1 duplicate row(s) with the same reference and text."
+  ],
+  "questions": [
+    {
+      "id": "focus-tf-001",
+      "category": "Focus",
+      "statement": "Joshua 1:8 promises prosperity and good success to anyone who reads the book of the law once.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "meditation",
+        "obedience",
+        "success"
+      ],
+      "explanation": "Joshua 1:8 makes the condition continual and practical: \"you shall meditate on it day and night, that you may observe to do according to all that is written in it.\" A single reading omits the meditation and the doing that the verse requires.",
+      "evidence": "you shall meditate on it day and night",
+      "sourceVerseId": 720,
+      "supportingVerses": [
+        {
+          "reference": "Joshua 1:8",
+          "text": "This book of the law shall not depart from your mouth, but you shall meditate on it day and night, that you may observe to do according to all that is written in it; for then you shall make your way prosperous, and then you shall have good success."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-002",
+      "category": "Focus",
+      "statement": "Colossians 3:2 directs the mind to things above rather than to things on the earth.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "contrast",
+      "tags": [
+        "mind",
+        "heavenly-things",
+        "earthly-things"
+      ],
+      "explanation": "Colossians 3:2 draws a deliberate contrast: set your mind on things above, \"not on the things that are on the earth.\" The statement preserves both halves of that contrast.",
+      "evidence": "not on the things that are on the earth",
+      "sourceVerseId": 699,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 3:2",
+          "text": "Set your mind on the things that are above, not on the things that are on the earth."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-003",
+      "category": "Focus",
+      "statement": "Hebrews 12:1 tells runners to lay aside every weight, but presents the sin that entangles as something they cannot put off.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "added_clause",
+      "tags": [
+        "sin",
+        "race",
+        "endurance"
+      ],
+      "explanation": "Hebrews 12:1 names both burdens to be laid aside: \"every weight and the sin which so easily entangles us.\" The statement keeps the first but adds that the sin cannot be put off, which the verse contradicts by commanding it to be laid aside.",
+      "evidence": "lay aside every weight and the sin which so easily entangles us",
+      "sourceVerseId": 696,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 12:1",
+          "text": "Therefore let’s also, seeing we are surrounded by so great a cloud of witnesses, lay aside every weight and the sin which so easily entangles us, and let’s run with perseverance the race that is set before us."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-004",
+      "category": "Focus",
+      "statement": "Romans 15:4 says the Scriptures were written beforehand for our learning, and that perseverance and the encouragement of the Scriptures give us hope.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "scripture",
+        "hope",
+        "perseverance"
+      ],
+      "explanation": "Romans 15:4 states the purpose of what was written before — our learning — and then the result: \"through perseverance and through encouragement of the Scriptures we might have hope.\" The statement follows the verse's own chain from Scripture to hope.",
+      "evidence": "through perseverance and through encouragement of the Scriptures we might have hope",
+      "sourceVerseId": 706,
+      "supportingVerses": [
+        {
+          "reference": "Romans 15:4",
+          "text": "For whatever things were written before were written for our learning, that through perseverance and through encouragement of the Scriptures we might have hope."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-005",
+      "category": "Focus",
+      "statement": "In Luke 10:41-42 Jesus says that Martha has chosen the good part, which will not be taken away from her.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "character",
+      "tags": [
+        "martha",
+        "mary",
+        "priorities"
+      ],
+      "explanation": "In Luke 10:41-42 Jesus says Martha is anxious and troubled about many things, while \"Mary has chosen the good part.\" The statement credits Mary's choice to Martha.",
+      "evidence": "Mary has chosen the good part",
+      "sourceVerseId": 702,
+      "supportingVerses": [
+        {
+          "reference": "Luke 10:41-42",
+          "text": "Jesus answered her,“Martha, Martha, you are anxious and troubled about many things, but one thing is needed. Mary has chosen the good part, which will not be taken away from her.”"
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-006",
+      "category": "Focus",
+      "statement": "Matthew 6:24 says a person can serve two masters if he divides his devotion between them.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "masters",
+        "devotion",
+        "mammon"
+      ],
+      "explanation": "Matthew 6:24 begins, \"No one can serve two masters,\" and explains that service will tilt toward one and against the other. Dividing devotion does not solve the impossibility the verse states.",
+      "evidence": "No one can serve two masters",
+      "sourceVerseId": 719,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:24",
+          "text": "“No one can serve two masters, for either he will hate the one and love the other, or else he will be devoted to one and despise the other. You can’t serve both God and Mammon."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-007",
+      "category": "Focus",
+      "statement": "Hebrews 12:2 says Jesus endured the cross for the joy set before him and sat down at the right hand of God's throne.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "jesus",
+        "cross",
+        "joy"
+      ],
+      "explanation": "Hebrews 12:2 describes Jesus as the author and perfecter of faith \"who for the joy that was set before him endured the cross, despising its shame, and has sat down at the right hand of the throne of God.\" The statement keeps the motive and the outcome.",
+      "evidence": "for the joy that was set before him endured the cross",
+      "sourceVerseId": 725,
+      "supportingVerses": [
+        {
+          "reference": "Hebrews 12:2",
+          "text": "looking to Jesus, the author and perfecter of faith, who for the joy that was set before him endured the cross, despising its shame, and has sat down at the right hand of the throne of God."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-008",
+      "category": "Focus",
+      "statement": "Isaiah 50:7 has the speaker setting his face like flint because the Lord Yahweh helps him.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "metaphor",
+      "tags": [
+        "resoluteness",
+        "help",
+        "shame"
+      ],
+      "explanation": "Isaiah 50:7 links the unyielding image to its cause: \"For the Lord Yahweh will help me. Therefore I have not been confounded. Therefore I have set my face like a flint.\" The flint pictures resolve that rests on God's help.",
+      "evidence": "I have set my face like a flint",
+      "sourceVerseId": 713,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 50:7",
+          "text": "For the Lord Yahweh will help me. Therefore I have not been confounded. Therefore I have set my face like a flint, and I know that I won’t be disappointed."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-009",
+      "category": "Focus",
+      "statement": "Romans 12:2 tells believers to be conformed to this world while being inwardly renewed.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "renewing",
+        "world",
+        "transformation"
+      ],
+      "explanation": "Romans 12:2 sets conformity and transformation against each other: do not be conformed to this world, but be transformed by the renewing of your mind. The statement keeps the renewal but reverses the command about conformity.",
+      "evidence": "Don’t be conformed to this world",
+      "sourceVerseId": 694,
+      "supportingVerses": [
+        {
+          "reference": "Romans 12:2",
+          "text": "Don’t be conformed to this world, but be transformed by the renewing of your mind, so that you may prove what is the good, well-pleasing, and perfect will of God."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-010",
+      "category": "Focus",
+      "statement": "Romans 13:11 says salvation is nearer now than when we first believed.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "salvation",
+        "time",
+        "awakening"
+      ],
+      "explanation": "Romans 13:11 supplies the reason for waking from sleep: \"salvation is now nearer to us than when we first believed.\" The statement preserves that specific comparison.",
+      "evidence": "salvation is now nearer to us than when we first believed",
+      "sourceVerseId": 708,
+      "supportingVerses": [
+        {
+          "reference": "Romans 13:11",
+          "text": "Do this, knowing the time, that it is already time for you to awaken out of sleep, for salvation is now nearer to us than when we first believed."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-011",
+      "category": "Focus",
+      "statement": "Proverbs 16:3 tells the reader to commit their plans to the LORD so that their deeds will succeed.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "commitment",
+        "plans",
+        "deeds"
+      ],
+      "explanation": "Proverbs 16:3 says, \"Commit your deeds to the LORD, and your plans shall succeed.\" The statement swaps the two nouns: it is the deeds that are committed to the LORD, and the plans that then succeed.",
+      "evidence": "Commit your deeds to the LORD",
+      "sourceVerseId": 692,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 16:3",
+          "text": "Commit your deeds to the LORD, and your plans shall succeed."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-012",
+      "category": "Focus",
+      "statement": "1 Corinthians 10:13 says God will not allow temptation beyond what you are able, and will provide a way of escape so you can endure it.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "temptation",
+        "escape",
+        "faithfulness"
+      ],
+      "explanation": "1 Corinthians 10:13 promises that God \"will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it.\" The statement keeps both the limit and the escape.",
+      "evidence": "will with the temptation also make the way of escape",
+      "sourceVerseId": 736,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 10:13",
+          "text": "No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-013",
+      "category": "Focus",
+      "statement": "Isaiah 26:3 promises perfect peace to the person whose mind is steadfast because he trusts in God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "peace",
+        "trust",
+        "mind"
+      ],
+      "explanation": "Isaiah 26:3 joins the steadfast mind, the peace, and the reason together: \"You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you.\" The statement keeps all three elements.",
+      "evidence": "You will keep whoever’s mind is steadfast in perfect peace",
+      "sourceVerseId": 710,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 26:3",
+          "text": "You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-014",
+      "category": "Focus",
+      "statement": "Luke 21:36 tells its hearers to stay watchful and pray so that they can predict when these things will happen.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "watchfulness",
+        "prayer",
+        "escape"
+      ],
+      "explanation": "Luke 21:36 gives a different purpose for watchful prayer: \"that you may be counted worthy to escape all these things that will happen, and to stand before the Son of Man.\" Prediction is not the aim the verse names.",
+      "evidence": "praying that you may be counted worthy to escape all these things",
+      "sourceVerseId": 707,
+      "supportingVerses": [
+        {
+          "reference": "Luke 21:36",
+          "text": "Therefore be watchful all the time, praying that you may be counted worthy to escape all these things that will happen, and to stand before the Son of Man.”"
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-015",
+      "category": "Focus",
+      "statement": "Philippians 4:8 ends by telling believers to think about whatever is virtuous and worthy of praise.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "thoughts",
+        "virtue",
+        "praise"
+      ],
+      "explanation": "After listing what is true, honorable, just, pure, lovely, and of good report, Philippians 4:8 closes with \"if there is any virtue and if there is anything worthy of praise, think about these things.\" The statement captures that closing instruction.",
+      "evidence": "if there is any virtue and if there is anything worthy of praise, think about these things",
+      "sourceVerseId": 711,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 4:8",
+          "text": "Finally, brothers, whatever things are true, whatever things are honorable, whatever things are just, whatever things are pure, whatever things are lovely, whatever things are of good report: if there is any virtue and if there is anything worthy of praise, think about these things."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-016",
+      "category": "Focus",
+      "statement": "1 Peter 5:8 describes the devil walking around like a roaring lion, looking for someone to devour.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "devil",
+        "watchfulness",
+        "danger"
+      ],
+      "explanation": "1 Peter 5:8 warns that \"Your adversary, the devil, walks around like a roaring lion, seeking whom he may devour.\" The statement reproduces both the image and its intent.",
+      "evidence": "walks around like a roaring lion, seeking whom he may devour",
+      "sourceVerseId": 723,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 5:8",
+          "text": "Be sober and self-controlled. Be watchful. Your adversary, the devil, walks around like a roaring lion, seeking whom he may devour."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-017",
+      "category": "Focus",
+      "statement": "Ephesians 4:29 says speech should build others up so that the speaker will be well thought of.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "speech",
+        "grace",
+        "building-up"
+      ],
+      "explanation": "Ephesians 4:29 gives the purpose of good speech as building others up \"as the need may be, that it may give grace to those who hear.\" The benefit named is grace to the hearers, not the speaker's reputation.",
+      "evidence": "that it may give grace to those who hear",
+      "sourceVerseId": 712,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 4:29",
+          "text": "Let no corrupt speech proceed out of your mouth, but only what is good for building others up as the need may be, that it may give grace to those who hear."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-018",
+      "category": "Focus",
+      "statement": "2 Timothy 2:15 says to be diligent to present yourself approved by men, a workman who doesn't need to be ashamed.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "diligence",
+        "approval",
+        "word-of-truth"
+      ],
+      "explanation": "2 Timothy 2:15 says, \"Give diligence to present yourself approved by God,\" not by men, and adds that such a workman properly handles the Word of Truth. The statement swaps the one whose approval matters.",
+      "evidence": "present yourself approved by God",
+      "sourceVerseId": 729,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 2:15",
+          "text": "Give diligence to present yourself approved by God, a workman who doesn’t need to be ashamed, properly handling the Word of Truth."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-019",
+      "category": "Focus",
+      "statement": "The speaker in Philippians 3:14 describes pressing on toward the goal for the prize of God's high calling in Christ Jesus.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "perseverance",
+        "goal",
+        "prize"
+      ],
+      "explanation": "Philippians 3:14 gives both the motion and the aim: \"I press on toward the goal for the prize of the high calling of God in Christ Jesus.\" The statement restates that aim without adding to it.",
+      "evidence": "for the prize of the high calling of God in Christ Jesus",
+      "sourceVerseId": 693,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 3:14",
+          "text": "I press on toward the goal for the prize of the high calling of God in Christ Jesus."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-020",
+      "category": "Focus",
+      "statement": "Romans 12:21 says believers should not be overcome by evil, but should overcome evil with wisdom.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "evil",
+        "good",
+        "overcoming"
+      ],
+      "explanation": "Romans 12:21 says, \"Don’t be overcome by evil, but overcome evil with good.\" The statement keeps the first half but replaces \"good\" with \"wisdom,\" which is a different remedy than the verse names.",
+      "evidence": "overcome evil with good",
+      "sourceVerseId": 700,
+      "supportingVerses": [
+        {
+          "reference": "Romans 12:21",
+          "text": "Don’t be overcome by evil, but overcome evil with good."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-021",
+      "category": "Focus",
+      "statement": "2 Timothy 1:7 says God gave us a spirit of fear, along with power, love, and self-control.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "fear",
+        "power",
+        "self-control"
+      ],
+      "explanation": "2 Timothy 1:7 opens with a denial: \"For God didn’t give us a spirit of fear, but of power, love, and self-control.\" The statement turns that denial into an affirmation.",
+      "evidence": "God didn’t give us a spirit of fear",
+      "sourceVerseId": 714,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 1:7",
+          "text": "For God didn’t give us a spirit of fear, but of power, love, and self-control."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-022",
+      "category": "Focus",
+      "statement": "Matthew 6:33 makes seeking God's Kingdom and his righteousness the first priority.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "kingdom",
+        "righteousness",
+        "priorities"
+      ],
+      "explanation": "Matthew 6:33 places the Kingdom and righteousness ahead of everything else: \"But seek first God’s Kingdom and his righteousness.\" The word \"first\" carries the priority the statement describes.",
+      "evidence": "seek first God’s Kingdom and his righteousness",
+      "sourceVerseId": 705,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:33",
+          "text": "But seek first God’s Kingdom and his righteousness"
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-023",
+      "category": "Focus",
+      "statement": "Romans 8:5-6 says the mind of the flesh is life and peace, while the mind of the Spirit is death.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "mind",
+        "flesh",
+        "spirit"
+      ],
+      "explanation": "Romans 8:5-6 pairs each mindset with its outcome: \"the mind of the flesh is death, but the mind of the Spirit is life and peace.\" The statement reverses the two outcomes.",
+      "evidence": "the mind of the flesh is death, but the mind of the Spirit is life and peace",
+      "sourceVerseId": 756,
+      "supportingVerses": [
+        {
+          "reference": "Romans 8:5-6",
+          "text": "For those who live according to the flesh set their minds on the things of the flesh, but those who live according to the Spirit, the things of the Spirit. For the mind of the flesh is death, but the mind of the Spirit is life and peace;"
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-024",
+      "category": "Focus",
+      "statement": "Matthew 6:34 gives a reason not to be anxious about tomorrow: each day has enough evil of its own.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "anxiety",
+        "tomorrow",
+        "daily-trouble"
+      ],
+      "explanation": "Matthew 6:34 grounds the command in the day itself: \"don't be anxious for tomorrow, for tomorrow will be anxious for itself. Each day's own evil is sufficient.\" The statement restates that second reason without diluting it.",
+      "evidence": "Each day’s own evil is sufficient.",
+      "sourceVerseId": 748,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:34",
+          "text": "Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-025",
+      "category": "Focus",
+      "statement": "Isaiah 41:10 gives two grounds for not fearing: God is with his people, and he is their God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "gods-presence",
+        "fear",
+        "comfort"
+      ],
+      "explanation": "Isaiah 41:10 pairs each command with its reason: \"Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God.\" The statement reproduces that pairing accurately.",
+      "evidence": "Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God.",
+      "sourceVerseId": 701,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 41:10",
+          "text": "Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-026",
+      "category": "Focus",
+      "statement": "2 Timothy 2:4 says a soldier on duty avoids entanglement in the affairs of life so that he can enjoy a quieter life.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "soldier",
+        "devotion",
+        "purpose"
+      ],
+      "explanation": "2 Timothy 2:4 gives the soldier's aim as pleasing his enlister: he avoids entanglement \"that he may please him who enrolled him as a soldier.\" A quieter life is not the reason the verse gives.",
+      "evidence": "that he may please him who enrolled him as a soldier",
+      "sourceVerseId": 726,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 2:4",
+          "text": "No soldier on duty entangles himself in the affairs of life, that he may please him who enrolled him as a soldier."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-027",
+      "category": "Focus",
+      "statement": "Matthew 7:13-14 describes the gate that leads to life as wide, with many who find it.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "contrast",
+      "tags": [
+        "narrow-gate",
+        "life",
+        "destruction"
+      ],
+      "explanation": "Matthew 7:13-14 reverses the statement: the wide gate and broad way lead to destruction with many entering, while the gate leading to life is narrow and few find it. The statement attaches the wide gate's description to the way of life.",
+      "evidence": "How narrow is the gate and the way is restricted that leads to life!",
+      "sourceVerseId": 703,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 7:13-14",
+          "text": "“Enter in by the narrow gate; for the gate is wide and the way is broad that leads to destruction, and there are many who enter in by it. How narrow is the gate and the way is restricted that leads to life! There are few who find it."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-028",
+      "category": "Focus",
+      "statement": "1 Corinthians 2:14 says the natural man cannot know the things of God's Spirit because they are spiritually discerned.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "spiritual-discernment",
+        "natural-man",
+        "knowing"
+      ],
+      "explanation": "1 Corinthians 2:14 explains why the natural man cannot know these things: they are foolishness to him and \"they are spiritually discerned.\" The statement ties the inability to the reason the verse supplies.",
+      "evidence": "they are spiritually discerned",
+      "sourceVerseId": 715,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 2:14",
+          "text": "Now the natural man doesn’t receive the things of God’s Spirit, for they are foolishness to him; and he can’t know them, because they are spiritually discerned."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-029",
+      "category": "Focus",
+      "statement": "Philippians 4:13 promises that Paul can do all things through his own strength.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "strength",
+        "christ",
+        "sufficiency"
+      ],
+      "explanation": "Philippians 4:13 locates the ability outside Paul: \"I can do all things through Christ who strengthens me.\" Replacing Christ with Paul's own strength reverses the point of the verse.",
+      "evidence": "through Christ who strengthens me",
+      "sourceVerseId": 698,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 4:13",
+          "text": "I can do all things through Christ who strengthens me."
+        }
+      ]
+    },
+    {
+      "id": "focus-tf-030",
+      "category": "Focus",
+      "statement": "Proverbs 4:25 pictures concentration as eyes looking straight ahead and a gaze fixed directly in front.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "metaphor",
+      "tags": [
+        "gaze",
+        "attention",
+        "direction"
+      ],
+      "explanation": "Proverbs 4:25 uses the image of sight to teach focus: \"Let your eyes look straight ahead. Fix your gaze directly before you.\" The statement correctly unpacks that image rather than adding a new command.",
+      "evidence": "Fix your gaze directly before you.",
+      "sourceVerseId": 697,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 4:25",
+          "text": "Let your eyes look straight ahead. Fix your gaze directly before you."
+        }
+      ]
+    }
+  ]
+}

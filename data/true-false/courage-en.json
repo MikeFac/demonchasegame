@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Courage",
+  "categoryKey": "courage",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Courage category (15 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 15,
+  "targetQuestions": 15,
+  "answerDistribution": {
+    "true": 7,
+    "false": 8
+  },
+  "difficultyDistribution": {
+    "easy": 3,
+    "medium": 9,
+    "hard": 3
+  },
+  "design": {
+    "goal": "Test comprehension of what the Courage verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "courage-tf-001",
+      "category": "Courage",
+      "statement": "Joshua 1:9 promises God’s presence with Joshua at his destination, but not along every step of the journey.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "scope_shift",
+      "tags": [
+        "gods-presence",
+        "joshua",
+        "everywhere"
+      ],
+      "explanation": "Joshua 1:9 says, “Yahweh your God is with you wherever you go.” The promise covers every place Joshua goes, so restricting it to a destination narrows what the verse actually says.",
+      "evidence": "is with you wherever you go",
+      "sourceVerseId": 3,
+      "supportingVerses": [
+        {
+          "reference": "Joshua 1:9",
+          "text": "Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for Yahweh your God is with you wherever you go."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-002",
+      "category": "Courage",
+      "statement": "Isaiah 41:10 pairs each command with its own reason — “I am with you” for not fearing, “I am your God” for not being dismayed — and then promises to strengthen, help, and uphold.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "paraphrase",
+      "tags": [
+        "gods-presence",
+        "strength",
+        "help"
+      ],
+      "explanation": "Isaiah 41:10 pairs each command with a reason: “Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God.” It then adds, “I will strengthen you. Yes, I will help you,” and promises to uphold them with the right hand of his righteousness.",
+      "evidence": "Don’t be dismayed, for I am your God. I will strengthen you.",
+      "sourceVerseId": 4,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 41:10",
+          "text": "Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-003",
+      "category": "Courage",
+      "statement": "Psalms 27:1 calls Yahweh his light and salvation, but still concedes that there are enemies he is afraid of.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "light",
+        "salvation",
+        "fear"
+      ],
+      "explanation": "Psalms 27:1 asks “Whom shall I fear?” and “Of whom shall I be afraid?” right after naming Yahweh as his light and salvation. The verse concedes no fear of enemies; the questions express confidence, not a concession.",
+      "evidence": "Yahweh is my light and my salvation. Whom shall I fear?",
+      "sourceVerseId": 9,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 27:1",
+          "text": "Yahweh is my light and my salvation. Whom shall I fear? Yahweh is the strength of my life. Of whom shall I be afraid?"
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-004",
+      "category": "Courage",
+      "statement": "Matthew 10:28 redirects fear rather than removing it: disciples are told not to fear those who kill the body, but to fear the one who can destroy both soul and body.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "fear-of-god",
+        "persecution",
+        "soul"
+      ],
+      "explanation": "Matthew 10:28 moves fear from one object to another — “Don’t be afraid of those who kill the body… Rather, fear him who is able to destroy both soul and body in Gehenna.” The command is not “fear nothing” but “fear the right one.”",
+      "evidence": "Rather, fear him who is able to destroy both soul and body",
+      "sourceVerseId": 11,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 10:28",
+          "text": "Don’t be afraid of those who kill the body, but are not able to kill the soul. Rather, fear him who is able to destroy both soul and body in Gehenna."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-005",
+      "category": "Courage",
+      "statement": "Deuteronomy 31:6 tells the people to be strong and courageous because their own army is stronger than the nations they will face.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "gods-presence",
+        "courage",
+        "military"
+      ],
+      "explanation": "Deuteronomy 31:6 bases courage on God’s presence: “Yahweh your God himself is who goes with you. He will not fail you nor forsake you.” The verse gives no military comparison as its reason.",
+      "evidence": "for Yahweh your God himself is who goes with you",
+      "sourceVerseId": 2,
+      "supportingVerses": [
+        {
+          "reference": "Deuteronomy 31:6",
+          "text": "Be strong and courageous. Don’t be afraid or scared of them, for Yahweh your God himself is who goes with you. He will not fail you nor forsake you."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-006",
+      "category": "Courage",
+      "statement": "Psalms 118:6 treats Yahweh being on his side as sufficient ground for courage in the face of human opposition.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "inference",
+      "tags": [
+        "gods-presence",
+        "fear-of-man",
+        "confidence"
+      ],
+      "explanation": "Psalms 118:6 grounds the refusal to fear in Yahweh being “on my side,” then presses the point with “What can man do to me?” The confidence rests on who is with him, not on the absence of opponents.",
+      "evidence": "Yahweh is on my side. I will not be afraid",
+      "sourceVerseId": 1,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 118:6",
+          "text": "Yahweh is on my side. I will not be afraid. What can man do to me?"
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-007",
+      "category": "Courage",
+      "statement": "Philippians 4:6 tells believers to make their requests known to God and treats thanksgiving as an optional extra.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "prayer",
+        "thanksgiving",
+        "anxiety"
+      ],
+      "explanation": "Philippians 4:6 joins the request and thanksgiving in one instruction: “by prayer and petition with thanksgiving, let your requests be made known to God.” Thanksgiving is part of how the request is brought, not an optional addition.",
+      "evidence": "by prayer and petition with thanksgiving",
+      "sourceVerseId": 8,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 4:6",
+          "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-008",
+      "category": "Courage",
+      "statement": "Isaiah 41:13 pictures God holding his people’s right hand while he tells them not to be afraid and promises to help.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "gods-hand",
+        "help",
+        "fear"
+      ],
+      "explanation": "Isaiah 41:13 images God as taking hold of the right hand — “will hold your right hand, saying to you, ‘Don’t be afraid. I will help you.’” The held hand is the picture of the promised help, not a separate idea.",
+      "evidence": "will hold your right hand, saying to you, ‘Don’t be afraid. I will help you.’",
+      "sourceVerseId": 6,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 41:13",
+          "text": "For I, the LORD your God, will hold your right hand, saying to you, ‘Don’t be afraid. I will help you.’ "
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-009",
+      "category": "Courage",
+      "statement": "Psalms 91:5 promises protection from the terror by night, but says the arrow that flies by day is still something to fear.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "night-terror",
+        "arrows",
+        "protection"
+      ],
+      "explanation": "Psalms 91:5 says the hearer “shall not be afraid of” both dangers it names — the terror by night and the arrow that flies by day. The statement keeps the first half and reverses the second.",
+      "evidence": "not be afraid of the terror by night, nor of the arrow that flies by day",
+      "sourceVerseId": 10,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 91:5",
+          "text": "You shall not be afraid of the terror by night, nor of the arrow that flies by day"
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-010",
+      "category": "Courage",
+      "statement": "Psalms 23:4 says the psalmist fears no evil because the route avoids the valley of the shadow of death.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "valley",
+        "gods-presence",
+        "comfort"
+      ],
+      "explanation": "Psalms 23:4 says the psalmist walks “through the valley of the shadow of death” and still fears no evil, “for you are with me.” The statement moves the comfort from God’s presence to a safer route.",
+      "evidence": "Even though I walk through the valley of the shadow of death, I will fear no evil",
+      "sourceVerseId": 14,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 23:4",
+          "text": "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-011",
+      "category": "Courage",
+      "statement": "Psalms 18:2 heaps up titles for Yahweh — rock, fortress, deliverer, shield, high tower — to name him as the refuge the psalmist runs to.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "refuge",
+        "rock",
+        "fortress"
+      ],
+      "explanation": "Psalms 18:2 piles up images for one reality — “my God, my rock, in whom I take refuge; my shield, and the horn of my salvation, my high tower.” Each title names Yahweh himself as the safe place, which is the point the statement makes.",
+      "evidence": "my God, my rock, in whom I take refuge",
+      "sourceVerseId": 13,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 18:2",
+          "text": "Yahweh is my rock, my fortress, and my deliverer; my God, my rock, in whom I take refuge; my shield, and the horn of my salvation, my high tower."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-012",
+      "category": "Courage",
+      "statement": "Isaiah 26:3 says a mind that stays steadfast is kept in perfect peace because it trusts in God.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "peace",
+        "steadfast-mind",
+        "trust"
+      ],
+      "explanation": "Isaiah 26:3 says God will “keep whoever’s mind is steadfast in perfect peace, because he trusts in you.” The peace is tied to a mind that holds steady in trust.",
+      "evidence": "keep whoever’s mind is steadfast in perfect peace, because he trusts in you",
+      "sourceVerseId": 7,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 26:3",
+          "text": "You will keep whoever’s mind is steadfast in perfect peace, because he trusts in you."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-013",
+      "category": "Courage",
+      "statement": "1 Corinthians 16:13 calls believers to stand firm in the faith, be courageous, and be strong, but says nothing about watching.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "omission",
+      "tags": [
+        "watchfulness",
+        "stand-firm",
+        "strength"
+      ],
+      "explanation": "1 Corinthians 16:13 opens with “Watch!” before the commands the statement lists: “Watch! Stand firm in the faith! Be courageous! Be strong!” Vigilance is the first imperative, so the claim that the verse says nothing about watching is false.",
+      "evidence": "Watch! Stand firm in the faith!",
+      "sourceVerseId": 15,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 16:13",
+          "text": "Watch! Stand firm in the faith! Be courageous! Be strong!"
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-014",
+      "category": "Courage",
+      "statement": "2 Timothy 1:7 says God gave his people a spirit of fear rather than a spirit of power, love, and self-control.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "fear",
+        "power",
+        "self-control"
+      ],
+      "explanation": "2 Timothy 1:7 says the opposite: “God didn’t give us a spirit of fear, but of power, love, and self-control.” Fear is the spirit the verse denies God gave; power, love, and self-control are what he did give.",
+      "evidence": "God didn’t give us a spirit of fear, but of power, love, and self-control.",
+      "sourceVerseId": 5,
+      "supportingVerses": [
+        {
+          "reference": "2 Timothy 1:7",
+          "text": "For God didn’t give us a spirit of fear, but of power, love, and self-control."
+        }
+      ]
+    },
+    {
+      "id": "courage-tf-015",
+      "category": "Courage",
+      "statement": "Isaiah 35:4 gives God’s own coming — with vengeance and retribution — as the reason the fearful-hearted can be strong and not afraid.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "fearful-heart",
+        "salvation",
+        "gods-coming"
+      ],
+      "explanation": "Isaiah 35:4 addresses “those who have a fearful heart” with “Be strong! Don’t be afraid!” and grounds that command in God’s arrival: “Behold, your God will come with vengeance, God’s retribution. He will come and save you.”",
+      "evidence": "Behold, your God will come with vengeance, God’s retribution. He will come and save you.",
+      "sourceVerseId": 12,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 35:4",
+          "text": "Tell those who have a fearful heart, “Be strong! Don’t be afraid! Behold, your God will come with vengeance, God’s retribution. He will come and save you.”"
+        }
+      ]
+    }
+  ]
+}

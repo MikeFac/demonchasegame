@@ -1,0 +1,713 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Prosperity",
+  "categoryKey": "prosperity",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Prosperity category (81 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 14,
+    "false": 16
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 18,
+    "hard": 6
+  },
+  "design": {
+    "goal": "Test comprehension of what the Prosperity verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [
+    "Removed 3 duplicate row(s) with the same reference and text."
+  ],
+  "questions": [
+    {
+      "id": "prosperity-tf-001",
+      "category": "Prosperity",
+      "statement": "2 Corinthians 9:8 promises that God can make all grace abound and give all sufficiency in everything, and stops there without naming any further purpose.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "grace",
+        "sufficiency",
+        "good-works"
+      ],
+      "explanation": "2 Corinthians 9:8 gives the purpose of the sufficiency: it is so that you \"may abound to every good work.\" The abounding grace is directed toward good works, not toward sufficiency as an end in itself.",
+      "evidence": "may abound to every good work",
+      "sourceVerseId": 795,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 9:8",
+          "text": "And God is able to make all grace abound to you, that you, always having all sufficiency in everything, may abound to every good work."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-002",
+      "category": "Prosperity",
+      "statement": "John 10:10 says the thief comes to give abundant life, while Jesus came to steal, kill, and destroy.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "abundant-life",
+        "thief",
+        "jesus"
+      ],
+      "explanation": "John 10:10 assigns the destroying role to the thief and the life-giving role to Jesus: \"I came that they may have life, and may have it abundantly.\" The statement reverses the two.",
+      "evidence": "The thief only comes to steal, kill, and destroy",
+      "sourceVerseId": 816,
+      "supportingVerses": [
+        {
+          "reference": "John 10:10",
+          "text": "The thief only comes to steal, kill, and destroy. I came that they may have life, and may have it abundantly."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-003",
+      "category": "Prosperity",
+      "statement": "Exodus 23:25 promises that serving Yahweh brings blessing on bread and water and takes sickness away from among the people.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "service",
+        "blessing",
+        "health"
+      ],
+      "explanation": "Exodus 23:25 joins the command to serve Yahweh to three results: he will bless your bread, he will bless your water, and he will take sickness away from among you. The statement keeps all three.",
+      "evidence": "he will bless your bread and your water, and I will take sickness away from among you",
+      "sourceVerseId": 860,
+      "supportingVerses": [
+        {
+          "reference": "Exodus 23:25",
+          "text": "You shall serve Yahweh your God, and he will bless your bread and your water, and I will take sickness away from among you."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-004",
+      "category": "Prosperity",
+      "statement": "Proverbs 3:9-10 says the barns will be filled with plenty once a person gives from what is left over after his harvest.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "first-fruits",
+        "giving",
+        "barns"
+      ],
+      "explanation": "Proverbs 3:9-10 calls for honor \"with the first fruits of all your increase,\" not with the leftovers. The promise of full barns and overflowing vats follows that first-fruits giving.",
+      "evidence": "with the first fruits of all your increase",
+      "sourceVerseId": 809,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 3:9-10",
+          "text": "Honor Yahweh with your substance, with the first fruits of all your increase; so your barns will be filled with plenty, and your vats will overflow with new wine."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-005",
+      "category": "Prosperity",
+      "statement": "Joshua 1:8 makes prosperity and good success depend on meditating on the book of the law, apart from actually doing what is written in it.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "incomplete_reading",
+      "tags": [
+        "obedience",
+        "meditation",
+        "success"
+      ],
+      "explanation": "Joshua 1:8 joins meditation to practice: meditate \"that you may observe to do according to all that is written in it.\" Only then does it promise a prosperous way and good success, so doing the law is not optional.",
+      "evidence": "that you may observe to do according to all that is written in it",
+      "sourceVerseId": 793,
+      "supportingVerses": [
+        {
+          "reference": "Joshua 1:8",
+          "text": "This book of the law shall not depart from your mouth, but you shall meditate on it day and night, that you may observe to do according to all that is written in it; for then you shall make your way prosperous, and then you shall have good success."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-006",
+      "category": "Prosperity",
+      "statement": "Jeremiah 29:11 describes God's thoughts toward his people as thoughts of peace and not of evil, aimed at giving them hope and a future.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "hope",
+        "future",
+        "gods-plans"
+      ],
+      "explanation": "Jeremiah 29:11 has Yahweh naming his own thoughts as \"thoughts of peace, and not of evil,\" with the stated aim of giving \"hope and a future.\" The statement keeps both the contrast and the purpose.",
+      "evidence": "thoughts of peace, and not of evil, to give you hope and a future",
+      "sourceVerseId": 790,
+      "supportingVerses": [
+        {
+          "reference": "Jeremiah 29:11",
+          "text": "For I know the thoughts that I think toward you,” says Yahweh, “thoughts of peace, and not of evil, to give you hope and a future."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-007",
+      "category": "Prosperity",
+      "statement": "Proverbs 22:4 makes wealth, honor, and life the reward of shrewd business sense and hard work.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "humility",
+        "wealth",
+        "honor"
+      ],
+      "explanation": "Proverbs 22:4 traces wealth, honor, and life to \"humility and the fear of Yahweh,\" not to business skill or labor. The three results are kept, but the cause is swapped.",
+      "evidence": "The result of humility and the fear of Yahweh is wealth, honor, and life",
+      "sourceVerseId": 831,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 22:4",
+          "text": "The result of humility and the fear of Yahweh is wealth, honor, and life."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-008",
+      "category": "Prosperity",
+      "statement": "1 Chronicles 4:10 records Jabez asking for God's blessing, an enlarged border, God's hand with him, and protection from evil so that he would not cause pain, and says God granted the request.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "prayer",
+        "blessing",
+        "answered-prayer"
+      ],
+      "explanation": "1 Chronicles 4:10 spells out Jabez's prayer for blessing, enlarged borders, God's hand with him, and protection from evil, then ends, \"God granted him that which he requested.\" The verdict is stated in the verse itself.",
+      "evidence": "God granted him that which he requested",
+      "sourceVerseId": 820,
+      "supportingVerses": [
+        {
+          "reference": "1 Chronicles 4:10",
+          "text": "Jabez called on the God of Israel, saying, “Oh that you would bless me indeed, and enlarge my border! May your hand be with me, and may you keep me from evil, that I may not cause pain!” God granted him that which he requested."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-009",
+      "category": "Prosperity",
+      "statement": "Jeremiah 17:10 shows Yahweh searching the mind and trying the heart in order to give each person according to his ways and the fruit of his doings.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "heart",
+        "judgment",
+        "recompense"
+      ],
+      "explanation": "Jeremiah 17:10 joins the searching of mind and heart to its purpose: \"even to give every man according to his ways, according to the fruit of his doings.\" The inner examination and the outward recompense belong together.",
+      "evidence": "even to give every man according to his ways, according to the fruit of his doings",
+      "sourceVerseId": 807,
+      "supportingVerses": [
+        {
+          "reference": "Jeremiah 17:10",
+          "text": "“I, Yahweh, search the mind. I try the heart,even to give every man according to his ways, according to the fruit of his doings.”"
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-010",
+      "category": "Prosperity",
+      "statement": "3 John 1:2 prays that the beloved may prosper and be healthy in all things, and leaves the state of his soul out of the prayer.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "health",
+        "soul",
+        "prosperity"
+      ],
+      "explanation": "3 John 1:2 prays for prosperity and health \"even as your soul prospers,\" so the soul's condition is part of the prayer, not left out. The statement drops that clause.",
+      "evidence": "pray that you may prosper in all things and be healthy, even as your soul prospers",
+      "sourceVerseId": 791,
+      "supportingVerses": [
+        {
+          "reference": "3 John 1:2",
+          "text": "Beloved, I pray that you may prosper in all things and be healthy, even as your soul prospers."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-011",
+      "category": "Prosperity",
+      "statement": "Deuteronomy 8:18 tells Israel to remember that God himself gives the power to get wealth, and ties that gift to establishing his covenant with the fathers.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "wealth",
+        "gods-gift",
+        "covenant"
+      ],
+      "explanation": "Deuteronomy 8:18 makes God the giver: \"it is he who gives you power to get wealth.\" The verse then names the purpose, that he may establish the covenant sworn to the fathers, so the wealth is tied to covenant rather than to Israel's own strength.",
+      "evidence": "it is he who gives you power to get wealth, that he may establish his covenant",
+      "sourceVerseId": 788,
+      "supportingVerses": [
+        {
+          "reference": "Deuteronomy 8:18",
+          "text": "But you shall remember Yahweh your God, for it is he who gives you power to get wealth, that he may establish his covenant which he swore to your fathers, as it is today."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-012",
+      "category": "Prosperity",
+      "statement": "Deuteronomy 28:1 promises that Yahweh will set Israel high above all the nations, and names no condition on Israel's part.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "obedience",
+        "blessing",
+        "nations"
+      ],
+      "explanation": "Deuteronomy 28:1 is conditional: \"if you shall listen diligently to Yahweh your God's voice, to observe to do all his commandments.\" The exaltation above the nations follows that obedience, so the statement removes the condition.",
+      "evidence": "to observe to do all his commandments which I command you today",
+      "sourceVerseId": 802,
+      "supportingVerses": [
+        {
+          "reference": "Deuteronomy 28:1",
+          "text": "It shall happen, if you shall listen diligently to Yahweh your God’s voice, to observe to do all his commandments which I command you today, that Yahweh your God will set you high above all the nations of the earth."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-013",
+      "category": "Prosperity",
+      "statement": "Philippians 4:19 says God will supply every need of yours according to the riches of the nations in Christ Jesus.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "supply",
+        "gods-riches",
+        "need"
+      ],
+      "explanation": "Philippians 4:19 measures the supply by \"his riches in glory in Christ Jesus,\" not by the riches of the nations. The abundance is drawn from God's own glory.",
+      "evidence": "according to his riches in glory in Christ Jesus",
+      "sourceVerseId": 789,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 4:19",
+          "text": "My God will supply every need of yours according to his riches in glory in Christ Jesus."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-014",
+      "category": "Prosperity",
+      "statement": "Psalms 128:1 calls blessed everyone who fears Yahweh and walks in his ways.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "fear-of-god",
+        "walking",
+        "blessing"
+      ],
+      "explanation": "Psalms 128:1 pronounces the blessing on \"everyone who fears Yahweh, who walks in his ways.\" Reverence and conduct are named together, not one without the other.",
+      "evidence": "Blessed is everyone who fears Yahweh, who walks in his ways",
+      "sourceVerseId": 812,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 128:1",
+          "text": "Blessed is everyone who fears Yahweh, who walks in his ways."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-015",
+      "category": "Prosperity",
+      "statement": "2 Corinthians 8:9 presents Christ's poverty as the means by which believers become rich.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "christs-poverty",
+        "riches",
+        "grace"
+      ],
+      "explanation": "2 Corinthians 8:9 sets the contrast: \"though he was rich, yet for your sakes he became poor, that you through his poverty might become rich.\" The enriching of believers is the stated purpose of his becoming poor.",
+      "evidence": "though he was rich, yet for your sakes he became poor, that you through his poverty might become rich",
+      "sourceVerseId": 797,
+      "supportingVerses": [
+        {
+          "reference": "2 Corinthians 8:9",
+          "text": "For you know the grace of our Lord Jesus Christ, that though he was rich, yet for your sakes he became poor, that you through his poverty might become rich."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-016",
+      "category": "Prosperity",
+      "statement": "Psalms 112:1-3 promises the man who fears Yahweh mighty offspring and wealth in his house, but says his righteousness ends with his life.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "fear-of-god",
+        "wealth",
+        "righteousness"
+      ],
+      "explanation": "Psalms 112:1-3 ends by saying of the man who fears Yahweh, \"His righteousness endures forever.\" The statement adds a limit the verse does not allow.",
+      "evidence": "His righteousness endures forever",
+      "sourceVerseId": 808,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 112:1-3",
+          "text": "Praise Yah! Blessed is the man who fears Yahweh, who delights greatly in his commandments. His offspring will be mighty in the land. The generation of the upright will be blessed. Wealth and riches are in his house. His righteousness endures forever."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-017",
+      "category": "Prosperity",
+      "statement": "Luke 6:38 pictures the return on giving as a measure pressed down, shaken together, and running over, measured back by the same measure the giver used.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "giving",
+        "measure",
+        "generosity"
+      ],
+      "explanation": "Luke 6:38 uses market imagery: \"good measure, pressed down, shaken together, and running over.\" It closes with the rule that the measure you use is the measure returned to you.",
+      "evidence": "good measure, pressed down, shaken together, and running over, will be given to you. For with the same measure you measure it will be measured back to you",
+      "sourceVerseId": 799,
+      "supportingVerses": [
+        {
+          "reference": "Luke 6:38",
+          "text": "“Give, and it will be given to you: good measure, pressed down, shaken together, and running over, will be given to you. For with the same measure you measure it will be measured back to you.”"
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-018",
+      "category": "Prosperity",
+      "statement": "Ecclesiastes 7:14 sets joy beside the day of prosperity and consideration beside the day of adversity, since God made the two side by side.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "prosperity",
+        "adversity",
+        "gods-ordering"
+      ],
+      "explanation": "Ecclesiastes 7:14 pairs the days and then explains why: \"God has made the one side by side with the other.\" The verse treats both prosperity and adversity as God's arrangement, so neither is a surprise.",
+      "evidence": "God has made the one side by side with the other",
+      "sourceVerseId": 814,
+      "supportingVerses": [
+        {
+          "reference": "Ecclesiastes 7:14",
+          "text": "In the day of prosperity be joyful, and in the day of adversity consider; yes, God has made the one side by side with the other, to the end that man should not find out anything after him."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-019",
+      "category": "Prosperity",
+      "statement": "Mark 10:29-30 promises the hundredfold return now and eternal life in the age to come, and says persecution comes only in the age to come.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "sequence",
+      "tags": [
+        "sacrifice",
+        "persecution",
+        "ages"
+      ],
+      "explanation": "Mark 10:29-30 attaches \"with persecutions\" to the hundredfold return \"now in this time,\" and only then adds \"in the age to come eternal life.\" Persecution belongs to the present age's package, not to the age to come.",
+      "evidence": "with persecutions; and in the age to come eternal life",
+      "sourceVerseId": 817,
+      "supportingVerses": [
+        {
+          "reference": "Mark 10:29-30",
+          "text": "Jesus said,“Most certainly I tell you, there is no one who has left house, or brothers, or sisters, or father, or mother, or wife, or children, or land, for my sake, and for the sake of the Good News, but he will receive one hundred times more now in this time: houses, brothers, sisters, mothers, children, and land, with persecutions; and in the age to come eternal life."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-020",
+      "category": "Prosperity",
+      "statement": "Zechariah 9:12 tells the prisoners of hope to turn to the stronghold because God will restore exactly what they lost.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "restoration",
+        "hope",
+        "double"
+      ],
+      "explanation": "Zechariah 9:12 promises more than replacement: \"I will restore double to you.\" The statement tones the promise down to a simple return of what was lost.",
+      "evidence": "I will restore double to you",
+      "sourceVerseId": 800,
+      "supportingVerses": [
+        {
+          "reference": "Zechariah 9:12",
+          "text": "Turn to the stronghold, you prisoners of hope! Even today I declare that I will restore double to you."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-021",
+      "category": "Prosperity",
+      "statement": "Psalms 1:2-3 compares the one who delights in Yahweh's law to a tree planted by streams of water that bears its fruit in season.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "law",
+        "tree",
+        "fruitfulness"
+      ],
+      "explanation": "Psalms 1:2-3 describes the man who meditates on the law as \"a tree planted by the streams of water, that produces its fruit in its season.\" The image grounds the closing claim that whatever he does prospers.",
+      "evidence": "He will be like a tree planted by the streams of water, that produces its fruit in its season",
+      "sourceVerseId": 803,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 1:2-3",
+          "text": "but his delight is in Yahweh’s law. On his law he meditates day and night. He will be like a tree planted by the streams of water, that produces its fruit in its season, whose leaf also does not wither. Whatever he does shall prosper."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-022",
+      "category": "Prosperity",
+      "statement": "Proverbs 30:8-9 asks for neither poverty nor riches, fearing that fullness could lead him to deny God and poverty to stealing.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "contentment",
+        "poverty",
+        "riches"
+      ],
+      "explanation": "Proverbs 30:8-9 prays, \"Give me neither poverty nor riches,\" then gives the two fears: being full and denying Yahweh, or being poor and stealing. The request for the food that is needful sits between those dangers.",
+      "evidence": "Give me neither poverty nor riches",
+      "sourceVerseId": 819,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 30:8-9",
+          "text": "Remove far from me falsehood and lies. Give me neither poverty nor riches. Feed me with the food that is needful for me, lest I be full, deny you, and say, ‘ Who is Yahweh?’ or lest I be poor, and steal, and so dishonor the name of my God."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-023",
+      "category": "Prosperity",
+      "statement": "Nehemiah 2:20 bases the rebuilding on the builders' own resources rather than on the God of heaven prospering them.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "gods-prospering",
+        "rebuilding",
+        "confidence"
+      ],
+      "explanation": "Nehemiah 2:20 gives the reason for the work: \"The God of heaven will prosper us. Therefore we, his servants, will arise and build.\" The confidence rests on God's prospering, not on the builders' strength.",
+      "evidence": "The God of heaven will prosper us. Therefore we, his servants, will arise and build",
+      "sourceVerseId": 801,
+      "supportingVerses": [
+        {
+          "reference": "Nehemiah 2:20",
+          "text": "Then I answered them, and said to them, “The God of heaven will prosper us. Therefore we, his servants, will arise and build; but you have no portion, nor right, nor memorial in Jerusalem.”"
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-024",
+      "category": "Prosperity",
+      "statement": "Psalms 37:18-19 promises that the perfect will not be disappointed in the time of evil and will be satisfied in days of famine.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "famine",
+        "evil-days",
+        "inheritance"
+      ],
+      "explanation": "Psalms 37:18-19 says of those whose days Yahweh knows, \"They shall not be disappointed in the time of evil. In the days of famine they shall be satisfied.\" Both the evil day and the famine are covered by the promise.",
+      "evidence": "In the days of famine they shall be satisfied",
+      "sourceVerseId": 811,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 37:18-19",
+          "text": "Yahweh knows the days of the perfect. Their inheritance shall be forever. They shall not be disappointed in the time of evil. In the days of famine they shall be satisfied."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-025",
+      "category": "Prosperity",
+      "statement": "Psalms 84:11 says Yahweh withholds good things from those who walk blamelessly until their trustworthiness has been proven.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "word_swap",
+      "tags": [
+        "gods-goodness",
+        "blameless",
+        "withholding"
+      ],
+      "explanation": "Psalms 84:11 says the opposite: \"He withholds no good thing from those who walk blamelessly.\" The blameless walk describes those who receive, not a probation they must first survive.",
+      "evidence": "He withholds no good thing from those who walk blamelessly",
+      "sourceVerseId": 813,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 84:11",
+          "text": "For Yahweh God is a sun and a shield. Yahweh will give grace and glory. He withholds no good thing from those who walk blamelessly."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-026",
+      "category": "Prosperity",
+      "statement": "Psalms 34:8-10 says young lions may lack and suffer hunger, but those who seek Yahweh will not lack any good thing.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "contrast",
+      "tags": [
+        "refuge",
+        "lack",
+        "seeking-god"
+      ],
+      "explanation": "Psalms 34:8-10 draws an explicit contrast: the young lions \"do lack, and suffer hunger,\" while \"those who seek Yahweh shall not lack any good thing.\" The promise is set over against even the strongest of beasts.",
+      "evidence": "The young lions do lack, and suffer hunger, but those who seek Yahweh shall not lack any good thing",
+      "sourceVerseId": 810,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 34:8-10",
+          "text": "Oh taste and see that Yahweh is good.Blessed is the man who takes refuge in him. Oh fear Yahweh, you his saints, for there is no lack with those who fear him. The young lions do lack, and suffer hunger, but those who seek Yahweh shall not lack any good thing."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-027",
+      "category": "Prosperity",
+      "statement": "Matthew 25:29 says everyone who has will be given more, while the one who does not have will keep even the little he has.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "abundance",
+        "stewardship",
+        "judgment"
+      ],
+      "explanation": "Matthew 25:29 says that from the one who does not have, \"even that which he has will be taken away.\" The statement keeps the first half and reverses the second.",
+      "evidence": "even that which he has will be taken away",
+      "sourceVerseId": 822,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 25:29",
+          "text": "“For to everyone who has will be given, and he will have abundance, but from him who doesn’t have, even that which he has will be taken away.’"
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-028",
+      "category": "Prosperity",
+      "statement": "Hosea 13:6 says the people forgot Yahweh once they were filled, because their heart was exalted.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "detail",
+      "tags": [
+        "fullness",
+        "pride",
+        "forgetfulness"
+      ],
+      "explanation": "Hosea 13:6 traces the sequence from abundance to apostasy: they were filled, their heart was exalted, and \"Therefore they have forgotten me.\" The statement keeps both the cause and the result.",
+      "evidence": "they were filled, and their heart was exalted. Therefore they have forgotten me",
+      "sourceVerseId": 856,
+      "supportingVerses": [
+        {
+          "reference": "Hosea 13:6",
+          "text": "According to their pasture, so were they filled; they were filled, and their heart was exalted. Therefore they have forgotten me."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-029",
+      "category": "Prosperity",
+      "statement": "Proverbs 10:22 says Yahweh's blessing brings wealth, but that trouble comes along with it.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "blessing",
+        "wealth",
+        "trouble"
+      ],
+      "explanation": "Proverbs 10:22 says Yahweh's blessing \"brings wealth, and he adds no trouble to it.\" The verse denies the very addition the statement makes.",
+      "evidence": "and he adds no trouble to it",
+      "sourceVerseId": 804,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 10:22",
+          "text": "Yahweh’s blessing brings wealth, and he adds no trouble to it."
+        }
+      ]
+    },
+    {
+      "id": "prosperity-tf-030",
+      "category": "Prosperity",
+      "statement": "Psalms 24:1 says the earth belongs to Yahweh, but its fullness belongs to those who dwell in it.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "creation",
+        "ownership",
+        "fullness"
+      ],
+      "explanation": "Psalms 24:1 gives the earth to Yahweh \"with its fullness,\" and adds \"the world, and those who dwell in it.\" The fullness is included in his ownership, so the statement divides what the verse joins.",
+      "evidence": "The earth is Yahweh’s, with its fullness",
+      "sourceVerseId": 815,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 24:1",
+          "text": "The earth is Yahweh’s, with its fullness; the world, and those who dwell in it."
+        }
+      ]
+    }
+  ]
+}

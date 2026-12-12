@@ -5152,6 +5152,10 @@ async function init() {
             // Reading a verse in need-comparison must not be interrupted, so hold
             // the rotation while its popup is open.
             if (currentQuiz && currentQuiz.mode === 'need_comparison' && currentQuiz.popupIndex != null) return;
+            // Keep an answer reveal on screen until its own timeout clears it.
+            if (answerFullVerse) return;
+            // Comprehension-bank questions need reading time; let the player answer.
+            if (currentQuiz && currentQuiz.bankQuestion && !currentQuiz.showBankReveal) return;
             QuizManager.pickQualityVerse();
         }, VERSECHANGETIME);
 
@@ -6571,7 +6575,7 @@ function gameLoop(generation) {
                     ? currentQuiz.verseReference
                     : ((organizedVerses[window.vQuality] && organizedVerses[window.vQuality][currentVerseIndex]) ? organizedVerses[window.vQuality][currentVerseIndex].Reference : '')
             },
-            quiz: answerFullVerse ? null : currentQuiz,
+            quiz: (answerFullVerse && !(currentQuiz && currentQuiz.bankQuestion)) ? null : currentQuiz,
             menuState: {
                 menuOpen,
                 musicState: MusicManager.getState(),

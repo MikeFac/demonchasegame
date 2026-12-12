@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Humility",
+  "categoryKey": "humility",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Humility category (98 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 30,
+  "targetQuestions": 30,
+  "answerDistribution": {
+    "true": 15,
+    "false": 15
+  },
+  "difficultyDistribution": {
+    "easy": 6,
+    "medium": 17,
+    "hard": 7
+  },
+  "design": {
+    "goal": "Test comprehension of what the Humility verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "humility-tf-001",
+      "category": "Humility",
+      "statement": "Mark 9:35 says that if any man wants to be first, he shall be last of all and servant of all.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "servanthood",
+        "greatness",
+        "first-last"
+      ],
+      "explanation": "Mark 9:35 says, “If any man wants to be first, he shall be last of all, and servant of all.” The statement restates the saying without softening it.",
+      "evidence": "he shall be last of all, and servant of all",
+      "sourceVerseId": 1012,
+      "supportingVerses": [
+        {
+          "reference": "Mark 9:35",
+          "text": "He sat down and called the twelve; and he said to them,“If any man wants to be first, he shall be last of all, and servant of all.”"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-002",
+      "category": "Humility",
+      "statement": "James 4:6 first says God “gives more grace,” then quotes the proverb that he resists the proud but gives grace to the humble.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "grace",
+        "pride",
+        "quotation"
+      ],
+      "explanation": "James 4:6 reads, “But he gives more grace. Therefore it says, ‘God resists the proud, but gives grace to the humble.’” The greater grace is the stated ground for the quotation: God’s answer to pride is grace, not human merit.",
+      "evidence": "But he gives more grace.",
+      "sourceVerseId": 987,
+      "supportingVerses": [
+        {
+          "reference": "James 4:6",
+          "text": "But he gives more grace. Therefore it says, “God resists the proud, but gives grace to the humble.”"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-003",
+      "category": "Humility",
+      "statement": "Ephesians 4:2 tells believers to put on lowliness and humility, but it does not connect those virtues with patience or with bearing with one another.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "omission",
+      "tags": [
+        "patience",
+        "humility",
+        "community"
+      ],
+      "explanation": "Ephesians 4:2 reads “with all lowliness and humility, with patience, bearing with one another in love.” Patience and mutual forbearance are the very context in which humility is commanded.",
+      "evidence": "with patience, bearing with one another in love",
+      "sourceVerseId": 988,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 4:2",
+          "text": "with all lowliness and humility, with patience, bearing with one another in love"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-004",
+      "category": "Humility",
+      "statement": "Psalms 147:6 says Yahweh upholds the humble while bringing the wicked down to the ground.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "upholding",
+        "wicked",
+        "humble"
+      ],
+      "explanation": "Psalms 147:6 sets two actions side by side: “Yahweh upholds the humble. He brings the wicked down to the ground.” The statement preserves both sides of the contrast.",
+      "evidence": "He brings the wicked down to the ground",
+      "sourceVerseId": 1013,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 147:6",
+          "text": "Yahweh upholds the humble. He brings the wicked down to the ground."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-005",
+      "category": "Humility",
+      "statement": "Micah 6:8 says Yahweh requires acting justly, loving mercy, and walking humbly before the nations.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "justice",
+        "mercy",
+        "walking"
+      ],
+      "explanation": "Micah 6:8 says the third requirement is “to walk humbly with your God.” The companion in the walk is God, not the nations, so the phrase is swapped.",
+      "evidence": "to walk humbly with your God",
+      "sourceVerseId": 989,
+      "supportingVerses": [
+        {
+          "reference": "Micah 6:8",
+          "text": "He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-006",
+      "category": "Humility",
+      "statement": "Proverbs 16:19 says it is better to divide the plunder with the proud than to be of a lowly spirit with the poor.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "lowliness",
+        "poor",
+        "comparison"
+      ],
+      "explanation": "Proverbs 16:19 says, “It is better to be of a lowly spirit with the poor, than to divide the plunder with the proud.” The comparison is reversed in the statement.",
+      "evidence": "It is better to be of a lowly spirit with the poor",
+      "sourceVerseId": 1017,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 16:19",
+          "text": "It is better to be of a lowly spirit with the poor, than to divide the plunder with the proud."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-007",
+      "category": "Humility",
+      "statement": "Psalms 25:9 says Yahweh will guide the humble in justice and teach the humble his way.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "guidance",
+        "justice",
+        "humble"
+      ],
+      "explanation": "Psalms 25:9 says, “He will guide the humble in justice. He will teach the humble his way.” Both promises are addressed to the humble and both are stated in the claim.",
+      "evidence": "He will teach the humble his way",
+      "sourceVerseId": 1001,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 25:9",
+          "text": "He will guide the humble in justice.He will teach the humble his way."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-008",
+      "category": "Humility",
+      "statement": "Deuteronomy 8:2-3 says God humbled Israel and let them go hungry so that they would learn to provide for themselves.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "manna",
+        "testing",
+        "purpose"
+      ],
+      "explanation": "Deuteronomy 8:2-3 gives a different purpose for the hunger and the manna: “that he might teach you that man does not live by bread only, but man lives by every word that proceeds out of Yahweh’s mouth.” Dependence on God, not self-provision, is the lesson.",
+      "evidence": "that he might teach you that man does not live by bread only",
+      "sourceVerseId": 1018,
+      "supportingVerses": [
+        {
+          "reference": "Deuteronomy 8:2-3",
+          "text": "You shall remember all the way which Yahweh your God has led you these forty years in the wilderness, that he might humble you, to test you, to know what was in your heart, whether you would keep his commandments or not. He humbled you, allowed you to be hungry, and fed you with manna, which you didn’t know, neither did your fathers know, that he might teach you that man does not live by bread only, but man lives by every word that proceeds out of Yahweh’s mouth."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-009",
+      "category": "Humility",
+      "statement": "1 Peter 5:6 says to humble yourselves under God’s mighty hand, so that he may exalt you in due time.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "humility",
+        "exaltation",
+        "timing"
+      ],
+      "explanation": "1 Peter 5:6 says, “Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time.” The statement keeps both the posture (under God’s hand) and the timing (his due time).",
+      "evidence": "under the mighty hand of God, that he may exalt you in due time",
+      "sourceVerseId": 993,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 5:6",
+          "text": "Humble yourselves therefore under the mighty hand of God, that he may exalt you in due time,"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-010",
+      "category": "Humility",
+      "statement": "Mark 10:45 says the Son of Man came to be served rather than to serve.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "service",
+        "son-of-man",
+        "ransom"
+      ],
+      "explanation": "Mark 10:45 says, “the Son of Man also came not to be served but to serve, and to give his life as a ransom for many.” The statement drops the ransom clause and reverses the service clause.",
+      "evidence": "came not to be served but to serve",
+      "sourceVerseId": 1022,
+      "supportingVerses": [
+        {
+          "reference": "Mark 10:45",
+          "text": "For the Son of Man also came not to be served but to serve, and to give his life as a ransom for many.”"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-011",
+      "category": "Humility",
+      "statement": "Matthew 5:3 says, “Blessed are the proud in spirit, for theirs is the Kingdom of Heaven.”",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "blessing",
+        "kingdom",
+        "poor-in-spirit"
+      ],
+      "explanation": "Matthew 5:3 says, “Blessed are the poor in spirit, for theirs is the Kingdom of Heaven.” Substituting “proud” for “poor” reverses the character Jesus blesses.",
+      "evidence": "Blessed are the poor in spirit",
+      "sourceVerseId": 1011,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 5:3",
+          "text": "“Blessed are the poor in spirit, for theirs is the Kingdom of Heaven."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-012",
+      "category": "Humility",
+      "statement": "Luke 14:11 reverses the usual order of status: exalting yourself ends in being humbled, and humbling yourself ends in being exalted.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "contrast",
+      "tags": [
+        "exaltation",
+        "status",
+        "reversal"
+      ],
+      "explanation": "Luke 14:11 states the reversal plainly: “everyone who exalts himself will be humbled, and whoever humbles himself will be exalted.” Self-exaltation and self-humbling lead to opposite ends.",
+      "evidence": "everyone who exalts himself will be humbled",
+      "sourceVerseId": 994,
+      "supportingVerses": [
+        {
+          "reference": "Luke 14:11",
+          "text": "For everyone who exalts himself will be humbled, and whoever humbles himself will be exalted.”"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-013",
+      "category": "Humility",
+      "statement": "Colossians 2:23 commends self-imposed worship, humility, and severity to the body as effective defenses against the indulgence of the flesh.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "inverted_claim",
+      "tags": [
+        "false-humility",
+        "asceticism",
+        "self-imposed-worship"
+      ],
+      "explanation": "Colossians 2:23 says these practices “appear like wisdom” but “aren’t of any value against the indulgence of the flesh.” The verse denies the effectiveness the statement claims, so the humility it describes is not commended as a defense against the flesh.",
+      "evidence": "aren’t of any value against the indulgence of the flesh",
+      "sourceVerseId": 1062,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 2:23",
+          "text": "These things indeed appear like wisdom in self-imposed worship, humility, and severity to the body, but aren’t of any value against the indulgence of the flesh."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-014",
+      "category": "Humility",
+      "statement": "2 Chronicles 7:14 promises God will heal the land if his people humble themselves and pray, without requiring them to turn from their wicked ways.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "omission",
+      "tags": [
+        "repentance",
+        "prayer",
+        "healing"
+      ],
+      "explanation": "2 Chronicles 7:14 lists turning from wicked ways among the conditions: “if my people … will humble themselves, pray, seek my face, and turn from their wicked ways, then I will hear from heaven.” The omission makes the promise conditional on less than the verse says.",
+      "evidence": "and turn from their wicked ways",
+      "sourceVerseId": 992,
+      "supportingVerses": [
+        {
+          "reference": "2 Chronicles 7:14",
+          "text": "if my people who are called by my name will humble themselves, pray, seek my face, and turn from their wicked ways, then I will hear from heaven, will forgive their sin, and will heal their land."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-015",
+      "category": "Humility",
+      "statement": "Romans 12:3 warns each believer not to think of himself more highly than he ought, but to think reasonably.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "self-assessment",
+        "thinking",
+        "grace"
+      ],
+      "explanation": "Romans 12:3 says “not to think of yourself more highly than you ought to think; but to think reasonably, as God has apportioned to each person a measure of faith.” The warning and the alternative are both preserved.",
+      "evidence": "not to think of yourself more highly than you ought to think",
+      "sourceVerseId": 996,
+      "supportingVerses": [
+        {
+          "reference": "Romans 12:3",
+          "text": "For I say through the grace that was given me, to everyone who is among you, not to think of yourself more highly than you ought to think; but to think reasonably, as God has apportioned to each person a measure of faith."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-016",
+      "category": "Humility",
+      "statement": "Isaiah 57:15 says the high and lofty One who inhabits eternity also dwells with the one of a contrite and humble spirit, to revive him.",
+      "answer": true,
+      "difficulty": "hard",
+      "trapType": "inference",
+      "tags": [
+        "presence",
+        "contrition",
+        "revival"
+      ],
+      "explanation": "Isaiah 57:15 joins God’s transcendence to his nearness: the One who inhabits eternity says, “I dwell in the high and holy place, with him also who is of a contrite and humble spirit, to revive the spirit of the humble.” The statement draws out that contrast correctly.",
+      "evidence": "who is of a contrite and humble spirit",
+      "sourceVerseId": 1004,
+      "supportingVerses": [
+        {
+          "reference": "Isaiah 57:15",
+          "text": "For the high and lofty One who inhabits eternity, whose name is Holy, says:“I dwell in the high and holy place, with him also who is of a contrite and humble spirit, to revive the spirit of the humble, and to revive the heart of the contrite."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-017",
+      "category": "Humility",
+      "statement": "Psalms 149:4 says Yahweh takes pleasure in his people and crowns the humble with riches.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "reward",
+        "salvation",
+        "humble"
+      ],
+      "explanation": "Psalms 149:4 says, “He crowns the humble with salvation,” not with riches. The first half of the statement is accurate, but the word swap changes the gift.",
+      "evidence": "He crowns the humble with salvation",
+      "sourceVerseId": 1003,
+      "supportingVerses": [
+        {
+          "reference": "Psalms 149:4",
+          "text": "For Yahweh takes pleasure in his people. He crowns the humble with salvation."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-018",
+      "category": "Humility",
+      "statement": "James 3:13 says the wise and understanding should show it by good conduct and deeds done in gentleness of wisdom.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "wisdom",
+        "conduct",
+        "gentleness"
+      ],
+      "explanation": "James 3:13 answers its own question — “Who is wise and understanding among you?” — by pointing to conduct: “Let him show by his good conduct that his deeds are done in gentleness of wisdom.” Wisdom is demonstrated, not merely claimed.",
+      "evidence": "done in gentleness of wisdom",
+      "sourceVerseId": 1000,
+      "supportingVerses": [
+        {
+          "reference": "James 3:13",
+          "text": "Who is wise and understanding among you? Let him show by his good conduct that his deeds are done in gentleness of wisdom."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-019",
+      "category": "Humility",
+      "statement": "1 Peter 5:5 tells all of you to clothe yourselves with humility and to subject yourselves to one another.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "mutual-submission",
+        "humility",
+        "community"
+      ],
+      "explanation": "1 Peter 5:5 says, “all of you clothe yourselves with humility and subject yourselves to one another.” Humility here is pictured as clothing worn toward fellow believers.",
+      "evidence": "clothe yourselves with humility and subject yourselves to one another",
+      "sourceVerseId": 985,
+      "supportingVerses": [
+        {
+          "reference": "1 Peter 5:5",
+          "text": "Likewise, you younger ones, be subject to the elder. Yes, all of you clothe yourselves with humility and subject yourselves to one another; for “God resists the proud, but gives grace to the humble.”"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-020",
+      "category": "Humility",
+      "statement": "Romans 12:16 tells believers to set their minds on high things and to keep away from the humble.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "mindset",
+        "humble",
+        "community"
+      ],
+      "explanation": "Romans 12:16 commands the opposite: “Don’t set your mind on high things, but associate with the humble.” Both verbs in the statement are reversed.",
+      "evidence": "Don’t set your mind on high things, but associate with the humble",
+      "sourceVerseId": 997,
+      "supportingVerses": [
+        {
+          "reference": "Romans 12:16",
+          "text": "Be of the same mind one toward another. Don’t set your mind on high things, but associate with the humble. Don’t be wise in your own conceits."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-021",
+      "category": "Humility",
+      "statement": "Colossians 3:12 treats humility as clothing: something God’s chosen ones are told to put on, along with compassion, kindness, and perseverance.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "metaphor",
+      "tags": [
+        "humility",
+        "clothing",
+        "character"
+      ],
+      "explanation": "Colossians 3:12 says, “Put on therefore, as God’s chosen ones, holy and beloved, a heart of compassion, kindness, lowliness, humility, and perseverance.” Humility is listed among the qualities believers are commanded to put on, so the verse pictures it as clothing rather than as a fixed temperament.",
+      "evidence": "Put on therefore, as God’s chosen ones, holy and beloved",
+      "sourceVerseId": 984,
+      "supportingVerses": [
+        {
+          "reference": "Colossians 3:12",
+          "text": "Put on therefore, as God’s chosen ones, holy and beloved, a heart of compassion, kindness, lowliness, humility, and perseverance"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-022",
+      "category": "Humility",
+      "statement": "Philippians 2:3 says to do nothing through rivalry or conceit, but in humility to count others better than yourselves.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "humility",
+        "conceit",
+        "others"
+      ],
+      "explanation": "Philippians 2:3 says, “doing nothing through rivalry or through conceit, but in humility, each counting others better than himself.” The statement accurately restates both the negative and the positive command.",
+      "evidence": "each counting others better than himself",
+      "sourceVerseId": 995,
+      "supportingVerses": [
+        {
+          "reference": "Philippians 2:3",
+          "text": "doing nothing through rivalry or through conceit, but in humility, each counting others better than himself;"
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-023",
+      "category": "Humility",
+      "statement": "Proverbs 11:2 says shame arrives with humility, while wisdom comes with pride.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "pride",
+        "shame",
+        "wisdom"
+      ],
+      "explanation": "Proverbs 11:2 reverses that pairing: “When pride comes, then comes shame, but with humility comes wisdom.” Shame is joined to pride and wisdom to humility.",
+      "evidence": "but with humility comes wisdom",
+      "sourceVerseId": 983,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 11:2",
+          "text": "When pride comes, then comes shame, but with humility comes wisdom."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-024",
+      "category": "Humility",
+      "statement": "James 4:10 says to humble yourselves in the sight of other people, and they will exalt you.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "word_swap",
+      "tags": [
+        "humility",
+        "exaltation",
+        "audience"
+      ],
+      "explanation": "James 4:10 says, “Humble yourselves in the sight of the Lord, and he will exalt you.” Both the one before whom we humble ourselves and the one who exalts are changed in the statement.",
+      "evidence": "in the sight of the Lord, and he will exalt you",
+      "sourceVerseId": 986,
+      "supportingVerses": [
+        {
+          "reference": "James 4:10",
+          "text": "Humble yourselves in the sight of the Lord, and he will exalt you."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-025",
+      "category": "Humility",
+      "statement": "Proverbs 27:2 says to let another man praise you rather than your own mouth or your own lips.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "paraphrase",
+      "tags": [
+        "praise",
+        "self-promotion",
+        "mouth"
+      ],
+      "explanation": "Proverbs 27:2 says, “Let another man praise you, and not your own mouth; a stranger, and not your own lips.” The statement keeps both the preferred source of praise and the rejected one.",
+      "evidence": "Let another man praise you, and not your own mouth",
+      "sourceVerseId": 1020,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 27:2",
+          "text": "Let another man praise you, and not your own mouth; a stranger, and not your own lips."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-026",
+      "category": "Humility",
+      "statement": "Jeremiah 9:23 forbids glorying in wisdom and in might, but allows the rich man to glory in his riches.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "omission",
+      "tags": [
+        "boasting",
+        "riches",
+        "wisdom"
+      ],
+      "explanation": "Jeremiah 9:23 gives three parallel prohibitions: “Don’t let the wise man glory in his wisdom. Don’t let the mighty man glory in his might. Don’t let the rich man glory in his riches.” The third is a prohibition, not a permission.",
+      "evidence": "Don’t let the rich man glory in his riches",
+      "sourceVerseId": 1015,
+      "supportingVerses": [
+        {
+          "reference": "Jeremiah 9:23",
+          "text": "Yahweh says,“Don’t let the wise man glory in his wisdom.Don’t let the mighty man glory in his might.Don’t let the rich man glory in his riches."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-027",
+      "category": "Humility",
+      "statement": "Proverbs 18:12 says a proud heart comes before honor, while humility comes before destruction.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "pride",
+        "destruction",
+        "honor"
+      ],
+      "explanation": "Proverbs 18:12 says, “Before destruction the heart of man is proud, but before honor is humility.” The statement swaps the two outcomes, putting honor before pride and destruction before humility.",
+      "evidence": "Before destruction the heart of man is proud",
+      "sourceVerseId": 991,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 18:12",
+          "text": "Before destruction the heart of man is proud, but before honor is humility."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-028",
+      "category": "Humility",
+      "statement": "Proverbs 15:33 makes the fear of Yahweh the teacher of wisdom.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "fear-of-lord",
+        "wisdom",
+        "teaching"
+      ],
+      "explanation": "Proverbs 15:33 says, “The fear of Yahweh teaches wisdom,” and then adds, “Before honor is humility.” The verse makes the fear of Yahweh the one who teaches; wisdom is what is learned.",
+      "evidence": "The fear of Yahweh teaches wisdom.",
+      "sourceVerseId": 990,
+      "supportingVerses": [
+        {
+          "reference": "Proverbs 15:33",
+          "text": "The fear of Yahweh teaches wisdom. Before honor is humility."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-029",
+      "category": "Humility",
+      "statement": "Matthew 11:29 invites people to take Jesus’ yoke and learn from him because he is gentle and humble in heart, promising rest for their souls.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "rest",
+        "gentleness",
+        "yoke"
+      ],
+      "explanation": "Matthew 11:29 gives the reason for the invitation: “for I am gentle and humble in heart; and you will find rest for your souls.” The statement keeps the reason and the promise attached to it.",
+      "evidence": "for I am gentle and humble in heart",
+      "sourceVerseId": 1006,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 11:29",
+          "text": "Take my yoke upon you and learn from me, for I am gentle and humble in heart; and you will find rest for your souls."
+        }
+      ]
+    },
+    {
+      "id": "humility-tf-030",
+      "category": "Humility",
+      "statement": "John 3:30 says, “He must decrease, but I must increase.”",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "inverted_claim",
+      "tags": [
+        "christ",
+        "decrease",
+        "increase"
+      ],
+      "explanation": "John 3:30 actually says, “He must increase, but I must decrease.” The two clauses are swapped, which reverses the whole point of the saying.",
+      "evidence": "He must increase, but I must decrease",
+      "sourceVerseId": 1007,
+      "supportingVerses": [
+        {
+          "reference": "John 3:30",
+          "text": "He must increase, but I must decrease."
+        }
+      ]
+    }
+  ]
+}

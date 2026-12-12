@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "1.0",
+  "language": "en",
+  "category": "Power",
+  "categoryKey": "power",
+  "generatedAt": "2026-12-12",
+  "source": "bible-verses.js — Power category (20 unique verses)",
+  "status": "active in-game (English); loaded by src/client/TrueFalseBank.js",
+  "totalQuestions": 20,
+  "targetQuestions": 20,
+  "answerDistribution": {
+    "true": 10,
+    "false": 10
+  },
+  "difficultyDistribution": {
+    "easy": 4,
+    "medium": 13,
+    "hard": 3
+  },
+  "design": {
+    "goal": "Test comprehension of what the Power verses actually teach — source, conditions, causes, contrasts, and purpose — rather than whether a reference or category label is correct.",
+    "rules": [
+      "Every statement must be settled by the quoted verse text, not by outside tradition.",
+      "False statements should be plausible: a swapped word, an added clause, a shifted cause, or an inverted contrast.",
+      "True statements should require reading the whole verse, not just recognizing a familiar phrase.",
+      "Answers should be roughly balanced and difficulties mixed.",
+      "Each item carries an explanation and the exact evidence phrase for the reveal screen."
+    ],
+    "trapTypes": {
+      "word_swap": "A key noun or phrase is replaced with a plausible alternative.",
+      "paraphrase": "The statement restates the verse in different words and is accurate.",
+      "added_clause": "A true statement is extended with a clause the verse contradicts.",
+      "incomplete_reading": "The statement stops short of a condition the verse also requires.",
+      "scope_shift": "A qualifier like \"not only\" is turned into \"alone\", reversing the point.",
+      "inference": "The answer follows from the verse's argument rather than a single phrase.",
+      "inverted_claim": "The verse's contrast or order is reversed.",
+      "wrong_cause": "The stated reason differs from the reason the verse gives.",
+      "wrong_purpose": "A purpose clause is replaced with a different, plausible purpose.",
+      "omission": "One of two stated conditions is dropped and called optional.",
+      "metaphor": "The statement accurately unpacks a biblical image.",
+      "detail": "The statement preserves the specific details the verse gives.",
+      "sequence": "The order of events or arguments is changed.",
+      "character": "The statement attributes words or actions to the wrong person.",
+      "contrast": "Two things the verse distinguishes are merged or swapped.",
+      "misattribution": "A teaching is credited to the wrong speaker or source."
+    }
+  },
+  "dataQualityNotes": [],
+  "questions": [
+    {
+      "id": "power-tf-001",
+      "category": "Power",
+      "statement": "John explains that the rivers of living water Jesus promised refer to the Spirit, which believers were to receive, and that the Spirit had not yet been given because Jesus was not yet glorified.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "living-water",
+        "holy-spirit",
+        "glorified"
+      ],
+      "explanation": "John 7:37-39 identifies the water: Jesus \"said this about the Spirit, which those believing in him were to receive,\" adding that the Spirit \"was not yet given, because Jesus wasn’t yet glorified.\" The statement tracks both the identification and the reason for the delay.",
+      "evidence": "he said this about the Spirit, which those believing in him were to receive",
+      "sourceVerseId": 1666,
+      "supportingVerses": [
+        {
+          "reference": "John 7:37-39",
+          "text": "Now on the last and greatest day of the feast, Jesus stood and cried out, “If anyone is thirsty, let him come to me and drink! He who believes in me, as the Scripture has said, from within him will flow rivers of living water.” But he said this about the Spirit, which those believing in him were to receive. For the Holy Spirit was not yet given, because Jesus wasn’t yet glorified."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-002",
+      "category": "Power",
+      "statement": "Jesus says believers will do greater works than his own because there will be many more of them.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "greater-works",
+        "father",
+        "believers"
+      ],
+      "explanation": "John 14:12 gives a different reason for the greater works: \"because I am going to my Father.\" The verse grounds the promise in Jesus' departure to the Father, not in the number of believers.",
+      "evidence": "because I am going to my Father",
+      "sourceVerseId": 1665,
+      "supportingVerses": [
+        {
+          "reference": "John 14:12",
+          "text": "Most certainly I tell you, he who believes in me, the works that I do, he will do also; and he will do greater works than these, because I am going to my Father."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-003",
+      "category": "Power",
+      "statement": "Jesus contrasts John's baptism in water with a baptism in the Holy Spirit that the disciples would receive not many days later.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "baptism",
+        "holy-spirit",
+        "john"
+      ],
+      "explanation": "In Acts 1:4-5 Jesus says, \"John indeed baptised in water, but you will be baptised in the Holy Spirit not many days from now.\" The verse sets the two baptisms side by side and dates the Spirit's baptism soon.",
+      "evidence": "baptised in the Holy Spirit not many days from now",
+      "sourceVerseId": 1669,
+      "supportingVerses": [
+        {
+          "reference": "Acts 1:4-5",
+          "text": "Being assembled together with them, he commanded them, “Don’t depart from Jerusalem, but wait for the promise of the Father, which you heard from me. 5For John indeed baptised in water, but you will be baptised in the Holy Spirit not many days from now.”"
+        }
+      ]
+    },
+    {
+      "id": "power-tf-004",
+      "category": "Power",
+      "statement": "Jesus ties the disciples' power for witness to the coming of the Holy Spirit, but limits their witness to Jerusalem, Judea, and Samaria.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "added_clause",
+      "tags": [
+        "witness",
+        "holy-spirit",
+        "mission"
+      ],
+      "explanation": "Acts 1:8 does not stop at Samaria: it adds \"and to the uttermost parts of the earth.\" The first clause about power from the Spirit is accurate, but the added limit contradicts the verse's final clause, which extends the witness to the ends of the earth.",
+      "evidence": "to the uttermost parts of the earth",
+      "sourceVerseId": 1659,
+      "supportingVerses": [
+        {
+          "reference": "Acts 1:8",
+          "text": "But you will receive power when the Holy Spirit has come upon you. You will be witnesses to me in Jerusalem, in all Judea and Samaria, and to the uttermost parts of the earth."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-005",
+      "category": "Power",
+      "statement": "Jesus makes the promise that the disciples' requests will be granted conditional on them remaining in him and his words remaining in them.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "abiding",
+        "prayer",
+        "answered-prayer"
+      ],
+      "explanation": "John 15:7 states the condition first — \"If you remain in me, and my words remain in you\" — and then the promise, \"you will ask whatever you desire, and it will be done for you.\" The statement keeps both halves of that conditional sentence.",
+      "evidence": "If you remain in me, and my words remain in you",
+      "sourceVerseId": 1671,
+      "supportingVerses": [
+        {
+          "reference": "John 15:7",
+          "text": "If you remain in me, and my words remain in you, you will ask whatever you desire, and it will be done for you."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-006",
+      "category": "Power",
+      "statement": "Mark 16:17 says believers will cast out demons in their own name.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "signs",
+        "demons",
+        "name"
+      ],
+      "explanation": "Mark 16:17 places the casting out of demons \"in my name\" — that is, Jesus' name, not the believer's own. The signs accompany \"those who believe,\" but the authority named is his.",
+      "evidence": "in my name they will cast out demons",
+      "sourceVerseId": 1663,
+      "supportingVerses": [
+        {
+          "reference": "Mark 16:17",
+          "text": "These signs will accompany those who believe: in my name they will cast out demons; they will speak with new languages;"
+        }
+      ]
+    },
+    {
+      "id": "power-tf-007",
+      "category": "Power",
+      "statement": "2 Thessalonians 1:11-12 records a prayer that God would fulfil every desire of goodness and work of faith with power so that the believers may be commended for their own faithfulness.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "prayer",
+        "power",
+        "glory"
+      ],
+      "explanation": "2 Thessalonians 1:11-12 gives the purpose as \"that the name of our Lord Jesus may be glorified in you, and you in him.\" The prayer aims at Christ's glory, not at the believers' own commendation.",
+      "evidence": "that the name of our Lord Jesus may be glorified in you",
+      "sourceVerseId": 1675,
+      "supportingVerses": [
+        {
+          "reference": "2 Thessalonians 1:11-12",
+          "text": "To this end we also pray always for you that our God may count you worthy of your calling, and fulfil every desire of goodness and work of faith with power, that the name of our Lord Jesus may be glorified in you, and you in him, according to the grace of our God and the Lord Jesus Christ."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-008",
+      "category": "Power",
+      "statement": "1 Corinthians 4:20 says God's Kingdom does not consist in word but in power.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "kingdom",
+        "power",
+        "word"
+      ],
+      "explanation": "1 Corinthians 4:20 states that \"God’s Kingdom is not in word, but in power.\" The statement is a fair paraphrase of the same contrast: the Kingdom is not a matter of talk but of power.",
+      "evidence": "not in word, but in power",
+      "sourceVerseId": 1660,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 4:20",
+          "text": "For God’s Kingdom is not in word, but in power."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-009",
+      "category": "Power",
+      "statement": "1 Corinthians 14:2 says that a person speaking in another language addresses God rather than people, since no one understands, and speaks mysteries in the Spirit.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "contrast",
+      "tags": [
+        "languages",
+        "mysteries",
+        "worship"
+      ],
+      "explanation": "1 Corinthians 14:2 says the one speaking in another language \"speaks not to men, but to God, for no one understands,\" and that \"in the Spirit he speaks mysteries.\" The statement keeps the contrast and both reasons.",
+      "evidence": "speaks not to men, but to God",
+      "sourceVerseId": 1677,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 14:2",
+          "text": "For he who speaks in another language speaks not to men, but to God, for no one understands, but in the Spirit he speaks mysteries."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-010",
+      "category": "Power",
+      "statement": "Ephesians 5:18 says that instead of being drunk with wine, believers should be filled with wisdom.",
+      "answer": false,
+      "difficulty": "easy",
+      "trapType": "word_swap",
+      "tags": [
+        "drunkenness",
+        "holy-spirit",
+        "filling"
+      ],
+      "explanation": "Ephesians 5:18 sets the contrast as drunkenness with wine versus being \"filled with the Spirit.\" Substituting \"wisdom\" for \"the Spirit\" replaces the very thing the verse commands.",
+      "evidence": "but be filled with the Spirit",
+      "sourceVerseId": 1672,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 5:18",
+          "text": "Don’t be drunken with wine, in which is dissipation, but be filled with the Spirit"
+        }
+      ]
+    },
+    {
+      "id": "power-tf-011",
+      "category": "Power",
+      "statement": "Jesus says whoever tells this mountain to be cast into the sea will have whatever they say, whether or not they doubt in their heart.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "omission",
+      "tags": [
+        "faith",
+        "doubt",
+        "prayer"
+      ],
+      "explanation": "Mark 11:23 makes belief a condition: the speaker must not doubt in his heart but must believe that what he says is happening. The statement drops that condition and makes the promise unconditional.",
+      "evidence": "but believes that what he says is happening",
+      "sourceVerseId": 1668,
+      "supportingVerses": [
+        {
+          "reference": "Mark 11:23",
+          "text": "For most certainly I tell you, whoever may tell this mountain, ‘Be taken up and cast into the sea,’ and doesn’t doubt in his heart, but believes that what he says is happening, he shall have whatever he says."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-012",
+      "category": "Power",
+      "statement": "Luke 4:13-14 says the devil left Jesus only until another time, and that Jesus returned to Galilee in the power of the Spirit.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "galilee",
+        "power",
+        "temptation"
+      ],
+      "explanation": "Luke 4:13-14 says the devil departed \"until another time,\" then that \"Jesus returned in the power of the Spirit into Galilee, and news about him spread through all the surrounding area.\" The departure was temporary, and the return was in the Spirit's power.",
+      "evidence": "he departed from him until another time",
+      "sourceVerseId": 1673,
+      "supportingVerses": [
+        {
+          "reference": "Luke 4:13-14",
+          "text": "When the devil had completed every temptation, he departed from him until another time. Jesus returned in the power of the Spirit into Galilee, and news about him spread through all the surrounding area."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-013",
+      "category": "Power",
+      "statement": "Jesus says fasting should be marked by an anointed head and washed face so that others can see how devoted you are.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_purpose",
+      "tags": [
+        "fasting",
+        "hypocrisy",
+        "reward"
+      ],
+      "explanation": "Matthew 6:17-18 gives the opposite purpose: anoint your head and wash your face \"so that you are not seen by men to be fasting, but by your Father who is in secret.\" The grooming is meant to conceal the fast, not advertise devotion.",
+      "evidence": "so that you are not seen by men to be fasting",
+      "sourceVerseId": 1667,
+      "supportingVerses": [
+        {
+          "reference": "Matthew 6:17-18",
+          "text": "But you, when you fast, anoint your head and wash your face, so that you are not seen by men to be fasting, but by your Father who is in secret; and your Father, who sees in secret, will reward you."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-014",
+      "category": "Power",
+      "statement": "Ephesians 6:18 calls for prayer at all times in the Spirit, with watchfulness and perseverance, including requests for all the saints.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "prayer",
+        "holy-spirit",
+        "perseverance"
+      ],
+      "explanation": "Ephesians 6:18 describes praying \"at all times in the Spirit, and being watchful to this end in all perseverance and requests for all the saints.\" The statement reproduces each element: constant prayer, watchfulness, perseverance, and intercession for the saints.",
+      "evidence": "praying at all times in the Spirit",
+      "sourceVerseId": 1674,
+      "supportingVerses": [
+        {
+          "reference": "Ephesians 6:18",
+          "text": "with all prayer and requests, praying at all times in the Spirit, and being watchful to this end in all perseverance and requests for all the saints."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-015",
+      "category": "Power",
+      "statement": "Peter says the promise of the Holy Spirit is for his hearers, their children, and those far off, and ties the gift to repentance and baptism.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "detail",
+      "tags": [
+        "promise",
+        "holy-spirit",
+        "baptism"
+      ],
+      "explanation": "Acts 2:38-39 calls for repentance and baptism \"in the name of Jesus Christ for the forgiveness of sins,\" promises \"the gift of the Holy Spirit,\" and then widens the promise: \"to you and to your children, and to all who are far off.\" The statement keeps both the condition and the scope.",
+      "evidence": "the promise is to you and to your children, and to all who are far off",
+      "sourceVerseId": 1664,
+      "supportingVerses": [
+        {
+          "reference": "Acts 2:38-39",
+          "text": "Peter said to them, “Repent and be baptised, every one of you, in the name of Jesus Christ for the forgiveness of sins, and you will receive the gift of the Holy Spirit. For the promise is to you and to your children, and to all who are far off, even as many as the Lord our God will call to himself.”"
+        }
+      ]
+    },
+    {
+      "id": "power-tf-016",
+      "category": "Power",
+      "statement": "According to 1 Corinthians 12:8-10, the Spirit gives the same gifts to every believer.",
+      "answer": false,
+      "difficulty": "hard",
+      "trapType": "scope_shift",
+      "tags": [
+        "gifts",
+        "holy-spirit",
+        "variety"
+      ],
+      "explanation": "1 Corinthians 12:8-10 distributes the gifts phrase by phrase — \"to one is given through the Spirit the word of wisdom, and to another the word of knowledge\" — and continues \"to another\" for healings, miracles, prophecy, discernment, languages, and interpretation. The passage stresses variety among believers, not an identical gift for each.",
+      "evidence": "to one is given through the Spirit the word of wisdom, and to another the word of knowledge",
+      "sourceVerseId": 1678,
+      "supportingVerses": [
+        {
+          "reference": "1 Corinthians 12:8-10",
+          "text": "For to one is given through the Spirit the word of wisdom, and to another the word of knowledge according to the same Spirit, to another faith by the same Spirit, and to another gifts of healings by the same Spirit, and to another workings of miracles, and to another prophecy, and to another discerning of spirits, to another different kinds of languages, and to another the interpretation of languages."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-017",
+      "category": "Power",
+      "statement": "Jesus reasons from the good gifts evil fathers give their children to how much more the heavenly Father will give the Holy Spirit to those who ask him.",
+      "answer": true,
+      "difficulty": "medium",
+      "trapType": "inference",
+      "tags": [
+        "prayer",
+        "holy-spirit",
+        "father"
+      ],
+      "explanation": "Luke 11:13 moves from the lesser to the greater: if evil human fathers \"know how to give good gifts to your children,\" then \"how much more will your heavenly Father give the Holy Spirit to those who ask him?\" The comparison is meant to make the disciples confident in asking.",
+      "evidence": "how much more will your heavenly Father give the Holy Spirit to those who ask him",
+      "sourceVerseId": 1661,
+      "supportingVerses": [
+        {
+          "reference": "Luke 11:13",
+          "text": "If you then, being evil, know how to give good gifts to your children, how much more will your heavenly Father give the Holy Spirit to those who ask him?"
+        }
+      ]
+    },
+    {
+      "id": "power-tf-018",
+      "category": "Power",
+      "statement": "Acts 5:32 says that the Holy Spirit, as well as the speakers, bears witness to these things, and that God has given the Spirit to those who obey him.",
+      "answer": true,
+      "difficulty": "easy",
+      "trapType": "paraphrase",
+      "tags": [
+        "witness",
+        "holy-spirit",
+        "obedience"
+      ],
+      "explanation": "Acts 5:32 says, \"We are his witnesses of these things; and so also is the Holy Spirit, whom God has given to those who obey him.\" The Spirit is both a co-witness and a gift given to the obedient.",
+      "evidence": "whom God has given to those who obey him",
+      "sourceVerseId": 1676,
+      "supportingVerses": [
+        {
+          "reference": "Acts 5:32",
+          "text": "We are his witnesses of these things; and so also is the Holy Spirit, whom God has given to those who obey him."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-019",
+      "category": "Power",
+      "statement": "Acts 2:4 credits the disciples' ability to speak in other languages to their own fluency.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "wrong_cause",
+      "tags": [
+        "pentecost",
+        "holy-spirit",
+        "languages"
+      ],
+      "explanation": "Acts 2:4 says they began to speak with other languages \"as the Spirit gave them the ability to speak.\" The verse assigns the ability to the Spirit, not to the disciples' own fluency.",
+      "evidence": "as the Spirit gave them the ability to speak",
+      "sourceVerseId": 1662,
+      "supportingVerses": [
+        {
+          "reference": "Acts 2:4",
+          "text": "They were all filled with the Holy Spirit and began to speak with other languages, as the Spirit gave them the ability to speak."
+        }
+      ]
+    },
+    {
+      "id": "power-tf-020",
+      "category": "Power",
+      "statement": "Luke 24:49 tells the disciples to begin their ministry in Jerusalem at once, since they already had the promised power from on high.",
+      "answer": false,
+      "difficulty": "medium",
+      "trapType": "inverted_claim",
+      "tags": [
+        "jerusalem",
+        "promise",
+        "power"
+      ],
+      "explanation": "Luke 24:49 has Jesus send the promise on them but command, \"wait in the city of Jerusalem until you are clothed with power from on high.\" The direction is to wait for power, not to begin at once.",
+      "evidence": "wait in the city of Jerusalem until you are clothed with power from on high",
+      "sourceVerseId": 1670,
+      "supportingVerses": [
+        {
+          "reference": "Luke 24:49",
+          "text": "Behold, I send out the promise of my Father on you. But wait in the city of Jerusalem until you are clothed with power from on high."
+        }
+      ]
+    }
+  ]
+}
