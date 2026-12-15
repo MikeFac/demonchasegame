@@ -7,7 +7,8 @@
       "fallback": "procedural-player",
       "triangleBudget": 6000,
       "textureBudget": 2048,
-      "clips": ["idle", "walk", "attack", "hit", "death"]
+      "clips": ["idle", "walk", "attack", "hit", "death"],
+      "rotationY": -1.5708
     },
     "monster.fear": {
       "source": "models/fear-v25-animated.glb",
@@ -17,7 +18,7 @@
       "materialBudget": 1,
       "height": 70,
       "scale": 1,
-      "rotationY": 1.5708,
+      "rotationY": -1.5708,
       "clips": ["idle", "walk", "attack", "hit", "death"]
     },
     "monster.doubt": {
@@ -35,7 +36,7 @@
       "triangleBudget": 6000,
       "textureBudget": 2048,
       "materialBudget": 1,
-      "rotationY": 1.5708,
+      "rotationY": -1.5708,
       "clips": ["idle", "walk", "attack", "hit", "death"]
     },
     "monster.confusion": {
@@ -44,7 +45,7 @@
       "triangleBudget": 6000,
       "textureBudget": 2048,
       "materialBudget": 1,
-      "rotationY": 1.5708,
+      "rotationY": -1.5708,
       "clips": ["idle", "walk", "attack", "hit", "death"]
     },
     "monster.deception": {
@@ -53,7 +54,7 @@
       "triangleBudget": 6000,
       "textureBudget": 2048,
       "materialBudget": 1,
-      "rotationY": 1.5708,
+      "rotationY": -1.5708,
       "clips": ["idle", "walk", "attack", "hit", "death"]
     },
     "monster.ignorance": {
@@ -62,8 +63,12 @@
       "triangleBudget": 6000,
       "textureBudget": 2048,
       "materialBudget": 1,
-      "rotationY": 1.5708,
+      "rotationY": -1.5708,
       "clips": ["idle", "walk", "attack", "hit", "death"]
     }
+  },
+  "characterConvention": {
+    "modelForwardAxis": "+x",
+    "note": "Tripo P1 character GLBs face +X. rotationY -1.5708 aligns the model front with the renderer local +Z forward convention."
   }
 }

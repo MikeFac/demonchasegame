@@ -8,7 +8,9 @@
     "test:3d-runtime": "node scripts/test-low-poly-3d-runtime.mjs",
     "test:three-views": "node scripts/test-three-view-modes.mjs",
     "test:world-composer": "node test/world-composer-test.js",
-    "test:world-layer": "node scripts/test-world-layer.mjs"
+    "test:world-layer": "node scripts/test-world-layer.mjs",
+    "test:character-orientation": "node scripts/test-character-orientation.mjs",
+    "tripo:demon-roster": "node scripts/tripo-generate-demon-roster.mjs"
   },
   "keywords": [],
   "author": "",

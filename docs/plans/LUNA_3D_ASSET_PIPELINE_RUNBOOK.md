@@ -92,6 +92,57 @@ airborne, and both `hurt` and `slash` are long. Deformation passes, but gameplay
 integration should trim or speed these clips rather than playing their entire
 durations for every hit/attack.
 
+## Character orientation convention
+
+Tripo P1 character GLBs currently face **+X**. The authored-asset wrapper expects
+the character's local **+Z** to be its forward axis (the player wrapper maps
+local +Z to `viewAngle`; the monster group points local +Z at the player). Every
+Tripo character manifest entry, including `player.default`, therefore carries
+`rotationY: -1.5708`.
+
+This was corrected on 2026-12-16: the player was facing 90 degrees away from its
+movement direction (most visible as sidestepping while moving forward), and
+five of six authored demons were also facing away from the player. Do not flip
+individual entries back without inspecting the actual GLB: update the
+orientation convention and the test together.
+
+Verify with:
+
+```bash
+npm run test:character-orientation
+```
+
+The test checks the player's forward axis at four view angles, confirms the walk
+clip is active while moving, and checks every authored demon faces a player on
+two sides.
+
+## Remaining demon roster runner
+
+Use the wrapper for the remaining roster instead of copying two commands per
+character:
+
+```bash
+# Read-only plan + balance check; spends nothing
+node scripts/tripo-generate-demon-roster.mjs
+
+# Plan for one demon, or for all B references
+node scripts/tripo-generate-demon-roster.mjs --only Goliath
+node scripts/tripo-generate-demon-roster.mjs --variants b
+
+# Paid execution. Requires enough balance to cover the whole selected plan,
+# unless --allow-partial is passed (which only runs complete affordable demons).
+node scripts/tripo-generate-demon-roster.mjs --execute --allow-partial
+```
+
+The wrapper reads the current `public/assets/3d/manifest.json`, skips types that
+are already integrated, reuses any existing P1 output directory, reports body /
+rig / animation state, and accounts for 50 + 25 + 50 credits per missing demon.
+It wraps `tripo-v3-image-to-model.mjs` and `tripo-v3-rig-and-animate.mjs`; it
+does not add anything to the manifest and does not run the deformation gate.
+The default reference choice is the first-pass shortlist from the demon
+reference README; `--variants b` keeps every new character on the B references
+used by the six already-integrated demons.
+
 ## The reliable body-generation recipe
 
 Use GPT-Image-2 through the built-in image-generation skill to make a rigging
