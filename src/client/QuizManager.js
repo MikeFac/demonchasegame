@@ -1121,8 +1121,9 @@
         
         let result = blanks[0];
         for (let i = 0; i < quiz.answers.length; i++) {
-            if (i < quiz.revealedWords.length) {
-                result += quiz.revealedWords[i];
+            const revealedWord = quiz.revealedWords ? quiz.revealedWords[i] : null;
+            if (revealedWord) {
+                result += revealedWord;
             } else {
                 result += '_____';
             }
@@ -1137,36 +1138,60 @@
         if (!currentQuiz || currentQuiz.mode !== 'cloze') return;
         if (currentQuiz.isComplete || currentQuiz.showFullAnswer) return;
 
-        const currentWordIndex = currentQuiz.currentWordIndex;
-        const correctWord = currentQuiz.answers[currentWordIndex];
-        var isCorrect;
+        const answers = currentQuiz.answers || [];
+        if (!Array.isArray(currentQuiz.revealedWords)) {
+            currentQuiz.revealedWords = [];
+        }
+        const selected = String(selectedLetter == null ? '' : selectedLetter);
 
-        if (isKorean()) {
-            const correctSyllable = extractLeadingSyllable(correctWord);
-            isCorrect = selectedLetter === correctSyllable;
-        } else {
-            const correctLetter = correctWord.charAt(0).toUpperCase();
-            isCorrect = selectedLetter === correctLetter;
+        // Accept the chosen letter for any still-hidden word, not just the next
+        // one in reading order. Players often answer the word they recognize
+        // first, especially when two blanks are shown.
+        let matchedIndex = -1;
+        for (let i = 0; i < answers.length; i++) {
+            if (currentQuiz.revealedWords[i]) continue;
+            const word = String(answers[i] == null ? '' : answers[i]);
+            if (!word) continue;
+            var isMatch;
+            if (isKorean()) {
+                isMatch = selected === extractLeadingSyllable(word);
+            } else {
+                isMatch = selected.toUpperCase() === word.charAt(0).toUpperCase();
+            }
+            if (isMatch) {
+                matchedIndex = i;
+                break;
+            }
         }
 
-        if (isCorrect) {
+        if (matchedIndex >= 0) {
             playClozeBeep(true);
             
-            currentQuiz.revealedWords.push(correctWord);
-            currentQuiz.currentWordIndex++;
-            
-            if (currentQuiz.currentWordIndex >= currentQuiz.answers.length) {
+            currentQuiz.revealedWords[matchedIndex] = answers[matchedIndex];
+
+            let nextWordIndex = -1;
+            for (let i = 0; i < answers.length; i++) {
+                if (!currentQuiz.revealedWords[i]) {
+                    nextWordIndex = i;
+                    break;
+                }
+            }
+
+            if (nextWordIndex === -1) {
+                currentQuiz.currentWordIndex = answers.length;
                 currentQuiz.isComplete = true;
                 onClozeComplete(true);
             } else {
-                const nextWord = currentQuiz.answers[currentQuiz.currentWordIndex];
+                currentQuiz.currentWordIndex = nextWordIndex;
+                const nextWord = answers[nextWordIndex];
                 currentQuiz.letterOptions = generateClozeLetterOptions(nextWord, currentQuiz._koreanSyllablePool);
             }
         } else {
             playClozeBeep(false);
             
             currentQuiz.showFullAnswer = true;
-            currentQuiz.revealedWords = currentQuiz.answers.slice();
+            currentQuiz.currentWordIndex = answers.length;
+            currentQuiz.revealedWords = answers.slice();
             onClozeComplete(false);
         }
     }
@@ -1221,6 +1246,8 @@
                     answerResultTimeout = null;
                     isAnswerCorrect = null;
                     answerFullVerse = null;
+                    answerFullReference = null;
+                    answerCorrectReference = null;
                     if (onPassed) onPassed();
                 }, 1400);
             } else {
@@ -1243,6 +1270,8 @@
                     answerResultTimeout = null;
                     isAnswerCorrect = null;
                     answerFullVerse = null;
+                    answerFullReference = null;
+                    answerCorrectReference = null;
                     retryMissionFinalFocusTest();
                 }, 3200);
             } else {
@@ -1327,6 +1356,16 @@
             const correct = !!selectedOption.isCorrect;
             isAnswerCorrect = correct;
             answerFullVerse = selectedOption.text || '';
+            answerFullReference = selectedOption.reference || selectedOption.display || '';
+            answerCorrectReference = null;
+            if (!correct && Array.isArray(currentQuiz.options)) {
+                const correctOption = currentQuiz.options.find(function (option) {
+                    return option && option.isCorrect;
+                });
+                if (correctOption) {
+                    answerCorrectReference = correctOption.reference || correctOption.display || '';
+                }
+            }
             if (correct) {
                 player.ammo = (player.ammo || 0) + Constants.AMMO_REWARD;
                 if (typeof network !== 'undefined' && network.sendQuizCorrect) {
@@ -1513,6 +1552,8 @@
         currentQuiz.missionTaskId = options.stepId || missionQuizRuntime.taskId;
         isAnswerCorrect = null;
         answerFullVerse = null;
+        answerFullReference = null;
+        answerCorrectReference = null;
         return true;
     }
 
@@ -1656,6 +1697,8 @@
             answerResultTimeout = null;
             isAnswerCorrect = null;
             answerFullVerse = null;
+            answerFullReference = null;
+            answerCorrectReference = null;
             lastAnsweredReference = null;
         }
     }

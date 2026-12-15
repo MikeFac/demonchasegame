@@ -2265,6 +2265,8 @@ let organizedVerses = {};
 
 let currentQuiz = null; // Unified quiz object from QuizManager
 let answerFullVerse = null;
+let answerFullReference = null; // Reference belonging to answerFullVerse during reveal
+let answerCorrectReference = null; // Correct reference shown when a need-comparison pick is wrong
 let isAnswerCorrect = null; // Global variable to store the answer status
 let lastAnsweredReference = null; // Stores verse reference for display after correct answer
 let gameOverFlag = false;
@@ -3459,6 +3461,8 @@ function resetGameState() {
     // Quiz state
     currentQuiz = null;
     answerFullVerse = null;
+    answerFullReference = null;
+    answerCorrectReference = null;
     isAnswerCorrect = null;
 
     // Combat
@@ -6571,9 +6575,10 @@ function gameLoop(generation) {
             explosionTimer,
             currentVerse: {
                 text: answerFullVerse || (currentQuiz ? (currentQuiz.promptText || currentQuiz.answerRevealText || '') : ''),
-                reference: (currentQuiz && currentQuiz.verseReference)
+                reference: answerFullReference || ((currentQuiz && currentQuiz.verseReference)
                     ? currentQuiz.verseReference
-                    : ((organizedVerses[window.vQuality] && organizedVerses[window.vQuality][currentVerseIndex]) ? organizedVerses[window.vQuality][currentVerseIndex].Reference : '')
+                    : ((organizedVerses[window.vQuality] && organizedVerses[window.vQuality][currentVerseIndex]) ? organizedVerses[window.vQuality][currentVerseIndex].Reference : '')),
+                correctReference: answerCorrectReference || null
             },
             quiz: (answerFullVerse && !(currentQuiz && currentQuiz.bankQuestion)) ? null : currentQuiz,
             menuState: {

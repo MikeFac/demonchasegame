@@ -14,7 +14,7 @@ const I18n = (function () {
     let _strings = {};
     let _loaded = false;
     let _lang = 'en';
-    const LOCALE_CACHE_VERSION = '3.1';
+    const LOCALE_CACHE_VERSION = '3.2';
 
     const _defaultLanguageCapabilities = {
         scriptType: 'alphabetic',
@@ -161,7 +161,8 @@ const I18n = (function () {
             combatHintFleeAndLearn: "Flee and Learn",
             strongVsMonster: "{0} strong vs {1}!",
             strong: "STRONG!",
-            blocked: "BLOCKED"
+            blocked: "BLOCKED",
+            correctAnswer: "Correct answer: {0}"
         },
         studyPlan: {
             button: "Study Plan",

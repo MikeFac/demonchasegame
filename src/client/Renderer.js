@@ -182,7 +182,7 @@ class Renderer {
 
         // Draw Bible Verse / Bottom UI (quiz answers)
         if (uiState.currentVerse) {
-            this.displayBibleVerse(uiState.currentVerse.text, uiState.currentVerse.reference, uiState.quiz);
+            this.displayBibleVerse(uiState.currentVerse.text, uiState.currentVerse.reference, uiState.quiz, uiState.currentVerse.correctReference);
         }
 
         // Draw flash messages (achievement notifications)
@@ -3429,7 +3429,7 @@ class Renderer {
         ctx.restore();
     }
 
-    displayBibleVerse(verseText, verseReference, quiz) {
+    displayBibleVerse(verseText, verseReference, quiz, correctReference) {
         if (quiz && quiz.mode === 'cloze') {
             this.displayClozeOptions(quiz);
             return;
@@ -3497,9 +3497,31 @@ class Renderer {
         }
 
         const referenceY = startY + chosenLines.length * chosenLineHeight;
+        const drawnReferenceY = Math.min(referenceY, Viewport.height - 28);
         this.ctx.fillStyle = '#cccccc';
         this.ctx.font = '14px Arial';
-        this.ctx.fillText(effectiveReference, leftPadding, Math.min(referenceY, Viewport.height - 28));
+        this.ctx.fillText(effectiveReference, leftPadding, drawnReferenceY);
+
+        if (correctReference && correctReference !== effectiveReference) {
+            let correctLabel = '';
+            if (typeof t === 'function') {
+                correctLabel = t('game.correctAnswer', correctReference);
+            }
+            if (!correctLabel || correctLabel === 'game.correctAnswer') {
+                correctLabel = 'Correct answer: ' + correctReference;
+            }
+            this.ctx.fillStyle = '#7CFF8A';
+            this.ctx.font = 'bold 14px Arial';
+            const correctLineMaxWidth = Math.max(80, Viewport.width - leftPadding - 44);
+            if (this.ctx.measureText(correctLabel).width > correctLineMaxWidth) {
+                correctLabel = this._addEllipsisToFit(correctLabel, correctLineMaxWidth);
+            }
+            this.ctx.fillText(
+                correctLabel,
+                leftPadding,
+                Math.min(drawnReferenceY + 18, Viewport.height - 10)
+            );
+        }
 
         if (quiz) {
             this.displayQuizOptions(quiz);

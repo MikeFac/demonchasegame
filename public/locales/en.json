@@ -413,6 +413,7 @@
     "vbBullet6b": "design worlds.",
     "clozeCorrect": "✓ Correct!",
     "clozeAnswer": "✗ Answer: {0}",
+    "correctAnswer": "Correct answer: {0}",
     "goals": "Goals",
     "tapToClose": "Tap anywhere to close",
     "futureFeatures": "Future Features",
