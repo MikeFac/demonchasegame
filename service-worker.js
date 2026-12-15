@@ -1,4 +1,4 @@
-var CACHE_NAME = 'versebattles-v19';
+var CACHE_NAME = 'versebattles-v20';
 
 // HTML routes that should behave like part of the installable app.
 var APP_NAVIGATION_PATHS = {
@@ -159,7 +159,7 @@ self.addEventListener('activate', function (event) {
     self.clients.claim();
 });
 
-// Fetch: stale-while-revalidate for JS/HTML, cache-first for images/sounds, network-only for API/audio/external-audio
+// Fetch: network-first for app HTML, stale-while-revalidate for JS/CSS, cache-first for images/sounds, network-only for API/audio/external-audio
 self.addEventListener('fetch', function (event) {
     var url = new URL(event.request.url);
     var acceptHeader = event.request.headers.get('accept') || '';
@@ -210,6 +210,27 @@ self.addEventListener('fetch', function (event) {
     // app routes to be available offline/in-app.
     if (url.origin === self.location.origin && isHtmlRequest && !APP_NAVIGATION_PATHS[url.pathname]) {
         event.respondWith(fetch(event.request));
+        return;
+    }
+
+    // App HTML: network-first so the next load picks up a new deployed
+    // index.html immediately, with the cached copy as an offline fallback.
+    if (url.origin === self.location.origin && isHtmlRequest) {
+        event.respondWith(
+            fetch(event.request).then(function (response) {
+                if (response && response.ok) {
+                    var clone = response.clone();
+                    caches.open(CACHE_NAME).then(function (cache) {
+                        cache.put(event.request, clone);
+                    });
+                }
+                return response;
+            }).catch(function () {
+                return caches.match(event.request).then(function (cached) {
+                    return cached || new Response('Offline', { status: 503 });
+                });
+            })
+        );
         return;
     }
 

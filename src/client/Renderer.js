@@ -2695,17 +2695,10 @@ class Renderer {
             const dx = r.x - camera.x - ox;
             const dy = r.y - camera.y - oy;
 
-            // A building covers this plot: the prop is the visual, so only keep
-            // a soft contact shadow that grounds it. A hard shadow band read as
-            // a bar under each house.
+            // A building covers this plot and the prop is the visual. Skip
+            // wall edge shading and drop shadows entirely; under a standalone
+            // house the soft oval read as the building hovering above ground.
             if (buildingKeys && buildingKeys.has(r.x + ',' + r.y + ',' + r.w + ',' + r.h)) {
-                const shadow = this._ensureShadowSprite();
-                if (shadow) {
-                    ctx.save();
-                    ctx.globalAlpha = 0.5;
-                    ctx.drawImage(shadow, dx + r.w * 0.08, dy + r.h - 16, r.w * 0.84, r.h * 0.2);
-                    ctx.restore();
-                }
                 continue;
             }
 
@@ -3430,6 +3423,13 @@ class Renderer {
     }
 
     displayBibleVerse(verseText, verseReference, quiz, correctReference) {
+        // Reference-comparison quizzes render their own panel. Do not show the
+        // correct reference above the question before the player answers.
+        if (quiz && quiz.mode === 'need_comparison') {
+            this.displayQuizOptions(quiz);
+            return;
+        }
+
         if (quiz && quiz.mode === 'cloze') {
             this.displayClozeOptions(quiz);
             return;

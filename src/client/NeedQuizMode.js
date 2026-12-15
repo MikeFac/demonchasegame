@@ -23,6 +23,12 @@
         sideMargin: 6,
         bottomMargin: 6,
         pad: 8,
+        scenarioFont: '13px Arial',
+        scenarioLineHeight: 16,
+        scenarioMaxLines: 4,
+        scenarioTop: 20,
+        scenarioGap: 6,
+        chipFont: 'bold 11px Arial',
         chipH: 24,
         chipGapX: 6,
         chipGapY: 5,
@@ -188,18 +194,35 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
 
-        var panel = panelRect(H, W);
+        var panelW = W - 2 * L.sideMargin;
 
         if (!isReady()) {
+            var loadingPanel = panelRect(H, W);
             ctx.fillStyle = 'rgba(10,14,20,0.88)';
-            roundRect(ctx, panel.x, panel.y, panel.w, 28, 6);
+            roundRect(ctx, loadingPanel.x, loadingPanel.y, loadingPanel.w, 28, 6);
             ctx.fill();
             ctx.fillStyle = '#8b98a8';
             ctx.font = '11px Arial';
-            ctx.fillText(loadError ? 'Could not load questions.' : 'Loading questions...', panel.x + L.pad, panel.y + 18);
+            ctx.fillText(loadError ? 'Could not load questions.' : 'Loading questions...', loadingPanel.x + L.pad, loadingPanel.y + 18);
             ctx.restore();
             return;
         }
+
+        // Measure the scenario first so the panel grows enough for readable text.
+        ctx.font = L.scenarioFont;
+        var lines = wrapText(ctx, quiz.scenario, panelW - 2 * L.pad, L.scenarioMaxLines);
+        var scenarioHeight = lines.length * L.scenarioLineHeight;
+        var chipGridHeight = 2 * L.chipH + L.chipGapY;
+        var panelH = Math.max(
+            L.panelH,
+            L.scenarioTop + scenarioHeight + L.scenarioGap + chipGridHeight + L.pad
+        );
+        var panel = {
+            x: L.sideMargin,
+            y: H - panelH - L.bottomMargin,
+            w: panelW,
+            h: panelH
+        };
 
         // Panel background only — no full-screen dim, so gameplay stays visible.
         ctx.fillStyle = 'rgba(10, 14, 20, 0.86)';
@@ -210,18 +233,17 @@
         roundRect(ctx, panel.x, panel.y, panel.w, panel.h, 7);
         ctx.stroke();
 
-        // Scenario, capped at two lines.
+        // Scenario.
         ctx.fillStyle = '#e6edf6';
-        ctx.font = '10.5px Arial';
-        var lines = wrapText(ctx, quiz.scenario, panel.w - 2 * L.pad, 2);
-        var ty = panel.y + L.pad + 9;
+        ctx.font = L.scenarioFont;
+        var ty = panel.y + L.scenarioTop;
         for (var i = 0; i < lines.length; i++) {
             ctx.fillText(lines[i], panel.x + L.pad, ty);
-            ty += 13;
+            ty += L.scenarioLineHeight;
         }
 
         // 2x2 reference chips.
-        var gridY = panel.y + L.pad + 32;
+        var gridY = panel.y + L.scenarioTop + scenarioHeight + L.scenarioGap;
         var chipW = (panel.w - 2 * L.pad - L.chipGapX) / 2;
         quiz._chips = [];
 
@@ -241,8 +263,8 @@
             ctx.stroke();
 
             ctx.fillStyle = '#cfe0ff';
-            ctx.font = 'bold 10.5px Arial';
-            ctx.fillText(truncate(ctx, quiz.options[k].reference, rect.w - 16), rect.x + 6, rect.y + 16);
+            ctx.font = L.chipFont;
+            ctx.fillText(truncate(ctx, quiz.options[k].reference, rect.w - 16), rect.x + 6, rect.y + 17);
         }
 
         if (quiz.popupIndex != null) {
