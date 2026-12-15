@@ -50,7 +50,10 @@ class RendererThreeJS extends Renderer3D {
         this.webgl.toneMappingExposure = 1.3;
         this.webgl.shadowMap.enabled = false;
         this.gpuInfo = this._detectGpuInfo();
-        this.diagnosticsEnabled = new URLSearchParams(window.location.search).get('debug3d') === '1';
+        const searchParams = new URLSearchParams(window.location.search);
+        this.diagnosticsEnabled = searchParams.get('debug3d') === '1';
+        this.requestedBiomeParam = searchParams.get('biome');
+        this.requestedThemeParam = searchParams.get('theme');
 
         this.wallMesh = null;
         this.wallRoofMesh = null;
@@ -66,6 +69,11 @@ class RendererThreeJS extends Renderer3D {
         this.cameraWallCells = new Set();
         this.cameraWallCellSize = 25;
         this.floor = null;
+        this.legacyGrid = null;
+        this.environmentLayer = null;
+        this.environmentPlan = null;
+        this.environmentBiomeId = null;
+        this.environmentWallsSource = null;
         this.entityMaps = {
             players: new Map(),
             monsters: new Map(),
@@ -107,6 +115,13 @@ class RendererThreeJS extends Renderer3D {
         this.aimFeedback = { type: 'neutral', until: 0, distance: null, targetId: null, targetType: null, point: null };
 
         this._createEnvironment();
+        if (window.EnvironmentLayer && window.EnvironmentGeometry) {
+            this.environmentLayer = new window.EnvironmentLayer({
+                scene: this.scene,
+                three: this.three,
+                webgl: this.webgl
+            });
+        }
         this._installContextRecovery();
         this._installVisibilityBridge();
         this._syncCanvasLayers();
@@ -147,6 +162,9 @@ class RendererThreeJS extends Renderer3D {
             uiState: uiState || {},
             screenShake: screenShake || { x: 0, y: 0 }
         });
+        if (this.environmentLayer && this.environmentPlan) {
+            this.environmentLayer.update(this.camera3D, dt);
+        }
         this._updateShotTracers(now);
         this.animationMixers.forEach((mixer) => mixer.update(dt));
         this.webgl.render(this.scene, this.camera3D);
@@ -575,6 +593,7 @@ class RendererThreeJS extends Renderer3D {
         grid.material.opacity = 0.16;
         grid.material.transparent = true;
         this.scene.add(grid);
+        this.legacyGrid = grid;
     }
 
     _installVisibilityBridge() {
@@ -622,12 +641,7 @@ class RendererThreeJS extends Renderer3D {
     }
 
     _syncWorld(snapshot) {
-        const requestedTheme = new URLSearchParams(window.location.search).get('theme');
-        const theme = ['stone', 'earth', 'crystal', 'city'].includes(requestedTheme)
-            ? requestedTheme
-            : (snapshot.gameState.terrainTheme || 'stone');
-        this._syncTheme(theme);
-        this._syncWalls(snapshot.walls, theme);
+        this._syncEnvironment(snapshot);
         this._syncPlayers(snapshot.gameState.players || {}, snapshot.player, snapshot.playerCode);
         this._syncMonsters(snapshot.monsters, snapshot.player);
         this._syncBullets(snapshot.gameState.bullets || []);
@@ -635,6 +649,112 @@ class RendererThreeJS extends Renderer3D {
         this._syncCollectibles(snapshot.gameState.collectibles || []);
         this._syncNpcs(snapshot.uiState.npcInteractions || []);
         this._updateCamera(snapshot.player, snapshot.monsters, snapshot.screenShake);
+    }
+
+    _resolveRequestedTheme(gameState) {
+        if (['stone', 'earth', 'crystal', 'city'].includes(this.requestedThemeParam)) return this.requestedThemeParam;
+        return (gameState && gameState.terrainTheme) || 'stone';
+    }
+
+    _resolveBiomeId(gameState) {
+        const registry = window.BiomeRegistry;
+        if (!registry) return null;
+        if (this.requestedBiomeParam) return registry.resolve(this.requestedBiomeParam);
+        // Keep the older ?theme= debug override working as a legacy path.
+        if (this.requestedThemeParam) return null;
+        const explicitBiome = gameState && (gameState.worldBiome || gameState.biome);
+        if (explicitBiome) {
+            const resolved = registry.resolve(explicitBiome);
+            if (resolved) return resolved;
+        }
+        return registry.resolve(gameState && gameState.terrainTheme);
+    }
+
+    _setLegacyEnvironmentVisible(visible) {
+        if (this.floor) this.floor.visible = visible;
+        if (this.legacyGrid) this.legacyGrid.visible = visible;
+    }
+
+    _applyEnvironmentAtmosphere(plan) {
+        const atmosphere = (plan && plan.atmosphere) || {};
+        const background = atmosphere.background != null ? atmosphere.background : 0xb9ddca;
+        const fog = atmosphere.fog != null ? atmosphere.fog : background;
+        this.scene.background.setHex(background);
+        this.scene.fog.color.setHex(fog);
+        const firstPerson = this.cameraProfile === 'first-person';
+        this.scene.fog.near = firstPerson
+            ? (atmosphere.fogNearFirstPerson != null ? atmosphere.fogNearFirstPerson : 280)
+            : (atmosphere.fogNear != null ? atmosphere.fogNear : 620);
+        this.scene.fog.far = firstPerson
+            ? (atmosphere.fogFarFirstPerson != null ? atmosphere.fogFarFirstPerson : 980)
+            : (atmosphere.fogFar != null ? atmosphere.fogFar : 1450);
+    }
+
+    /**
+     * The environment layer is an optional visual upgrade. When a biome kit
+     * exists, it owns walls/ground/horizon; otherwise we keep the original
+     * merged-instanced wall renderer as the explicit fallback.
+     */
+    _syncEnvironment(snapshot) {
+        const gameState = snapshot.gameState || {};
+        const walls = snapshot.walls || [];
+        const biomeId = this._resolveBiomeId(gameState);
+        const useEnvironment = !!(this.environmentLayer && biomeId && window.WorldComposer);
+
+        if (!useEnvironment) {
+            if (this.environmentPlan && this.environmentLayer) {
+                this.environmentLayer.dispose();
+                this.environmentPlan = null;
+                this.environmentBiomeId = null;
+                this.environmentWallsSource = null;
+            }
+            this._setLegacyEnvironmentVisible(true);
+            const theme = this._resolveRequestedTheme(gameState);
+            this._syncTheme(theme);
+            this._syncWalls(walls, theme);
+            return;
+        }
+
+        const needsBuild = !this.environmentPlan ||
+            this.environmentBiomeId !== biomeId ||
+            this.environmentWallsSource !== walls;
+        if (needsBuild) {
+            try {
+                const constants = (typeof Constants !== 'undefined' && Constants) || window.Constants || {};
+                const worldWidth = constants.WORLD_WIDTH || 3000;
+                const worldHeight = constants.WORLD_HEIGHT || 3000;
+                const hasSpawn = Number.isFinite(gameState.spawnX) && Number.isFinite(gameState.spawnY);
+                const plan = window.WorldComposer.compose({
+                    biomeId,
+                    walls,
+                    cellSize: constants.CELL_SIZE || 25,
+                    world: { width: worldWidth, height: worldHeight },
+                    focus: hasSpawn
+                        ? { x: gameState.spawnX, y: gameState.spawnY }
+                        : { x: worldWidth / 2, y: worldHeight / 2 },
+                    seed: window.WorldComposer.deriveSeed({ biomeId, walls })
+                });
+                this.environmentLayer.sync(plan);
+                this.environmentPlan = plan;
+                this.environmentBiomeId = biomeId;
+                this.environmentWallsSource = walls;
+                this._clearLegacyWalls();
+                this._setLegacyEnvironmentVisible(false);
+                this._rebuildCameraWallGrid(walls);
+            } catch (error) {
+                console.warn('[3D] Environment layer failed; using legacy walls:', error);
+                this.environmentLayer.dispose();
+                this.environmentPlan = null;
+                this.environmentBiomeId = null;
+                this.environmentWallsSource = null;
+                this._setLegacyEnvironmentVisible(true);
+                const theme = this._resolveRequestedTheme(gameState);
+                this._syncTheme(theme);
+                this._syncWalls(walls, theme);
+                return;
+            }
+        }
+        this._applyEnvironmentAtmosphere(this.environmentPlan);
     }
 
     _syncTheme(theme) {
@@ -652,14 +772,7 @@ class RendererThreeJS extends Renderer3D {
         this.floor.material.color.setHex(selected.floor);
     }
 
-    _syncWalls(walls, theme) {
-        if (walls === this.wallSource && theme === this.wallTheme) return;
-        const THREE = this.three;
-        this.wallSource = walls;
-        this.wallTheme = theme;
-        this.wallRevision++;
-        this._rebuildCameraWallGrid(walls);
-
+    _clearLegacyWalls() {
         if (this.wallMesh) {
             this.scene.remove(this.wallMesh);
             this.wallMesh.geometry.dispose();
@@ -704,6 +817,18 @@ class RendererThreeJS extends Renderer3D {
             this.cityGableEndMesh.material.dispose();
             this.cityGableEndMesh = null;
         }
+        this.wallSource = null;
+        this.wallTheme = null;
+    }
+
+    _syncWalls(walls, theme) {
+        if (walls === this.wallSource && theme === this.wallTheme) return;
+        const THREE = this.three;
+        this._clearLegacyWalls();
+        this.wallSource = walls;
+        this.wallTheme = theme;
+        this.wallRevision++;
+        this._rebuildCameraWallGrid(walls);
         if (!walls.length) return;
 
         const colors = {
@@ -1693,6 +1818,7 @@ class RendererThreeJS extends Renderer3D {
                 source: this.wallMesh.userData.sourceWallCount,
                 merged: this.wallMesh.userData.mergedWallCount
             } : { source: 0, merged: 0 },
+            environment: this.environmentLayer ? this.environmentLayer.getStats() : null,
             entities: {
                 players: this.entityMaps.players.size,
                 monsters: this.entityMaps.monsters.size,

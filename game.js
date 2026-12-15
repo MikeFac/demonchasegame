@@ -4805,6 +4805,12 @@ async function init() {
             onWalls: (data) => {
                 clientWalls = data.walls;
                 clientPaths = data.paths || null;
+                // Keep the room's spawn anchor with the wall data so the 3D
+                // composer can place landmarks consistently for every client.
+                if (Number.isFinite(data.spawnX) && Number.isFinite(data.spawnY)) {
+                    gameState.spawnX = data.spawnX;
+                    gameState.spawnY = data.spawnY;
+                }
                 if (window.renderer && typeof window.renderer.setPaths === 'function') {
                     window.renderer.setPaths(clientPaths);
                 }

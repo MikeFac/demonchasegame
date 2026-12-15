@@ -1,0 +1,94 @@
+/**
+ * BiomeRegistry — declarative definitions for the 3D environment layer.
+ *
+ * A biome is a visual kit, never a layout. It says what barriers, ground,
+ * landmarks, horizon and atmosphere exist; the map generator still decides
+ * where the walls are. Theme aliases here are deliberately conservative:
+ * only themes with a real kit resolve. Everything else stays on the legacy
+ * 3D wall renderer until it has a kit of its own.
+ */
+(function () {
+    const BIOMES = {
+        'verdant-ruins': {
+            id: 'verdant-ruins',
+            label: 'Verdant Ruins',
+            version: 1,
+            aliases: ['verdant', 'verdant-ruins', 'forest', 'garden', 'overgrown'],
+            barrierFamilies: {
+                thin: [
+                    { id: 'mossy-masonry', weight: 0.58 },
+                    { id: 'hedge-ribbon', weight: 0.42 }
+                ],
+                block: [
+                    { id: 'mossy-masonry', weight: 1 }
+                ]
+            },
+            barrierHeights: {
+                'mossy-masonry': { thin: [82, 96], block: [82, 96] },
+                'hedge-ribbon': { thin: [76, 88], block: [80, 92] }
+            },
+            landmark: {
+                id: 'great-tree',
+                minCount: 2,
+                maxCount: 3,
+                preferredDistance: [220, 1100],
+                preferredDistanceCenter: 480,
+                spacing: 320
+            },
+            groundId: 'moss-and-flagstone',
+            horizonId: 'verdant-ruins-horizon',
+            ambientId: 'leaf-motes',
+            atmosphere: {
+                background: 0xacd4c3,
+                fog: 0xacd4c3,
+                fogNear: 620,
+                fogFar: 1450,
+                fogNearFirstPerson: 280,
+                fogFarFirstPerson: 980
+            }
+        }
+    };
+
+    const ALIASES = Object.create(null);
+    Object.keys(BIOMES).forEach((id) => {
+        const biome = BIOMES[id];
+        ALIASES[id] = id;
+        (biome.aliases || []).forEach((alias) => {
+            ALIASES[normalize(alias)] = id;
+        });
+    });
+
+    function normalize(value) {
+        return String(value == null ? '' : value).trim().toLowerCase().replace(/[\s_]+/g, '-');
+    }
+
+    /**
+     * Resolve a biome id or known theme alias. Returns null when no kit exists
+     * so callers can keep the legacy renderer as the explicit fallback.
+     */
+    function resolve(value) {
+        const key = normalize(value);
+        if (!key) return null;
+        return ALIASES[key] || null;
+    }
+
+    function get(value) {
+        const id = resolve(value);
+        return id ? BIOMES[id] : null;
+    }
+
+    function ids() {
+        return Object.keys(BIOMES);
+    }
+
+    function list() {
+        return ids().map((id) => BIOMES[id]);
+    }
+
+    const BiomeRegistry = { resolve, get, ids, list };
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = BiomeRegistry;
+    } else {
+        window.BiomeRegistry = BiomeRegistry;
+    }
+})();
