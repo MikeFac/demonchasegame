@@ -2234,7 +2234,7 @@ const BUTTON_WIDTH = UILayout.BUTTON_WIDTH;
 const BUTTON_HEIGHT = UILayout.BUTTON_HEIGHT;
 const BUTTON_PADDING = UILayout.BUTTON_PADDING;
 const ANSWER_SECTION_HEIGHT = UILayout.ANSWER_SECTION_HEIGHT;
-const VERSECHANGETIME = 20000;
+const VERSECHANGETIME = 40000;
 let mouseX, mouseY; // Variables to store the last known mouse position (legacy, being replaced by InputHandler)
 let inputHandler; // InputHandler instance
 let lastAttackTime = 0; // Keep track of the last attack time
@@ -5146,7 +5146,7 @@ async function init() {
         QuizManager.pickQualityVerse();
         console.log('Initialised currentVerseIndex: ' + currentVerseIndex);
 
-        // Set up the timer to display a new verse every 10 seconds
+        // Set up the timer to display a new verse every 40 seconds
         if (verseTimer) clearInterval(verseTimer);
         verseTimer = setInterval(function () {
             // Reading a verse in need-comparison must not be interrupted, so hold
@@ -6605,7 +6605,7 @@ function gameLoop(generation) {
             flashMessages,
             currentGameSpeed,
             speedPromptVisible,
-            speedOnboardingVisible: !speedOnboardingDismissed,
+            speedOnboardingVisible: !speedOnboardingDismissed && !speedPromptVisible && !onboardingGuide,
             storyPause: storyPauseState,
             integratedStory: integratedStoryState,
             visuals: {

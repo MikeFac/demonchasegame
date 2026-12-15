@@ -22,6 +22,7 @@ async function createPage(viewMode) {
         localStorage.setItem('hasVisited', 'true');
         localStorage.setItem('dcgame_speedTooltipShown', 'true');
         localStorage.setItem('dcgame_speedPromptShown', 'true');
+        localStorage.setItem('hasSeenTutorial', 'true');
     });
     const url = new URL(baseUrl);
     if (viewMode) url.searchParams.set('viewMode', viewMode);

@@ -621,6 +621,83 @@
       font-size: 0.9em;
     }
 
+    /* Tutorial Recommendation Modal */
+    #tutorialRecommendationModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 10020;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    #tutorialRecommendationModal.visible {
+      display: flex;
+    }
+
+    #tutorialRecommendationPanel {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border: 2px solid #e94560;
+      border-radius: 15px;
+      padding: 26px 22px;
+      color: #fff;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    #tutorialRecommendationPanel h3 {
+      font-size: 1.25em;
+      margin: 0 0 12px 0;
+      color: #ffd700;
+    }
+
+    #tutorialRecommendationPanel p {
+      font-size: 0.98em;
+      line-height: 1.5;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .tutorial-recommend-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tutorial-rec-btn {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .tutorial-rec-btn:hover {
+      transform: scale(1.02);
+    }
+
+    #btnTutorialRecommendOpen {
+      background: #e94560;
+      color: #fff;
+    }
+
+    #btnTutorialRecommendDismiss {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
     /* Onboarding Modal */
     #onboardingModal {
       display: none;
@@ -720,6 +797,74 @@
 
     .toast.fade-out {
       animation: slideDown 0.3s ease-out forwards;
+    }
+
+    /* Phone-sized popups: keep them compact so they don't cover quizzes. */
+    @media (max-width: 640px) {
+      #onboardingModal {
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      #onboardingModalPanel {
+        padding: 18px 16px;
+        width: 78%;
+        max-width: 300px;
+        border-radius: 12px;
+      }
+
+      #onboardingModalPanel h3 {
+        font-size: 1.05em;
+        margin-bottom: 8px;
+      }
+
+      #onboardingModalPanel p {
+        font-size: 0.82em;
+        line-height: 1.4;
+        margin-bottom: 12px;
+      }
+
+      #onboardingModalPanel .dismiss-hint {
+        font-size: 0.68em;
+        margin-top: 6px;
+      }
+
+      #tutorialRecommendationPanel {
+        padding: 18px 16px;
+        max-width: 300px;
+      }
+
+      #tutorialRecommendationPanel h3 {
+        font-size: 1.05em;
+        margin-bottom: 8px;
+      }
+
+      #tutorialRecommendationPanel p {
+        font-size: 0.82em;
+        line-height: 1.4;
+      }
+
+      .tutorial-recommend-actions {
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .tutorial-rec-btn {
+        padding: 10px 14px;
+        font-size: 0.9em;
+        border-radius: 8px;
+      }
+
+      #toastContainer {
+        bottom: max(205px, calc(50vh - 110px));
+        width: min(280px, calc(100vw - 32px));
+      }
+
+      .toast {
+        padding: 8px 14px;
+        font-size: 0.78em;
+        border-radius: 6px;
+        margin-top: 6px;
+      }
     }
 
     /* Privacy Policy Modal */
@@ -1552,6 +1697,18 @@
     </div>
   </div>
 
+  <!-- Tutorial Recommendation Modal -->
+  <div id="tutorialRecommendationModal" role="dialog" aria-modal="true" aria-labelledby="tutorialRecommendationTitle">
+    <div id="tutorialRecommendationPanel">
+      <h3 id="tutorialRecommendationTitle"></h3>
+      <p id="tutorialRecommendationText"></p>
+      <div class="tutorial-recommend-actions">
+        <button id="btnTutorialRecommendOpen" class="tutorial-rec-btn" type="button"></button>
+        <button id="btnTutorialRecommendDismiss" class="tutorial-rec-btn" type="button"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Onboarding Modal -->
   <div id="onboardingModal">
     <div id="onboardingModalPanel">
@@ -1711,7 +1868,7 @@
     <canvas id="gameCanvas" width="800" height="600"></canvas>
   </div>
 
-  <script src="src/client/i18n.js?v=1.4"></script>
+  <script src="src/client/i18n.js?v=1.5"></script>
   <script>
     I18n.loadSync();
     I18n.updateDOM();
@@ -1785,19 +1942,19 @@
   <script src="src/client/LocalNetwork.js?v=1.02"></script>
   <script src="src/client/Viewport.js?v=1.0"></script>
   <script src="src/client/VisualJuice.js?v=1.0"></script>
-  <script src="src/client/UILayout.js?v=2.12"></script>
+  <script src="src/client/UILayout.js?v=2.13"></script>
   <script src="src/client/MusicManager.js?v=1.1"></script>
   <script src="src/client/SoundEffects.js?v=2.1"></script>
   <script src="src/client/VerseSongService.js?v=1.1"></script>
   <script src="src/client/ModeManager.js?v=1.0"></script>
   <script src="src/client/TerrainThemes.js?v=1.3"></script>
   <script src="src/client/WallRects.js?v=1.3"></script>
-  <script src="src/client/Renderer.js?v=2.57"></script>
+  <script src="src/client/Renderer.js?v=2.58"></script>
   <script src="src/client/WaveRenderer.js?v=1.1"></script>
   <script src="src/client/WaveGameLauncher.js?v=1.0"></script>
   <script src="src/client/ScriptureMazeRenderer.js?v=1.1"></script>
   <script src="src/client/ScriptureMazeLauncher.js?v=1.1"></script>
-  <script src="src/client/InputHandler.js?v=2.33"></script>
+  <script src="src/client/InputHandler.js?v=2.34"></script>
     <script src="src/client/Renderer3D.js?v=2.2"></script>
     <script src="src/client/InputHandler3D.js?v=2.0"></script>
   <script type="importmap">
@@ -1812,7 +1969,7 @@
   <script src="src/client/RendererThreeJS.js?v=1.35"></script>
   <script src="src/client/Network.js?v=2.09"></script>
   <script src="src/client/ShareManager.js?v=1.1"></script>
-  <script src="src/client/ReviewMode.js?v=2.29"></script>
+  <script src="src/client/ReviewMode.js?v=2.30"></script>
   <script src="src/shared/ContentProvider.js?v=1.1"></script>
   <script src="src/shared/FileContentProvider.js?v=2.1"></script>
   <script src="src/shared/MissionClient.js?v=1.4"></script>
@@ -1824,12 +1981,12 @@
   <script src="src/client/OverlandRenderer.js?v=1.15"></script>
   <script src="src/client/TrueFalseBank.js?v=1.0"></script>
   <script src="src/client/NeedQuizMode.js?v=1.3"></script>
-  <script src="src/client/QuizManager.js?v=2.14"></script>
+  <script src="src/client/QuizManager.js?v=2.15"></script>
   <script src="src/client/VerseTestScreen.js"></script>
   <script src="src/client/VersOfTheDayManager.js?v=2.2"></script>
   <script src="src/client/SongLibraryOverlay.js?v=1.2"></script>
   <script src="src/client/AffinityHelpOverlay.js?v=1.0"></script>
-  <script src="src/client/VotdLearningMode.js?v=3.0"></script>
+  <script src="src/client/VotdLearningMode.js?v=3.1"></script>
   <script src="src/client/VotdTestMode.js?v=2.3"></script>
   <script src="src/client/VotdMenuOverlay.js?v=2.3"></script>
   <script src="src/client/SermonViewer.js?v=1.1"></script>
@@ -1999,7 +2156,7 @@
       }
     }
   </script>
-  <script src="game.js?v=3.37"></script>
+  <script src="game.js?v=3.39"></script>
   <script>
     // Register service worker for PWA offline support
     if ('serviceWorker' in navigator) {
@@ -2047,6 +2204,65 @@
       const btnNext = document.getElementById('btnNext');
       const btnStartPlaying = document.getElementById('btnStartPlaying');
 
+      const recommendationModal = document.getElementById('tutorialRecommendationModal');
+      const recommendationTitle = document.getElementById('tutorialRecommendationTitle');
+      const recommendationText = document.getElementById('tutorialRecommendationText');
+      const btnRecommendOpen = document.getElementById('btnTutorialRecommendOpen');
+      const btnRecommendDismiss = document.getElementById('btnTutorialRecommendDismiss');
+
+      function markRecommendationDismissed() {
+        try {
+          sessionStorage.setItem('tutorialRecommendationDismissed', 'true');
+        } catch (e) {
+          // sessionStorage may be unavailable in privacy modes
+        }
+      }
+
+      function hideRecommendation() {
+        if (recommendationModal) recommendationModal.classList.remove('visible');
+      }
+
+      function showRecommendation() {
+        if (!recommendationModal) return;
+        if (localStorage.getItem('hasSeenTutorial')) return;
+        try {
+          if (sessionStorage.getItem('tutorialRecommendationDismissed') === 'true') return;
+        } catch (e) {
+          // ignore storage failures and show the recommendation
+        }
+        if (typeof t === 'function') {
+          if (recommendationTitle) recommendationTitle.textContent = t('tutorial.recommendTitle');
+          if (recommendationText) recommendationText.textContent = t('tutorial.recommendText');
+          if (btnRecommendOpen) btnRecommendOpen.textContent = t('tutorial.readTutorial');
+          if (btnRecommendDismiss) btnRecommendDismiss.textContent = t('tutorial.maybeLater');
+        }
+        recommendationModal.classList.add('visible');
+      }
+
+      if (btnRecommendOpen) {
+        btnRecommendOpen.addEventListener('click', function () {
+          hideRecommendation();
+          markRecommendationDismissed();
+          open();
+        });
+      }
+
+      if (btnRecommendDismiss) {
+        btnRecommendDismiss.addEventListener('click', function () {
+          hideRecommendation();
+          markRecommendationDismissed();
+        });
+      }
+
+      if (recommendationModal) {
+        recommendationModal.addEventListener('click', function (e) {
+          if (e.target === recommendationModal) {
+            hideRecommendation();
+            markRecommendationDismissed();
+          }
+        });
+      }
+
       function showPage(index) {
         currentPage = index;
         titleEl.textContent = pages[index].title;
@@ -2065,12 +2281,14 @@
       }
 
       function open() {
+        hideRecommendation();
         currentPage = 0;
         showPage(0);
         overlay.classList.add('visible');
       }
 
       function close() {
+        hideRecommendation();
         overlay.classList.remove('visible');
         localStorage.setItem('hasSeenTutorial', 'true');
         btnInstructions.classList.remove('pulse');
@@ -2107,6 +2325,29 @@
       const captureParams = new URLSearchParams(window.location.search);
       if (captureParams.get('capture') === 'tutorial') {
         setTimeout(open, 250);
+      }
+
+      // Recommend the tutorial to players who have not read it yet. Skip
+      // direct-to-game launches (lobby rooms, learn deeplinks, ad traffic).
+      const autoStartsFromUrl = captureParams.has('room') ||
+        captureParams.has('mode') ||
+        captureParams.get('play') === '1' ||
+        captureParams.has('capture');
+      if (!autoStartsFromUrl) {
+        setTimeout(function () {
+          if (localStorage.getItem('hasSeenTutorial')) return;
+          try {
+            if (sessionStorage.getItem('tutorialRecommendationDismissed') === 'true') return;
+          } catch (e) {
+            // ignore storage failures
+          }
+          if (overlay.classList.contains('visible')) return;
+          const menuScreen = document.getElementById('menuScreen');
+          if (menuScreen && menuScreen.style.display === 'none') return;
+          const settingsContainer = document.getElementById('settingsContainer');
+          if (settingsContainer && settingsContainer.style.display === 'block') return;
+          showRecommendation();
+        }, 3600);
       }
     })();
 

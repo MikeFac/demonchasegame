@@ -35,6 +35,7 @@ async function main() {
     try {
         // Load the page
         await page.goto(BASE_URL, { waitUntil: 'networkidle', timeout: 30000 });
+        await page.evaluate(() => localStorage.setItem('hasSeenTutorial', 'true'));
         await page.waitForTimeout(2000);
 
         // Fetch the David & Goliath mission

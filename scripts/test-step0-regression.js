@@ -54,6 +54,7 @@ async function preparePage(browser, logicalWidth, label, errors) {
     localStorage.setItem('dcgame_speedTooltipShown', 'true');
     localStorage.setItem('hasSeenVerseHint', 'true');
     localStorage.setItem('lang', 'en');
+    localStorage.setItem('hasSeenTutorial', 'true');
   });
   await page.goto(`${BASE_URL}?v=step0-regression-${label}`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1800);

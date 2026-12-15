@@ -355,35 +355,162 @@
         clearRepeatTimer();
     }
 
-    function drawWrappedParagraph(text, x, startY, maxWidth, font, color, lineHeight, maxLines) {
-        if (!text) return startY;
-        const words = String(text).split(' ');
-        let line = '';
-        let y = startY;
-        let linesDrawn = 0;
+    function parseCanvasFont(font) {
+        const match = /^(bold\s+)?(\d+(?:\.\d+)?)px\s+(.+)$/.exec(String(font || ''));
+        if (!match) return { weight: '', size: 16, family: 'Arial' };
+        return { weight: match[1] || '', size: parseFloat(match[2]), family: match[3] || 'Arial' };
+    }
 
-        ctx.font = font;
-        ctx.fillStyle = color;
+    function buildCanvasFont(parsed, size) {
+        return `${parsed.weight}${size}px ${parsed.family}`;
+    }
 
-        for (let i = 0; i < words.length; i++) {
-            const testLine = line + words[i] + ' ';
-            const testWidth = ctx.measureText(testLine).width;
-            if (testWidth > maxWidth && line && (!maxLines || linesDrawn < maxLines - 1)) {
-                ctx.fillText(line.trim(), x, y);
-                y += lineHeight;
-                line = words[i] + ' ';
-                linesDrawn++;
+    function addEllipsisToFit(line, maxWidth) {
+        if (ctx.measureText(line + '…').width <= maxWidth) return line + '…';
+        const chars = Array.from(line);
+        while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > maxWidth) {
+            chars.pop();
+        }
+        return chars.join('') + '…';
+    }
+
+    function breakWordToWidth(word, maxWidth) {
+        const pieces = [];
+        const chars = Array.from(String(word));
+        let chunk = '';
+        for (let i = 0; i < chars.length; i++) {
+            const candidate = chunk + chars[i];
+            if (chunk && ctx.measureText(candidate).width > maxWidth) {
+                pieces.push(chunk);
+                chunk = chars[i];
             } else {
-                line = testLine;
+                chunk = candidate;
+            }
+        }
+        if (chunk) pieces.push(chunk);
+        return pieces;
+    }
+
+    // Wrap text using the currently selected font. Handles long words and
+    // languages without spaces by breaking words as a last resort.
+    function wrapTextLines(text, maxWidth) {
+        const content = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+        if (!content) return [];
+        const words = content.split(' ');
+        const lines = [];
+        let line = '';
+
+        const appendWord = (word) => {
+            if (!line) {
+                if (ctx.measureText(word).width <= maxWidth) {
+                    line = word;
+                    return;
+                }
+                const pieces = breakWordToWidth(word, maxWidth);
+                for (let i = 0; i < pieces.length; i++) {
+                    if (i === pieces.length - 1) line = pieces[i];
+                    else lines.push(pieces[i]);
+                }
+                return;
+            }
+            const candidate = line + ' ' + word;
+            if (ctx.measureText(candidate).width <= maxWidth) {
+                line = candidate;
+                return;
+            }
+            lines.push(line);
+            line = '';
+            appendWord(word);
+        };
+
+        words.forEach(appendWord);
+        if (line) lines.push(line);
+        return lines;
+    }
+
+    /**
+     * Draw wrapped text, shrinking the font until it fits the available space.
+     * When even the minimum size does not fit, the last drawn line gets an
+     * ellipsis instead of words overflowing off the canvas.
+     */
+    function drawFittedWrappedText(text, options) {
+        const x = options.x;
+        const startY = options.startY;
+        const maxWidth = options.maxWidth;
+        const parsed = parseCanvasFont(options.font || '20px Arial');
+        const maxFontSize = options.maxFontSize || parsed.size;
+        const minFontSize = options.minFontSize || Math.min(10, parsed.size);
+        const lineHeightRatio = options.lineHeightRatio || 1.3;
+        const maxLines = options.maxLines || null;
+        const maxBottomY = options.maxBottomY != null ? options.maxBottomY : null;
+        const color = options.color || '#fff';
+
+        let chosenSize = minFontSize;
+        let chosenLines = [];
+        let chosenLineHeight = minFontSize * lineHeightRatio;
+
+        for (let size = maxFontSize; size >= minFontSize; size--) {
+            ctx.font = buildCanvasFont(parsed, size);
+            const lines = wrapTextLines(text, maxWidth);
+            const lineHeight = size * lineHeightRatio;
+            const lastBaseline = startY + Math.max(0, lines.length - 1) * lineHeight;
+            const fitsLines = !maxLines || lines.length <= maxLines;
+            const fitsHeight = maxBottomY == null || lastBaseline <= maxBottomY;
+            if (fitsLines && fitsHeight) {
+                chosenSize = size;
+                chosenLines = lines;
+                chosenLineHeight = lineHeight;
+                break;
+            }
+            chosenSize = size;
+            chosenLines = lines;
+            chosenLineHeight = lineHeight;
+        }
+
+        let truncated = false;
+        if (maxLines && chosenLines.length > maxLines) {
+            chosenLines = chosenLines.slice(0, maxLines);
+            truncated = true;
+        }
+        if (maxBottomY != null) {
+            const allowed = Math.max(1, Math.floor((maxBottomY - startY) / chosenLineHeight) + 1);
+            if (chosenLines.length > allowed) {
+                chosenLines = chosenLines.slice(0, allowed);
+                truncated = true;
             }
         }
 
-        if (line && (!maxLines || linesDrawn < maxLines)) {
-            ctx.fillText(line.trim(), x, y);
-            y += lineHeight;
+        ctx.font = buildCanvasFont(parsed, chosenSize);
+        ctx.fillStyle = color;
+        let y = startY;
+        for (let i = 0; i < chosenLines.length; i++) {
+            let line = chosenLines[i];
+            if (i === chosenLines.length - 1 && truncated) {
+                line = addEllipsisToFit(line, maxWidth);
+            }
+            ctx.fillText(line, x, y);
+            y += chosenLineHeight;
         }
 
-        return y;
+        return { endY: y, truncated: truncated, fontSize: chosenSize };
+    }
+
+    function drawWrappedParagraph(text, x, startY, maxWidth, font, color, lineHeight, maxLines, maxBottomY) {
+        if (!text) return startY;
+        const parsed = parseCanvasFont(font);
+        const result = drawFittedWrappedText(text, {
+            x: x,
+            startY: startY,
+            maxWidth: maxWidth,
+            font: font,
+            maxFontSize: parsed.size,
+            minFontSize: Math.min(10, parsed.size),
+            lineHeightRatio: lineHeight / parsed.size,
+            maxLines: maxLines || null,
+            maxBottomY: maxBottomY != null ? maxBottomY : null,
+            color: color
+        });
+        return result.endY;
     }
 
     function getDiscipleshipPages(verseReference, verseDetails) {
@@ -455,6 +582,7 @@
         const page = pages[currentDiscipleshipPageIndex];
         let y = 96;
         const maxWidth = Viewport.width - 40;
+        const maxTextBottom = Math.max(120, Viewport.height - 190);
 
         ctx.fillStyle = '#f5c542';
         ctx.font = 'bold 16px Arial';
@@ -463,7 +591,7 @@
 
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 30px Arial';
-        y = drawWrappedParagraph(page.title || verseReference, 20, y, maxWidth, 'bold 30px Arial', '#ffffff', 34, 3) + 8;
+        y = drawWrappedParagraph(page.title || verseReference, 20, y, maxWidth, 'bold 30px Arial', '#ffffff', 34, 3, maxTextBottom) + 8;
 
         page.sections.forEach(function (section) {
             if (section.heading) {
@@ -472,7 +600,7 @@
                 ctx.fillText(section.heading, 20, y);
                 y += 26;
             }
-            y = drawWrappedParagraph(section.body, 20, y, maxWidth, section.font, section.color, section.lineHeight, section.maxLines) + 14;
+            y = drawWrappedParagraph(section.body, 20, y, maxWidth, section.font, section.color, section.lineHeight, section.maxLines, maxTextBottom) + 14;
         });
 
         return {
@@ -660,36 +788,24 @@
     }
 
     function displayReviewVerse(text) {
-        const fontSize = 28;
-        const lineHeight = fontSize * 1.3;
         const maxWidth = Viewport.width - 40;
-        
+        const studyButtonY = Math.max(120, Viewport.height - 180);
+        const maxTextBottom = studyButtonY - 10;
 
-
-        ctx.font = `${fontSize}px Arial`;
-        ctx.fillStyle = 'white';
-
-        const words = text.split(' ');
-        let line = '';
-        let y = 100;
-
-        for (let i = 0; i < words.length; i++) {
-            const testLine = line + words[i] + ' ';
-            const metrics = ctx.measureText(testLine);
-            const testWidth = metrics.width;
-
-            if (testWidth > maxWidth && i > 0) {
-
-                ctx.fillText(line, 20, y);
-                line = words[i] + ' ';
-                y += lineHeight;
-            } else {
-                line = testLine;
-            }
-        }
-        
-
-        ctx.fillText(line, 20, y);
+        // Shrink the verse text until every word fits above the bottom controls.
+        // Long verses used to run behind the Study Plan button and references
+        // and get clipped on smaller phone screens.
+        drawFittedWrappedText(text, {
+            x: 20,
+            startY: 100,
+            maxWidth: maxWidth,
+            font: '28px Arial',
+            maxFontSize: 28,
+            minFontSize: 8,
+            lineHeightRatio: 1.3,
+            maxBottomY: maxTextBottom,
+            color: 'white'
+        });
     }
 
     function drawNavigationButtons() {
@@ -1285,6 +1401,25 @@
         isAudioPlaying = false;
     }
 
+    function drawCenteredFittedText(text, centerX, baselineY, maxWidth, font, color, minFontSize) {
+        const parsed = parseCanvasFont(font);
+        const floor = Math.max(7, minFontSize || 8);
+        let size = parsed.size;
+        ctx.font = buildCanvasFont(parsed, size);
+        while (size > floor && ctx.measureText(text).width > maxWidth) {
+            size -= 1;
+            ctx.font = buildCanvasFont(parsed, size);
+        }
+        let label = text;
+        if (ctx.measureText(label).width > maxWidth) {
+            label = addEllipsisToFit(label, maxWidth);
+        }
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.fillText(label, centerX, baselineY);
+        ctx.textAlign = 'left';
+    }
+
     function drawReviewModeButtons() {
         const iconSize = 44;
         const iconY = 8;
@@ -1322,58 +1457,81 @@
         drawMusicLibraryIcon(ctx, musicX, iconY, iconSize, '#9bd2ff');
         hitRects.push({ name: 'songLibrary', x: musicX, y: iconY, w: iconSize, h: iconSize, tooltip: 'Song Library' });
 
-        // === Category button (left of center) ===
-        const catW = 90;
-        const catH = 30;
-        const catX = backX + iconSize + 12;
-        const catY = iconY + (iconSize - catH) / 2;
+        // === Category and Devotional buttons ===
+        // Fit both pills in the band between the back and music icons so they
+        // never overlap each other on narrow phone screens.
+        const pillH = 30;
+        const pillGap = 8;
+        const bandStart = backX + iconSize + 12;
+        const bandEnd = musicX - 10;
+        const bandWidth = Math.max(0, bandEnd - bandStart);
+        let catW = 90;
+        let devW = 90;
+        if (bandWidth < catW + devW + pillGap) {
+            const each = Math.max(48, Math.floor((bandWidth - pillGap) / 2));
+            catW = each;
+            devW = each;
+        }
+        const catX = bandStart;
+        const catY = iconY + (iconSize - pillH) / 2;
+        const devY = iconY + (iconSize - pillH) / 2;
+        const centeredDevX = Math.floor((Viewport.width - devW) / 2);
+        const devX = Math.min(
+            Math.max(centeredDevX, catX + catW + pillGap),
+            Math.max(catX + catW + pillGap, bandEnd - devW)
+        );
+
+        // Category button
         if (hoveredButton === 'category') {
             ctx.fillStyle = 'rgba(74, 144, 226, 0.3)';
         } else {
             ctx.fillStyle = reviewCategoryPickerOpen ? '#4a90e2' : 'rgba(74, 144, 226, 0.15)';
         }
         ctx.beginPath();
-        ctx.roundRect(catX, catY, catW, catH, 15);
+        ctx.roundRect(catX, catY, catW, pillH, 15);
         ctx.fill();
         ctx.strokeStyle = reviewCategoryPickerOpen ? '#4a90e2' : 'rgba(74, 144, 226, 0.5)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(catX, catY, catW, catH, 15);
+        ctx.roundRect(catX, catY, catW, pillH, 15);
         ctx.stroke();
 
-        ctx.font = '12px Arial';
-        ctx.fillStyle = '#fff';
-        ctx.textAlign = 'center';
         const categoryLabel = (typeof tCategory === 'function') ? tCategory(window.vQuality) : window.vQuality;
-        const displayLabel = categoryLabel.length > 10 ? categoryLabel.substring(0, 10) + '…' : categoryLabel;
-        ctx.fillText(displayLabel + ' ▾', catX + catW / 2, catY + catH / 2 + 4);
-        ctx.textAlign = 'left';
-        hitRects.push({ name: 'category', x: catX, y: catY, w: catW, h: catH, tooltip: t('ui.selectCategory') });
+        drawCenteredFittedText(
+            categoryLabel + ' ▾',
+            catX + catW / 2,
+            catY + pillH / 2 + 4,
+            Math.max(24, catW - 12),
+            '12px Arial',
+            '#fff',
+            8
+        );
+        hitRects.push({ name: 'category', x: catX, y: catY, w: catW, h: pillH, tooltip: t('ui.selectCategory') });
 
-        // === Devotional button (center) ===
-        const devW = 90;
-        const devH = 30;
-        const devX = Math.floor((Viewport.width - devW) / 2);
-        const devY = iconY + (iconSize - devH) / 2;
+        // Devotional button
         if (hoveredButton === 'devotional') {
             ctx.fillStyle = 'rgba(232, 212, 77, 0.25)';
         } else {
             ctx.fillStyle = 'rgba(232, 212, 77, 0.1)';
         }
         ctx.beginPath();
-        ctx.roundRect(devX, devY, devW, devH, 15);
+        ctx.roundRect(devX, devY, devW, pillH, 15);
         ctx.fill();
         ctx.strokeStyle = '#e8d44d';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(devX, devY, devW, devH, 15);
+        ctx.roundRect(devX, devY, devW, pillH, 15);
         ctx.stroke();
-        ctx.font = 'bold 11px Arial';
-        ctx.fillStyle = '#e8d44d';
-        ctx.textAlign = 'center';
-        ctx.fillText('Devotional', devX + devW / 2, devY + devH / 2 + 4);
-        ctx.textAlign = 'left';
-        hitRects.push({ name: 'devotional', x: devX, y: devY, w: devW, h: devH, tooltip: 'Devotional' });
+        drawCenteredFittedText(
+            'Devotional',
+            devX + devW / 2,
+            devY + pillH / 2 + 4,
+            Math.max(24, devW - 10),
+            'bold 11px Arial',
+            '#e8d44d',
+            8
+        );
+        hitRects.push({ name: 'devotional', x: devX, y: devY, w: devW, h: pillH, tooltip: 'Devotional' });
 
         // === Study plan button (lower-center, below the verse body) ===
         const studyW = 118;

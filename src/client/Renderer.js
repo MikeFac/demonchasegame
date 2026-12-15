@@ -825,8 +825,9 @@ class Renderer {
 
     _drawSpeedOnboardingTooltip(ctrlX, ctrlY, ctrlW, ctrlH) {
         const pulse = 0.55 + 0.45 * Math.sin(Date.now() / 220);
-        const boxW = Math.min(170, Viewport.width - 12);
-        const boxH = 50;
+        const compact = Viewport.width < 420;
+        const boxW = Math.min(compact ? 140 : 170, Viewport.width - 12);
+        const boxH = compact ? 40 : 50;
         const boxX = Math.max(6, Math.min(
             ctrlX + ctrlW / 2 - boxW / 2,
             Viewport.width - boxW - 6
@@ -850,12 +851,12 @@ class Renderer {
         this.ctx.strokeRect(boxX, boxY, boxW, boxH);
 
         this.ctx.fillStyle = '#ffd666';
-        this.ctx.font = 'bold 13px Arial';
+        this.ctx.font = compact ? 'bold 11px Arial' : 'bold 13px Arial';
         this.ctx.textAlign = 'center';
-        this.ctx.fillText(t('hud.adjustSpeed', 'Adjust Speed'), boxX + boxW / 2, boxY + 18);
+        this.ctx.fillText(t('hud.adjustSpeed', 'Adjust Speed'), boxX + boxW / 2, boxY + (compact ? 15 : 18));
         this.ctx.fillStyle = '#d6deff';
-        this.ctx.font = '12px Arial';
-        this.ctx.fillText('\u25c0 slower    faster \u25b6', boxX + boxW / 2, boxY + 36);
+        this.ctx.font = compact ? '10px Arial' : '12px Arial';
+        this.ctx.fillText('\u25c0 slower    faster \u25b6', boxX + boxW / 2, boxY + (compact ? 30 : 36));
         this.ctx.textAlign = 'left';
         this.ctx.restore();
     }
@@ -1159,11 +1160,37 @@ class Renderer {
     drawOnboardingGuide(uiState, player, camera) {
         const guide = uiState && uiState.onboardingGuide;
         if (!guide) return;
+        // The first-run speed prompt already owns the onboarding focus.
+        if (uiState.speedPromptVisible) return;
 
-        const layout = this.ONBOARDING_GUIDE_LAYOUT;
+        const baseLayout = this.ONBOARDING_GUIDE_LAYOUT;
+        const compact = Viewport.width < 420 || Viewport.height < 560;
+        const layout = compact ? Object.assign({}, baseLayout, {
+            bodyLineHeight: 15,
+            bodyMaxLines: 3,
+            boxPaddingX: 10,
+            defaultHeight: 44,
+            hudBox: { x: 12, yOffset: baseLayout.hudBox.yOffset, width: Math.min(180, Viewport.width - 24), height: 46 },
+            moveBox: {
+                x: Math.max(12, (Viewport.width - Math.min(200, Viewport.width - 24)) / 2),
+                yOffset: baseLayout.moveBox.yOffset,
+                width: Math.min(200, Viewport.width - 24),
+                height: 46
+            },
+            answersBox: {
+                x: 12,
+                widthInset: 24,
+                minTopOffset: baseLayout.answersBox.minTopOffset,
+                safeBottomOffset: baseLayout.answersBox.safeBottomOffset,
+                targetGap: 10
+            },
+            learnBox: { x: 12, yOffset: baseLayout.learnBox.yOffset, widthInset: 24, height: 46 },
+            titleY: 18,
+            bodyStartY: 34
+        }) : baseLayout;
         const pulse = 0.55 + 0.45 * Math.sin(Date.now() / 220);
-        const titleFont = 'bold 18px Arial';
-        const bodyFont = '14px Arial';
+        const titleFont = compact ? 'bold 15px Arial' : 'bold 18px Arial';
+        const bodyFont = compact ? '11px Arial' : '14px Arial';
         let targetRect = null;
         let box = null;
         let arrowFrom = null;
@@ -1184,7 +1211,7 @@ class Renderer {
                 width: layout.hudBox.width,
                 height: layout.hudBox.height
             };
-            arrowFrom = { x: box.x + 104, y: box.y - 2 };
+            arrowFrom = { x: box.x + Math.min(104, box.width * 0.6), y: box.y - 2 };
             arrowTo = { x: targetRect.x + targetRect.width, y: targetRect.y + targetRect.height / 2 };
         } else if (guide.target === 'move') {
             box = {
@@ -1198,7 +1225,7 @@ class Renderer {
                     x: guide.worldX - camera.x,
                     y: guide.worldY - camera.y
                 };
-                arrowFrom = { x: box.x + 164, y: box.y + 4 };
+                arrowFrom = { x: box.x + Math.min(164, box.width * 0.7), y: box.y + 4 };
                 arrowTo = { x: worldMarker.x, y: worldMarker.y - 10 };
             }
         } else if (guide.target === 'answers') {
@@ -1235,8 +1262,10 @@ class Renderer {
         this.ctx.restore();
 
         if (guide.target === 'answers') {
-            const maxBottom = targetRect.y - layout.answersBox.targetGap;
+            // Keep the guide above the verse/question text so it never covers it.
+            const maxBottom = Math.min(targetRect.y - layout.answersBox.targetGap, Viewport.height - 126);
             box.y = Math.min(box.y, maxBottom - box.height);
+            box.y = Math.max(this.QUALITY_LINE_HEIGHT + 4, box.y);
         }
 
         if (arrowFrom && guide.target === 'answers') {
@@ -2221,14 +2250,23 @@ class Renderer {
         const ctx = this.ctx;
         const cw = Viewport.width;
         const ch = Viewport.height;
+        const compact = cw < 420 || ch < 520;
 
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-        ctx.fillRect(0, 0, cw, ch);
+        if (compact) {
+            // Keep the quiz area at the bottom readable while the prompt is up.
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+            ctx.fillRect(0, 0, cw, Math.max(0, ch - 140));
+        } else {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRect(0, 0, cw, ch);
+        }
 
-        const modalW = Math.min(310, cw - 30);
-        const modalH = 150;
+        const modalW = Math.min(compact ? 250 : 310, cw - 30);
+        const modalH = compact ? 104 : 150;
         const modalX = (cw - modalW) / 2;
-        const modalY = (ch - modalH) / 2;
+        const modalY = compact
+            ? Math.max(76, Math.min(ch - modalH - 12, (ch - modalH) / 2 - 70))
+            : (ch - modalH) / 2;
 
         ctx.fillStyle = 'rgba(12, 16, 26, 0.97)';
         ctx.fillRect(modalX, modalY, modalW, modalH);
@@ -2238,29 +2276,32 @@ class Renderer {
 
         ctx.textAlign = 'center';
         ctx.fillStyle = '#ffd666';
-        ctx.font = 'bold 20px Arial';
-        ctx.fillText(t('hud.gameSpeed', 'Game Speed'), modalX + modalW / 2, modalY + 34);
+        ctx.font = compact ? 'bold 16px Arial' : 'bold 20px Arial';
+        ctx.fillText(t('hud.gameSpeed', 'Game Speed'), modalX + modalW / 2, modalY + (compact ? 26 : 34));
 
         ctx.fillStyle = '#d6deff';
-        ctx.font = '14px Arial';
-        ctx.fillText(t('hud.tooFastOrSlow', 'Too fast or too slow?'), modalX + modalW / 2, modalY + 60);
-        ctx.fillText(t('hud.useArrowsToAdjust', 'Use \u25c0 \u25b6 in the top bar to adjust.'), modalX + modalW / 2, modalY + 82);
-        ctx.fillStyle = '#888';
-        ctx.font = '12px Arial';
-        ctx.fillText(t('hud.speedKeys', 'Keys: 1 (0.25x)  2 (slow)  3 (normal)  4 (fast)'), modalX + modalW / 2, modalY + 104);
+        ctx.font = compact ? '12px Arial' : '14px Arial';
+        ctx.fillText(t('hud.tooFastOrSlow', 'Too fast or too slow?'), modalX + modalW / 2, modalY + (compact ? 46 : 60));
+        ctx.fillText(t('hud.useArrowsToAdjust', 'Use \u25c0 \u25b6 in the top bar to adjust.'), modalX + modalW / 2, modalY + (compact ? 63 : 82));
 
-        const btnW = 100;
-        const btnH = 28;
+        if (!compact) {
+            ctx.fillStyle = '#888';
+            ctx.font = '12px Arial';
+            ctx.fillText(t('hud.speedKeys', 'Keys: 1 (0.25x)  2 (slow)  3 (normal)  4 (fast)'), modalX + modalW / 2, modalY + 104);
+        }
+
+        const btnW = compact ? 88 : 100;
+        const btnH = compact ? 24 : 28;
         const btnX = (cw - btnW) / 2;
-        const btnY = modalY + modalH - 38;
+        const btnY = modalY + modalH - (compact ? 30 : 38);
         ctx.fillStyle = '#2f7d45';
         ctx.fillRect(btnX, btnY, btnW, btnH);
         ctx.strokeStyle = '#b7efc5';
         ctx.lineWidth = 1;
         ctx.strokeRect(btnX, btnY, btnW, btnH);
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 14px Arial';
-        ctx.fillText(t('hud.gotIt', 'Got it!'), modalX + modalW / 2, btnY + 19);
+        ctx.font = compact ? 'bold 12px Arial' : 'bold 14px Arial';
+        ctx.fillText(t('hud.gotIt', 'Got it!'), modalX + modalW / 2, btnY + (compact ? 16 : 19));
         ctx.textAlign = 'left';
     }
 
@@ -3221,7 +3262,8 @@ class Renderer {
         const innerX = panelX + 10;
         const innerW = panelW - 20;
         const buttonY = UILayout.getQuizButtonY(H);
-        const panelBottom = buttonY - 8;
+        const optionLayout = UILayout.getQuizOptionLayout(ctx, quiz, W, H);
+        const panelBottom = optionLayout ? optionLayout.labelTop - 6 : buttonY - 8;
         const topLimit = (UILayout.playableTop || 69) + 6;
 
         ctx.save();
@@ -3409,42 +3451,55 @@ class Renderer {
         const leftPadding = 14;
         const rightPadding = 7;
         const maxWidth = Viewport.width - leftPadding - rightPadding;
-        const maxLines = 5;
-        const lineHeight = 22;
+        const startY = Viewport.height - 118;
+        const usesStandardOptions = !!(quiz &&
+            quiz.mode !== 'need_comparison' &&
+            !this._isDiscipleshipGridQuiz(quiz));
+        const optionLayout = usesStandardOptions
+            ? UILayout.getQuizOptionLayout(this.ctx, quiz, Viewport.width, Viewport.height)
+            : null;
+        const bottomLimit = optionLayout && optionLayout.labelTop != null
+            ? optionLayout.labelTop - 6
+            : Viewport.height - 34;
 
-        this.ctx.font = 'bold 16px Arial';
+        // Shrink the verse text so it and its reference stay above the question
+        // label and answer buttons on narrow screens.
+        const minFontSize = 10;
+        let chosenFontSize = 16;
+        let chosenLineHeight = 22;
+        let chosenLines = [];
 
-        let lines = [];
-        let words = effectiveVerseText.split(' ');
-        let currentLine = '';
+        for (let size = 16; size >= minFontSize; size--) {
+            const lineHeight = Math.round(size * 1.35);
+            this.ctx.font = `bold ${size}px Arial`;
+            const wrapped = this.wrapText(effectiveVerseText, maxWidth);
+            chosenFontSize = size;
+            chosenLineHeight = lineHeight;
+            chosenLines = wrapped;
+            if (startY + wrapped.length * lineHeight <= bottomLimit) break;
+        }
 
-        for (let i = 0; i < words.length; i++) {
-            const testLine = currentLine ? currentLine + ' ' + words[i] : words[i];
-            const metrics = this.ctx.measureText(testLine);
+        const maxAllowedLines = Math.max(1, Math.floor((bottomLimit - startY) / chosenLineHeight));
+        let truncated = false;
+        if (chosenLines.length > maxAllowedLines) {
+            chosenLines = chosenLines.slice(0, maxAllowedLines);
+            truncated = true;
+        }
 
-            if (metrics.width > maxWidth && currentLine.length > 0) {
-                lines.push(currentLine);
-                currentLine = words[i];
-            } else {
-                currentLine = testLine;
+        this.ctx.font = `bold ${chosenFontSize}px Arial`;
+        this.ctx.fillStyle = '#ffffff';
+        for (let i = 0; i < chosenLines.length; i++) {
+            let line = chosenLines[i];
+            if (truncated && i === chosenLines.length - 1) {
+                line = this._addEllipsisToFit(line, maxWidth);
             }
+            this.ctx.fillText(line, leftPadding, startY + i * chosenLineHeight);
         }
 
-        if (currentLine.length > 0) {
-            lines.push(currentLine);
-        }
-
-        lines = lines.slice(0, maxLines);
-
-        for (let i = 0; i < lines.length; i++) {
-            const y = Viewport.height - 118 + i * lineHeight;
-            this.ctx.fillStyle = '#ffffff';
-            this.ctx.fillText(lines[i], leftPadding, y);
-        }
-
+        const referenceY = startY + chosenLines.length * chosenLineHeight;
         this.ctx.fillStyle = '#cccccc';
         this.ctx.font = '14px Arial';
-        this.ctx.fillText(effectiveReference, leftPadding, Viewport.height - 118 + lines.length * lineHeight);
+        this.ctx.fillText(effectiveReference, leftPadding, Math.min(referenceY, Viewport.height - 28));
 
         if (quiz) {
             this.displayQuizOptions(quiz);
@@ -3534,25 +3589,53 @@ class Renderer {
     }
 
     wrapText(text, maxWidth) {
-        const words = text.split(' ');
+        const content = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+        if (!content) return [];
+        const words = content.split(' ');
         const lines = [];
         let currentLine = '';
 
-        for (let i = 0; i < words.length; i++) {
-            const testLine = currentLine ? currentLine + ' ' + words[i] : words[i];
-            const metrics = this.ctx.measureText(testLine);
-            
-            if (metrics.width > maxWidth && currentLine) {
-                lines.push(currentLine);
-                currentLine = words[i];
-            } else {
-                currentLine = testLine;
+        const appendWord = (word) => {
+            if (!currentLine) {
+                if (this.ctx.measureText(word).width <= maxWidth) {
+                    currentLine = word;
+                    return;
+                }
+                let chunk = '';
+                Array.from(word).forEach((ch) => {
+                    const candidate = chunk + ch;
+                    if (chunk && this.ctx.measureText(candidate).width > maxWidth) {
+                        lines.push(chunk);
+                        chunk = ch;
+                    } else {
+                        chunk = candidate;
+                    }
+                });
+                currentLine = chunk;
+                return;
             }
-        }
-        if (currentLine) {
+            const testLine = currentLine + ' ' + word;
+            if (this.ctx.measureText(testLine).width <= maxWidth) {
+                currentLine = testLine;
+                return;
+            }
             lines.push(currentLine);
-        }
+            currentLine = '';
+            appendWord(word);
+        };
+
+        words.forEach(appendWord);
+        if (currentLine) lines.push(currentLine);
         return lines;
+    }
+
+    _addEllipsisToFit(line, maxWidth) {
+        if (this.ctx.measureText(line + '…').width <= maxWidth) return line + '…';
+        const chars = Array.from(String(line));
+        while (chars.length > 1 && this.ctx.measureText(chars.join('') + '…').width > maxWidth) {
+            chars.pop();
+        }
+        return chars.join('') + '…';
     }
 
     _isDiscipleshipGridQuiz(quiz) {
@@ -3684,77 +3767,33 @@ class Renderer {
             return;
         }
 
-        const qo = UILayout.quizOptions;
-        const buttonHeight = qo.height;
-        const buttonSpacing = qo.spacing;
-        const optionStartX = qo.startX;
-        const rightPadding = qo.rightPadding || 7;
-        const buttonY = UILayout.getQuizButtonY(Viewport.height);
-        const optionCount = quiz.options.length;
-
-        let buttonWidth;
-        if (optionCount === 2) {
-            buttonWidth = 70;
-        } else if (optionCount === 4) {
-            buttonWidth = 65;
-        } else {
-            buttonWidth = qo.width;
-        }
-
-        const totalButtonWidth = optionCount * buttonWidth + (optionCount - 1) * buttonSpacing;
-        const maxLabelWidth = Viewport.width - optionStartX - rightPadding - totalButtonWidth - 14;
+        const layout = UILayout.getQuizOptionLayout(this.ctx, quiz, Viewport.width, Viewport.height);
+        if (!layout) return;
 
         this.ctx.fillStyle = '#ffffff';
-        this.ctx.font = 'bold 16px Arial';
+        this.ctx.font = layout.labelFont;
+        this.ctx.textAlign = 'left';
+        layout.labelLines.forEach((line, index) => {
+            this.ctx.fillText(line, layout.labelX, layout.labelY + index * layout.labelLineHeight);
+        });
 
-        const labelText = quiz.questionLabel;
-        const labelTextWidth = this.ctx.measureText(labelText).width;
-
-        let line1 = '';
-        let line2 = '';
-        let labelWidth = labelTextWidth;
-
-        if (labelTextWidth > maxLabelWidth) {
-            const words = labelText.split(' ');
-            let currentLine = '';
-
-            for (let i = 0; i < words.length; i++) {
-                const testLine = currentLine ? currentLine + ' ' + words[i] : words[i];
-                const testWidth = this.ctx.measureText(testLine).width;
-
-                if (testWidth > maxLabelWidth && currentLine.length > 0) {
-                    line1 = currentLine;
-                    currentLine = words[i];
-                } else {
-                    currentLine = testLine;
-                }
-            }
-
-            line2 = currentLine;
-            labelWidth = Math.max(
-                this.ctx.measureText(line1).width,
-                this.ctx.measureText(line2).width
-            );
-
-            this.ctx.fillText(line1, optionStartX, buttonY + 2);
-            this.ctx.fillText(line2, optionStartX, buttonY + 18);
-        } else {
-            this.ctx.fillText(labelText, optionStartX, buttonY + 10);
-            labelWidth = labelTextWidth;
-        }
-
-        for (let i = 0; i < optionCount; i++) {
-            const buttonX = optionStartX + labelWidth + 14 + i * (buttonWidth + buttonSpacing);
-
+        layout.buttons.forEach((button) => {
             this.ctx.fillStyle = 'lightgray';
-            this.ctx.fillRect(buttonX, buttonY, buttonWidth, buttonHeight);
+            this.ctx.fillRect(button.x, button.y, button.width, button.height);
 
             this.ctx.fillStyle = '#333';
-            this.ctx.font = '12px Arial';
-            const optText = quiz.options[i].text;
-            const optTextWidth = this.ctx.measureText(optText).width;
-            this.ctx.fillText(optText, buttonX + (buttonWidth - optTextWidth) / 2, buttonY + 14);
-        }
+            this.ctx.font = `${button.fontSize}px Arial`;
+            this.ctx.textAlign = 'center';
+            this.ctx.textBaseline = 'middle';
+            const totalHeight = button.lines.length * button.lineHeight;
+            const startY = button.y + (button.height - totalHeight) / 2 + button.lineHeight / 2;
+            button.lines.forEach((line, lineIndex) => {
+                this.ctx.fillText(line, button.x + button.width / 2, startY + lineIndex * button.lineHeight);
+            });
+        });
+
+        this.ctx.textAlign = 'left';
+        this.ctx.textBaseline = 'alphabetic';
     }
 
     drawDamageNumbers(damageNumbers, camera) {
@@ -4102,16 +4141,17 @@ class Renderer {
         const preferredY = player.y - camera.y - (player.height || 48) - 92;
         const screenY = Math.max(82, preferredY);
         const ctx = this.ctx;
-        const line1Font = 'bold 28px Arial';
-        const line2Font = 'bold 28px Arial';
+        const compact = Viewport.width < 420;
+        const line1Font = compact ? 'bold 18px Arial' : 'bold 28px Arial';
+        const line2Font = compact ? 'bold 18px Arial' : 'bold 28px Arial';
 
         ctx.save();
         ctx.font = line1Font;
         const line1Width = ctx.measureText(line1).width;
         ctx.font = line2Font;
         const line2Width = ctx.measureText(line2).width;
-        const boxWidth = Math.max(line1Width, line2Width) + 44;
-        const boxHeight = 78;
+        const boxWidth = Math.max(line1Width, line2Width) + (compact ? 28 : 44);
+        const boxHeight = compact ? 54 : 78;
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -4125,10 +4165,10 @@ class Renderer {
 
         ctx.font = line1Font;
         ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-        ctx.fillText(line1, screenX, screenY - 16);
+        ctx.fillText(line1, screenX, screenY - (compact ? 10 : 16));
         ctx.font = line2Font;
         ctx.fillStyle = `rgba(255, 209, 102, ${alpha})`;
-        ctx.fillText(line2, screenX, screenY + 16);
+        ctx.fillText(line2, screenX, screenY + (compact ? 10 : 16));
         ctx.restore();
     }
 

@@ -93,6 +93,7 @@ async function main() {
 
   try {
     await page.goto(BASE_URL, { waitUntil: 'networkidle', timeout: 30000 });
+    await page.evaluate(() => localStorage.setItem('hasSeenTutorial', 'true'));
     await page.waitForSelector('#gameCanvas', { timeout: 10000, state: 'attached' });
     await page.waitForTimeout(1200);
 

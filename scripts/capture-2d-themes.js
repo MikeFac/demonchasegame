@@ -56,6 +56,7 @@ async function main() {
         try {
             localStorage.setItem('dcgame_speedTooltipShown', 'true');
             localStorage.setItem('dcgame_speedPromptShown', 'true');
+            localStorage.setItem('hasSeenTutorial', 'true');
         } catch (e) { /* ignore */ }
     });
 

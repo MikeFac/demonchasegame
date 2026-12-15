@@ -1224,7 +1224,7 @@
                     if (onPassed) onPassed();
                 }, 1400);
             } else {
-                setAnswerResultTimeout(4500);
+                setAnswerResultTimeout(9000);
             }
 
             if (typeof window.MusicManager !== 'undefined' && window.MusicManager.recordVerseLearned) {
@@ -1246,7 +1246,7 @@
                     retryMissionFinalFocusTest();
                 }, 3200);
             } else {
-                setAnswerResultTimeout(6000);
+                setAnswerResultTimeout(12000);
             }
 
             if (!incorrectAnswerReferences.includes(currentReference)) {
@@ -1335,12 +1335,12 @@
                 if (typeof window.onQuizCorrectAnswer === 'function') {
                     window.onQuizCorrectAnswer('need_comparison', currentQuiz.verseReference);
                 }
-                setAnswerResultTimeout(4500);
+                setAnswerResultTimeout(9000);
             } else {
                 if (typeof window.onQuizWrongAnswer === 'function') {
                     window.onQuizWrongAnswer('need_comparison', currentQuiz.verseReference);
                 }
-                setAnswerResultTimeout(6000);
+                setAnswerResultTimeout(12000);
             }
             return;
         }
@@ -1411,7 +1411,7 @@
 
             const correctVerse = organizedVerses[vQuality] && organizedVerses[vQuality][currentVerseIndex];
             answerFullVerse = currentQuiz.answerRevealText || (correctVerse ? correctVerse.Text : '');
-            setAnswerResultTimeout(currentQuiz.bankQuestion ? 9000 : 4500);
+            setAnswerResultTimeout(currentQuiz.bankQuestion ? 18000 : 9000);
 
             // Track verse learning via music (if available)
             if (typeof window.MusicManager !== 'undefined' && window.MusicManager.recordVerseLearned) {
@@ -1427,7 +1427,7 @@
             qualityIndex[activeQuality] = (qualityIndex[activeQuality] + 1) % currentQualityEntries.length;
             const wrongVerse = currentQualityEntries[currentVerseIndex];
             answerFullVerse = currentQuiz.answerRevealText || (wrongVerse ? wrongVerse.Text : '');
-            setAnswerResultTimeout(currentQuiz.bankQuestion ? 9000 : 4500);
+            setAnswerResultTimeout(currentQuiz.bankQuestion ? 18000 : 9000);
 
             if (!incorrectAnswerReferences.includes(currentReference)) {
                 incorrectAnswerReferences.push(currentReference);

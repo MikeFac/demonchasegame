@@ -19,6 +19,61 @@ const UILayout = (function () {
         return canvasWidth / BASE_CANVAS_WIDTH;
     }
 
+    function wrapTextWithContext(ctx, text, maxWidth) {
+        const content = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+        if (!content) return [];
+        const words = content.split(' ');
+        const lines = [];
+        let line = '';
+
+        const appendWord = (word) => {
+            if (!line) {
+                if (ctx.measureText(word).width <= maxWidth) {
+                    line = word;
+                    return;
+                }
+                const pieces = [];
+                let chunk = '';
+                Array.from(word).forEach(function (ch) {
+                    const candidate = chunk + ch;
+                    if (chunk && ctx.measureText(candidate).width > maxWidth) {
+                        pieces.push(chunk);
+                        chunk = ch;
+                    } else {
+                        chunk = candidate;
+                    }
+                });
+                if (chunk) pieces.push(chunk);
+                pieces.forEach(function (piece, index) {
+                    if (index === pieces.length - 1) line = piece;
+                    else lines.push(piece);
+                });
+                return;
+            }
+            const candidate = line + ' ' + word;
+            if (ctx.measureText(candidate).width <= maxWidth) {
+                line = candidate;
+                return;
+            }
+            lines.push(line);
+            line = '';
+            appendWord(word);
+        };
+
+        words.forEach(appendWord);
+        if (line) lines.push(line);
+        return lines;
+    }
+
+    function addEllipsisToWidth(ctx, line, maxWidth) {
+        if (ctx.measureText(line + '…').width <= maxWidth) return line + '…';
+        const chars = Array.from(line);
+        while (chars.length > 1 && ctx.measureText(chars.join('') + '…').width > maxWidth) {
+            chars.pop();
+        }
+        return chars.join('') + '…';
+    }
+
     return {
         // Base constants (from Constants.js, re-exported for convenience)
         QUALITY_LINE_HEIGHT,
@@ -197,6 +252,129 @@ const UILayout = (function () {
 
         getQuizButtonY(canvasHeight) {
             return canvasHeight - this.quizOptions.bottomOffset;
+        },
+
+        /**
+         * Responsive layout shared by Renderer and InputHandler for the
+         * standard quiz answer row. The question label sits above the answer
+         * buttons, and the buttons share the full canvas width so they never
+         * run off the right edge on narrow phones.
+         */
+        getQuizOptionLayout(ctx, quiz, canvasWidth, canvasHeight) {
+            if (!ctx || !quiz || !Array.isArray(quiz.options) || quiz.options.length === 0) {
+                return null;
+            }
+            const optionCount = quiz.options.length;
+            const qo = this.quizOptions;
+            const scale = getScaleFactor(canvasWidth);
+            const compact = canvasWidth < 420;
+            const sidePadding = Math.max(8, qo.startX * scale);
+            const spacing = Math.max(4, qo.spacing * scale);
+            const buttonHeight = qo.height;
+            const buttonY = canvasHeight - qo.bottomOffset;
+
+            ctx.save();
+
+            // Question label above the button row, shrunk to fit at most two lines.
+            const baseLabelSize = compact ? 14 : 16;
+            const labelMaxWidth = Math.max(60, canvasWidth - sidePadding * 2);
+            let labelFontSize = baseLabelSize;
+            let labelLines = [];
+            for (let size = baseLabelSize; size >= 10; size--) {
+                ctx.font = `bold ${size}px Arial`;
+                const wrapped = wrapTextWithContext(ctx, quiz.questionLabel || '', labelMaxWidth);
+                labelFontSize = size;
+                labelLines = wrapped;
+                if (wrapped.length <= 2) break;
+            }
+            if (labelLines.length > 2) {
+                labelLines = labelLines.slice(0, 2);
+                ctx.font = `bold ${labelFontSize}px Arial`;
+                labelLines[1] = addEllipsisToWidth(ctx, labelLines[1], labelMaxWidth);
+            }
+            const labelFont = `bold ${labelFontSize}px Arial`;
+            const labelLineHeight = Math.max(12, Math.round(labelFontSize * 1.15));
+            const labelBottom = buttonY - 4;
+            const labelY = labelBottom - Math.max(0, labelLines.length - 1) * labelLineHeight;
+            const labelTop = labelLines.length > 0 ? labelY - labelFontSize : labelBottom;
+
+            // Equal-width option buttons across the available width.
+            let buttonWidth = (canvasWidth - sidePadding * 2 - spacing * (optionCount - 1)) / optionCount;
+            const maxButtonWidth = compact ? 110 : 120;
+            if (optionCount <= 2 && buttonWidth > maxButtonWidth) {
+                buttonWidth = maxButtonWidth;
+            }
+            buttonWidth = Math.max(28, buttonWidth);
+            const totalButtonWidth = optionCount * buttonWidth + (optionCount - 1) * spacing;
+            const startX = Math.max(sidePadding, (canvasWidth - totalButtonWidth) / 2);
+            const maxOptionTextWidth = Math.max(18, buttonWidth - 8);
+            const baseOptionFontSize = 12;
+            const buttons = [];
+
+            for (let i = 0; i < optionCount; i++) {
+                const text = quiz.options[i] && quiz.options[i].text != null
+                    ? String(quiz.options[i].text)
+                    : '';
+                let fontSize = baseOptionFontSize;
+                let lineHeight = fontSize + 1;
+                let lines = [];
+                let fits = false;
+
+                for (let size = baseOptionFontSize; size >= 8; size--) {
+                    ctx.font = `${size}px Arial`;
+                    const wrapped = wrapTextWithContext(ctx, text, maxOptionTextWidth);
+                    const lh = size + 1;
+                    fontSize = size;
+                    lineHeight = lh;
+                    lines = wrapped;
+                    if (wrapped.length * lh <= buttonHeight - 2) {
+                        fits = true;
+                        break;
+                    }
+                }
+
+                if (!fits) {
+                    const lh = 9;
+                    const maxLines = Math.max(1, Math.floor((buttonHeight - 2) / lh));
+                    ctx.font = '8px Arial';
+                    if (lines.length > maxLines) {
+                        lines = lines.slice(0, maxLines);
+                        lines[lines.length - 1] = addEllipsisToWidth(ctx, lines[lines.length - 1], maxOptionTextWidth);
+                    }
+                    fontSize = 8;
+                    lineHeight = lh;
+                }
+
+                buttons.push({
+                    x: startX + i * (buttonWidth + spacing),
+                    y: buttonY,
+                    width: buttonWidth,
+                    height: buttonHeight,
+                    fontSize: fontSize,
+                    lineHeight: lineHeight,
+                    lines: lines.length ? lines : ['']
+                });
+            }
+
+            ctx.restore();
+
+            return {
+                compact: compact,
+                buttonY: buttonY,
+                buttonHeight: buttonHeight,
+                buttonWidth: buttonWidth,
+                spacing: spacing,
+                sidePadding: sidePadding,
+                labelFont: labelFont,
+                labelFontSize: labelFontSize,
+                labelLineHeight: labelLineHeight,
+                labelLines: labelLines,
+                labelX: sidePadding,
+                labelY: labelY,
+                labelTop: labelTop,
+                labelBottom: labelBottom,
+                buttons: buttons
+            };
         },
 
         // Responsive quiz options based on canvas width

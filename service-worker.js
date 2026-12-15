@@ -1,4 +1,4 @@
-var CACHE_NAME = 'versebattles-v15';
+var CACHE_NAME = 'versebattles-v18';
 
 // HTML routes that should behave like part of the installable app.
 var APP_NAVIGATION_PATHS = {

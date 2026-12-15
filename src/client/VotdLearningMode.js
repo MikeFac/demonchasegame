@@ -413,7 +413,7 @@
         c.fillStyle = '#fff';
         c.font = 'bold 19px "Segoe UI", Arial';
         c.textAlign = 'left';
-        drawWrappedText(c, currentVerse.Text, 25, topBarHeight + 40, CANVAS_WIDTH - 50, 30);
+        drawWrappedText(c, currentVerse.Text, 25, topBarHeight + 40, CANVAS_WIDTH - 50, 30, CANVAS_HEIGHT - 130);
 
         // === BOTTOM CONTROLS ===
         const bottomY = CANVAS_HEIGHT - 110;
@@ -528,7 +528,7 @@
         c.fillStyle = '#fff';
         c.font = 'bold 17px "Segoe UI", Arial';
         c.textAlign = 'left';
-        drawWrappedText(c, cachedVerseDisplay, 20, topBarHeight + 30, CANVAS_WIDTH - 40, 27);
+        drawWrappedText(c, cachedVerseDisplay, 20, topBarHeight + 30, CANVAS_WIDTH - 40, 27, CANVAS_HEIGHT - 165);
 
         // === INSTRUCTION ===
         c.fillStyle = 'rgba(255, 255, 255, 0.5)';
@@ -634,20 +634,120 @@
         c.textAlign = 'left';
     }
 
-    function drawWrappedText(c, text, x, y, maxWidth, lineHeight) {
-        const words = text.split(' ');
-        let line = '';
-        for (let i = 0; i < words.length; i++) {
-            const testLine = line + words[i] + ' ';
-            if (c.measureText(testLine).width > maxWidth && i > 0) {
-                c.fillText(line, x, y);
-                line = words[i] + ' ';
-                y += lineHeight;
+    function parseCanvasFont(font) {
+        const match = /^(bold\s+)?(\d+(?:\.\d+)?)px\s+(.+)$/.exec(String(font || ''));
+        if (!match) return { weight: '', size: 16, family: 'Arial' };
+        return { weight: match[1] || '', size: parseFloat(match[2]), family: match[3] || 'Arial' };
+    }
+
+    function buildCanvasFont(parsed, size) {
+        return `${parsed.weight}${size}px ${parsed.family}`;
+    }
+
+    function addEllipsisToFit(c, line, maxWidth) {
+        if (c.measureText(line + '…').width <= maxWidth) return line + '…';
+        const chars = Array.from(line);
+        while (chars.length > 1 && c.measureText(chars.join('') + '…').width > maxWidth) {
+            chars.pop();
+        }
+        return chars.join('') + '…';
+    }
+
+    function breakWordToWidth(c, word, maxWidth) {
+        const pieces = [];
+        const chars = Array.from(String(word));
+        let chunk = '';
+        for (let i = 0; i < chars.length; i++) {
+            const candidate = chunk + chars[i];
+            if (chunk && c.measureText(candidate).width > maxWidth) {
+                pieces.push(chunk);
+                chunk = chars[i];
             } else {
-                line = testLine;
+                chunk = candidate;
             }
         }
-        if (line.length > 0) c.fillText(line, x, y);
+        if (chunk) pieces.push(chunk);
+        return pieces;
+    }
+
+    function wrapTextLines(c, text, maxWidth) {
+        const content = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+        if (!content) return [];
+        const words = content.split(' ');
+        const lines = [];
+        let line = '';
+
+        const appendWord = (word) => {
+            if (!line) {
+                if (c.measureText(word).width <= maxWidth) {
+                    line = word;
+                    return;
+                }
+                const pieces = breakWordToWidth(c, word, maxWidth);
+                for (let i = 0; i < pieces.length; i++) {
+                    if (i === pieces.length - 1) line = pieces[i];
+                    else lines.push(pieces[i]);
+                }
+                return;
+            }
+            const candidate = line + ' ' + word;
+            if (c.measureText(candidate).width <= maxWidth) {
+                line = candidate;
+                return;
+            }
+            lines.push(line);
+            line = '';
+            appendWord(word);
+        };
+
+        words.forEach(appendWord);
+        if (line) lines.push(line);
+        return lines;
+    }
+
+    function drawWrappedText(c, text, x, y, maxWidth, lineHeight, maxBottomY) {
+        const parsed = parseCanvasFont(c.font);
+        const baseSize = parsed.size || 16;
+        const lineHeightRatio = Math.max(1.1, lineHeight / baseSize);
+        const minSize = Math.min(8, baseSize);
+        let chosenSize = baseSize;
+        let renderedLines = null;
+        let chosenLineHeight = lineHeight;
+
+        if (maxBottomY != null) {
+            for (let size = baseSize; size >= minSize; size--) {
+                c.font = buildCanvasFont(parsed, size);
+                const lines = wrapTextLines(c, text, maxWidth);
+                const lh = size * lineHeightRatio;
+                const lastBaseline = y + Math.max(0, lines.length - 1) * lh;
+                chosenSize = size;
+                renderedLines = lines;
+                chosenLineHeight = lh;
+                if (lastBaseline <= maxBottomY) break;
+            }
+        }
+
+        c.font = buildCanvasFont(parsed, chosenSize);
+        if (!renderedLines) renderedLines = wrapTextLines(c, text, maxWidth);
+
+        let truncated = false;
+        if (maxBottomY != null) {
+            const allowedLines = Math.max(1, Math.floor((maxBottomY - y) / chosenLineHeight) + 1);
+            if (renderedLines.length > allowedLines) {
+                renderedLines = renderedLines.slice(0, allowedLines);
+                truncated = true;
+            }
+        }
+
+        let drawY = y;
+        for (let i = 0; i < renderedLines.length; i++) {
+            let line = renderedLines[i];
+            if (i === renderedLines.length - 1 && truncated) {
+                line = addEllipsisToFit(c, line, maxWidth);
+            }
+            c.fillText(line, x, drawY);
+            drawY += chosenLineHeight;
+        }
     }
 
     function openDevotional() {

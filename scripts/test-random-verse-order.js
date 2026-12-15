@@ -21,6 +21,7 @@ async function main() {
 
   try {
     await page.goto('http://127.0.0.1:3500/', { waitUntil: 'networkidle', timeout: 30000 });
+    await page.evaluate(() => localStorage.setItem('hasSeenTutorial', 'true'));
     await page.waitForTimeout(3500);
     await page.click('#btnSettings');
     await page.waitForSelector('#randomizeVerseOrderToggle:visible');

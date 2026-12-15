@@ -38,6 +38,7 @@ async function main() {
   });
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+  await page.evaluate(() => localStorage.setItem('hasSeenTutorial', 'true'));
   await page.waitForTimeout(3500);
 
   await page.evaluate(() => {

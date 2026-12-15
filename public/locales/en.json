@@ -317,6 +317,10 @@
     "back": "Back",
     "close": "Close",
     "startPlaying": "Start Playing",
+    "recommendTitle": "Read the Tutorial First",
+    "recommendText": "Aspects of this game need you to read the tutorial to succeed. Also go to Learn Mode if you are not on Fun Mode.",
+    "readTutorial": "Read Tutorial",
+    "maybeLater": "Maybe Later",
     "pages": [
       {
         "title": "Welcome",

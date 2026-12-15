@@ -14,7 +14,7 @@ const I18n = (function () {
     let _strings = {};
     let _loaded = false;
     let _lang = 'en';
-    const LOCALE_CACHE_VERSION = '3.0';
+    const LOCALE_CACHE_VERSION = '3.1';
 
     const _defaultLanguageCapabilities = {
         scriptType: 'alphabetic',
@@ -177,6 +177,16 @@ const I18n = (function () {
             next: "Next",
             done: "Done",
             questionLabel: "Question {0} of {1}"
+        },
+        tutorial: {
+            next: "Next",
+            back: "Back",
+            close: "Close",
+            startPlaying: "Start Playing",
+            recommendTitle: "Read the Tutorial First",
+            recommendText: "Aspects of this game need you to read the tutorial to succeed. Also go to Learn Mode if you are not on Fun Mode.",
+            readTutorial: "Read Tutorial",
+            maybeLater: "Maybe Later"
         },
         onboarding: {
             demonAttackingTitle: "A demon is attacking!",

@@ -30,6 +30,7 @@ async function runScenario(browser, viewport, lang) {
   });
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+  await page.evaluate(() => localStorage.setItem('hasSeenTutorial', 'true'));
   await page.waitForTimeout(1200);
 
   await page.click('#btnSettings');

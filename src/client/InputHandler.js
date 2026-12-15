@@ -530,72 +530,22 @@ class InputHandler {
                     }
                 }
             } else {
-                const qo = UILayout.quizOptions;
-                const optionStartX = qo.startX;
-                const buttonHeight = qo.height;
-                const buttonSpacing = qo.spacing;
-                const buttonY = UILayout.getQuizButtonY(Viewport.height);
-
-                const optionCount = currentQuiz.options.length;
-
-                // Button sizing: true/false=70px, missing word=65px, others=49px (must match Renderer)
-                let buttonWidth;
-                if (optionCount === 2) {
-                    buttonWidth = 70;  // True/false
-                } else if (optionCount === 4) {
-                    buttonWidth = 65;  // Missing word
-                } else {
-                    buttonWidth = qo.width;  // Default
-                }
-
-                ctx.font = 'bold 16px Arial'; // Must match Renderer.displayQuizOptions font for label
-                const labelText = currentQuiz.questionLabel || '';
-                const labelTextWidth = ctx.measureText(labelText).width;
-                const maxLabelWidth = Viewport.width - optionStartX - (qo.rightPadding || 7) - (optionCount * buttonWidth + (optionCount - 1) * buttonSpacing) - 14;
-
-
-                // Calculate label width (accounting for possible 2-line wrapping)
-                let labelWidth = labelTextWidth;
-                if (labelTextWidth > maxLabelWidth) {
-                    // Label wraps to 2 lines, calculate actual width
-                    const words = labelText.split(' ');
-                    let line1 = '';
-                    let currentLine = '';
-
-                    for (let i = 0; i < words.length; i++) {
-                        const testLine = currentLine ? currentLine + ' ' + words[i] : words[i];
-                        const testWidth = ctx.measureText(testLine).width;
-
-                        if (testWidth > maxLabelWidth && currentLine.length > 0) {
-                            line1 = currentLine;
-                            currentLine = words[i];
-                        } else {
-                            currentLine = testLine;
+                const layout = UILayout.getQuizOptionLayout(ctx, currentQuiz, Viewport.width, Viewport.height);
+                if (layout) {
+                    for (let i = 0; i < layout.buttons.length; i++) {
+                        const button = layout.buttons[i];
+                        if (
+                            clickedX >= button.x &&
+                            clickedX <= button.x + button.width &&
+                            clickedY >= button.y &&
+                            clickedY <= button.y + button.height
+                        ) {
+                            if (typeof dbg === 'function') dbg('CLICK', `quiz option '${currentQuiz.options[i]}' at (${clickedX.toFixed(0)},${clickedY.toFixed(0)}) btnY=${button.y}`);
+                            if (this.callbacks.onQuizOptionClick) {
+                                this.callbacks.onQuizOptionClick(currentQuiz.options[i], i);
+                            }
+                            return;
                         }
-                    }
-
-                    const line2 = currentLine;
-                    labelWidth = Math.max(
-                        ctx.measureText(line1).width,
-                        ctx.measureText(line2).width
-                    );
-                }
-
-                for (let i = 0; i < optionCount; i++) {
-                    const buttonX = optionStartX + labelWidth + 14 + i * (buttonWidth + buttonSpacing);
-
-
-                    if (
-                        clickedX >= buttonX &&
-                        clickedX <= buttonX + buttonWidth &&
-                        clickedY >= buttonY &&
-                        clickedY <= buttonY + buttonHeight
-                    ) {
-                        if (typeof dbg === 'function') dbg('CLICK', `quiz option '${currentQuiz.options[i]}' at (${clickedX.toFixed(0)},${clickedY.toFixed(0)}) btnY=${buttonY}`);
-                        if (this.callbacks.onQuizOptionClick) {
-                            this.callbacks.onQuizOptionClick(currentQuiz.options[i], i);
-                        }
-                        return;
                     }
                 }
             }
