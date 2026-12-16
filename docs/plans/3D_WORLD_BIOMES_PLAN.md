@@ -11,7 +11,8 @@ implemented on branch `feature/3d-world-biomes`:
 
 - `src/client/worlds/BiomeRegistry.js` — declarative biome/alias registry.
   `forest` resolves to `verdant-ruins`; `earth`, `desert`, `sandstone` and
-  `canyon` resolve to `sunstone-canyon`. Kitless themes return null and keep the
+  `canyon` resolve to `sunstone-canyon`; `crystal` and other ice/glacier
+  aliases resolve to `frostspire`. Kitless themes return null and keep the
   legacy wall renderer.
 - `src/client/worlds/WorldComposer.js` — pure, deterministic planner producing
   barrier runs, landmark anchors, horizon/ground/atmosphere ids and validation
@@ -35,7 +36,9 @@ fallback, and WebGL context recovery with the environment active). Screenshots
 are written to `output/web-game/world-layer/`.
 
 Still to do for the full Phase 1/2 gate: real-phone profiling, explicit mission
-biome metadata, authored GLB landmarks/KTX2 atlases, and the remaining biomes.
+biome metadata, authored GLB landmarks/KTX2 atlases, and the wave-2 biomes. All
+three pilot kits (Verdant Ruins, Sunstone Canyon, Frostspire) now have
+procedural art.
 
 ### Sunstone Canyon checkpoint — 2026-12-16
 
@@ -59,6 +62,32 @@ The second pilot biome is implemented procedurally on the same branch:
 Still to do for Sunstone: real-phone review, authored or higher-detail landmark
 and texture treatment, and explicit per-mission biome metadata so generated
 missions can request this kit directly.
+
+### Frostspire checkpoint — 2026-12-16
+
+The third pilot biome is implemented procedurally on the same branch:
+
+- `frostspire` kit in `BiomeRegistry.js` with a cold twilight atmosphere,
+  frosted-masonry and ice-crystal barrier families, a frost-spire landmark,
+  frosted-slate ground, aurora horizon and falling snow. `crystal` (used by
+  chapter 3 and chapter 5) now resolves to this kit.
+- `EnvironmentGeometry.js` adds snow-capped frost masonry with icicles and
+  snow-topped battlements, faceted ice-crystal clusters, a tall crystal-spire
+  landmark with satellite shards, dark slate/frost ground, and an aurora and
+  glacier-peak horizon strip.
+- `EnvironmentLayer.js` now supports a falling snow ambient motion in addition
+  to the floating leaf/dust motes.
+- Barrier geometry was simplified after the first render pass to keep the
+  frostspire environment inside the triangle budget on the densest city maps.
+- Coverage added: Frostspire composition across all six generated map styles in
+  `test/world-composer-test.js`; `test-world-layer.mjs` now exercises the
+  `crystal` alias in 2.5D and Frostspire in first person. Review screenshots
+  live in `output/web-game/frostspire-review/`.
+
+Still to do for Frostspire: real-phone review, authored/higher-detail landmark
+and texture treatment, and explicit per-mission biome metadata. This completes
+the three-biome pilot art pass; the next gate is the phone performance review
+before wave 2.
 
 ## Decision summary
 

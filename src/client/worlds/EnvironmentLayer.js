@@ -75,14 +75,27 @@
                     const array = attribute.array;
                     const camX = camera.position.x;
                     const camZ = camera.position.z;
+                    const snow = data.motion === 'snow';
+                    const fall = snow ? this.elapsed * (data.fallSpeed || 24) : 0;
+                    const topY = snow ? (data.topY || 300) : 0;
+                    const bottomY = snow ? (data.bottomY || 18) : 0;
+                    const range = snow ? Math.max(1, topY - bottomY) : 0;
                     for (let i = 0; i < data.count; i++) {
                         let x = (data.baseX[i] - camX) % data.spanX;
                         if (x < 0) x += data.spanX;
                         let z = (data.baseZ[i] - camZ) % data.spanZ;
                         if (z < 0) z += data.spanZ;
-                        const y = data.baseY[i] +
-                            Math.sin(this.elapsed * 0.55 + data.phase[i]) * 9 +
-                            Math.sin(this.elapsed * 0.21 + data.phase[i] * 1.73) * 5;
+                        let y;
+                        if (snow) {
+                            x += Math.sin(this.elapsed * 0.17 + data.phase[i]) * 7;
+                            z += Math.cos(this.elapsed * 0.13 + data.phase[i] * 1.3) * 5;
+                            y = data.baseY[i] - fall;
+                            y = bottomY + ((((y - bottomY) % range) + range) % range);
+                        } else {
+                            y = data.baseY[i] +
+                                Math.sin(this.elapsed * 0.55 + data.phase[i]) * 9 +
+                                Math.sin(this.elapsed * 0.21 + data.phase[i] * 1.73) * 5;
+                        }
                         array[i * 3] = x - data.spanX / 2;
                         array[i * 3 + 1] = y;
                         array[i * 3 + 2] = z - data.spanZ / 2;

@@ -85,6 +85,45 @@
                 fogNearFirstPerson: 280,
                 fogFarFirstPerson: 980
             }
+        },
+        'frostspire': {
+            id: 'frostspire',
+            label: 'Frostspire',
+            version: 1,
+            aliases: ['frostspire', 'frost', 'ice', 'icy', 'glacier', 'crystal', 'snow'],
+            barrierFamilies: {
+                thin: [
+                    { id: 'frosted-masonry', weight: 0.56 },
+                    { id: 'ice-crystal', weight: 0.44 }
+                ],
+                block: [
+                    { id: 'frosted-masonry', weight: 0.54 },
+                    { id: 'ice-crystal', weight: 0.46 }
+                ]
+            },
+            barrierHeights: {
+                'frosted-masonry': { thin: [84, 100], block: [88, 108] },
+                'ice-crystal': { thin: [82, 98], block: [88, 112] }
+            },
+            landmark: {
+                id: 'frost-spire',
+                minCount: 2,
+                maxCount: 3,
+                preferredDistance: [220, 1100],
+                preferredDistanceCenter: 480,
+                spacing: 320
+            },
+            groundId: 'frosted-slate',
+            horizonId: 'frostspire-horizon',
+            ambientId: 'snow-motes',
+            atmosphere: {
+                background: 0x8199b7,
+                fog: 0xb8c8d8,
+                fogNear: 620,
+                fogFar: 1450,
+                fogNearFirstPerson: 280,
+                fogFarFirstPerson: 980
+            }
         }
     };
 

@@ -258,6 +258,49 @@ async function testSunstoneFirstPerson() {
     }
 }
 
+async function testFrostspireCrystalAliasThirdPerson() {
+    const { context, page, errors } = await createPage('third-person', null);
+    try {
+        // chapter3 carries the "crystal" theme, which now resolves to Frostspire.
+        await startMission(page, 'chapter3', 'battle-01', true);
+        const sample = await sampleEnvironment(page);
+        results.frostspireAlias = sample;
+        validateEnvironmentSample(sample, 'frostspire alias', 'frostspire');
+        if (sample.terrainTheme !== 'crystal') failure(`frostspire alias: terrainTheme is ${sample.terrainTheme}`);
+        if (sample.urlBiome !== null) failure('frostspire alias: test unexpectedly used a biome query override');
+        if (sample.biomeId !== 'frostspire') failure('frostspire alias: crystal did not resolve to Frostspire');
+        if (!sample.landmarkKinds.length || sample.landmarkKinds.some((kind) => kind !== 'frost-spire')) {
+            failure(`frostspire alias: unexpected landmark kinds: ${JSON.stringify(sample.landmarkKinds)}`);
+        }
+        if (!sample.barrierFamilies.length || sample.barrierFamilies.some((family) => !['frosted-masonry', 'ice-crystal'].includes(family))) {
+            failure(`frostspire alias: unexpected barrier families: ${JSON.stringify(sample.barrierFamilies)}`);
+        }
+        await capture(page, 'frostspire-alias-third-person');
+        if (errors.length) failure('frostspire alias browser errors: ' + errors.join(' | '));
+    } finally {
+        await context.close();
+    }
+}
+
+async function testFrostspireFirstPerson() {
+    const { context, page, errors } = await createPage('first-person', 'frostspire');
+    try {
+        await startMission(page, 'chapter4', 'jesus-03', true);
+        const sample = await sampleEnvironment(page);
+        results.frostspireFirstPerson = sample;
+        validateEnvironmentSample(sample, 'frostspire first-person', 'frostspire');
+        const profile = await page.evaluate(() => window.lowPoly3DRenderer.cameraProfile);
+        if (profile !== 'first-person') failure(`frostspire first-person: profile is ${profile}`);
+        if (!sample.environment || sample.environment.ambientPoints !== 56) {
+            failure(`frostspire first-person: expected snow ambient points, got ${sample.environment?.ambientPoints}`);
+        }
+        await capture(page, 'frostspire-first-person');
+        if (errors.length) failure('frostspire first-person browser errors: ' + errors.join(' | '));
+    } finally {
+        await context.close();
+    }
+}
+
 async function testFirstPersonAndContextRecovery() {
     const { context, page, errors } = await createPage('first-person', 'verdant-ruins');
     try {
@@ -321,6 +364,8 @@ try {
     await testLegacyFallbackRemainsIntact();
     await testSunstoneEarthAliasThirdPerson();
     await testSunstoneFirstPerson();
+    await testFrostspireCrystalAliasThirdPerson();
+    await testFrostspireFirstPerson();
     await testFirstPersonAndContextRecovery();
 } finally {
     await browser.close();
@@ -337,6 +382,8 @@ console.log(JSON.stringify({
         openLayout: results.openLayout?.environment,
         sunstoneAlias: results.sunstoneAlias?.environment,
         sunstoneFirstPerson: results.sunstoneFirstPerson?.environment,
+        frostspireAlias: results.frostspireAlias?.environment,
+        frostspireFirstPerson: results.frostspireFirstPerson?.environment,
         firstPersonRestored: results.firstPerson?.restored?.environment
     }
 }, null, 2));

@@ -56,6 +56,30 @@
             capTop: 0xa36f49,
             moss: 0x633c2d,
             accent: 0x276b6b
+        },
+        'frosted-masonry': {
+            baseDark: 0x18222c,
+            base: 0x25323e,
+            bodyLow: 0x384a5a,
+            bodyHigh: 0x51687a,
+            cap: 0x7a92a4,
+            capTop: 0x99b0c1,
+            moss: 0x5c7484,
+            ice: 0xbfdbe8,
+            snow: 0xc6d9e4,
+            accent: 0x8db8cf
+        },
+        'ice-crystal': {
+            baseDark: 0x142632,
+            base: 0x213a49,
+            bodyLow: 0x345e75,
+            bodyHigh: 0x4f8197,
+            cap: 0x6da6b9,
+            capTop: 0x95c8d5,
+            moss: 0x5b8fa2,
+            ice: 0xccedf4,
+            snow: 0xd2e7ee,
+            accent: 0x8ad4e0
         }
     };
 
@@ -421,6 +445,184 @@
         }
     }
 
+    function appendSnowMounds(THREE, builder, run, height, palette, rng, inset, count) {
+        const maxRadius = Math.max(0, Math.min(run.w - inset * 2, run.h - inset * 2) * 0.3);
+        if (maxRadius < 3) return;
+        for (let i = 0; i < count; i++) {
+            const radius = Math.min(maxRadius, 6 + rng() * 8);
+            const margin = radius * 0.55;
+            const spanX = run.w - inset * 2 - margin * 2;
+            const spanZ = run.h - inset * 2 - margin * 2;
+            if (spanX <= 0 || spanZ <= 0) continue;
+            const px = run.x + inset + margin + rng() * spanX;
+            const pz = run.y + inset + margin + rng() * spanZ;
+            const geometry = new THREE.IcosahedronGeometry(radius, 0);
+            geometry.scale(1.45, 0.3, 1.45);
+            geometry.rotateY(rng() * Math.PI * 2);
+            geometry.translate(px, height + radius * 0.04, pz);
+            const color = palette.snow.clone().offsetHSL(
+                (rng() - 0.5) * 0.015,
+                (rng() - 0.5) * 0.03,
+                (rng() - 0.5) * 0.025
+            );
+            builder.addGeometry(geometry, () => color);
+            geometry.dispose();
+        }
+    }
+
+    function appendIcicles(THREE, builder, run, palette, rng) {
+        const attachY = run.height - 4;
+        const edges = [
+            { fixedZ: run.y - 0.25, start: run.x + 4, end: run.x + run.w - 4 },
+            { fixedZ: run.y + run.h + 0.25, start: run.x + 4, end: run.x + run.w - 4 },
+            { fixedX: run.x - 0.25, start: run.y + 4, end: run.y + run.h - 4 },
+            { fixedX: run.x + run.w + 0.25, start: run.y + 4, end: run.y + run.h - 4 }
+        ];
+        edges.forEach((edge) => {
+            const span = edge.end - edge.start;
+            if (span <= 0) return;
+            const count = clamp(Math.round(span / 130), 0, 2);
+            if (!count) return;
+            for (let i = 0; i < count; i++) {
+                const along = edge.start + clamp((i + 0.5) / count + (rng() - 0.5) * 0.18, 0.05, 0.95) * span;
+                const height = 6 + rng() * 12;
+                const radius = 1.2 + rng() * 1.2;
+                const geometry = new THREE.ConeGeometry(radius, height, 5, 1, true);
+                geometry.rotateZ(Math.PI);
+                if (edge.fixedZ != null) geometry.translate(along, attachY - height / 2, edge.fixedZ);
+                else geometry.translate(edge.fixedX, attachY - height / 2, along);
+                const color = palette.ice.clone().offsetHSL(
+                    (rng() - 0.5) * 0.015,
+                    (rng() - 0.5) * 0.04,
+                    (rng() - 0.5) * 0.04
+                );
+                builder.addGeometry(geometry, () => color);
+                geometry.dispose();
+            }
+        });
+    }
+
+    /**
+     * A faceted ice shard: a hexagonal shaft capped by a pointed crystal tip.
+     * Rotating before translation lets clusters lean outward from the wall.
+     */
+    function appendCrystalShard(THREE, builder, x, baseY, z, radius, height, tiltX, tiltZ, palette, rng, simple) {
+        const sides = 5 + Math.floor(rng() * 2);
+        const low = palette.cap.clone().lerp(palette.bodyHigh, 0.25 + rng() * 0.25);
+        const high = palette.ice.clone().lerp(palette.capTop, rng() * 0.25);
+        const colorFor = (px, py) => {
+            return low.clone().lerp(high, clamp((py - baseY) / height, 0, 1));
+        };
+        if (simple) {
+            // Barrier crystals use a single open cone so busy maps stay inside
+            // the environment triangle budget. The capped shaft is for landmarks.
+            const cone = new THREE.ConeGeometry(radius, height, sides, 1, true);
+            cone.translate(0, height / 2, 0);
+            cone.rotateZ(tiltZ);
+            cone.rotateX(tiltX);
+            cone.translate(x, baseY, z);
+            builder.addGeometry(cone, colorFor);
+            cone.dispose();
+            return;
+        }
+        const shaftHeight = height * (0.6 + rng() * 0.1);
+        const tipHeight = height - shaftHeight;
+        const shaft = new THREE.CylinderGeometry(radius * 0.72, radius, shaftHeight, sides, 1, false);
+        shaft.translate(0, shaftHeight / 2, 0);
+        const tip = new THREE.ConeGeometry(radius * 0.72, tipHeight, sides, 1, false);
+        tip.translate(0, shaftHeight + tipHeight / 2, 0);
+        [shaft, tip].forEach((geometry) => {
+            geometry.rotateZ(tiltZ);
+            geometry.rotateX(tiltX);
+            geometry.translate(x, baseY, z);
+            builder.addGeometry(geometry, colorFor);
+            geometry.dispose();
+        });
+    }
+
+    function appendIceCrystalCluster(THREE, builder, run, palette, rng) {
+        const horizontal = run.w >= run.h;
+        const long = Math.max(run.w, run.h);
+        if (Math.min(run.w, run.h) < 14) return;
+        const clusters = run.kind === 'block' ? 2 : clamp(Math.round(long / 160), 1, 2);
+        for (let cluster = 0; cluster < clusters; cluster++) {
+            const fraction = clamp((cluster + 0.5) / clusters + (rng() - 0.5) * 0.1, 0.15, 0.85);
+            const centerX = horizontal
+                ? run.x + fraction * run.w
+                : run.x + (0.35 + rng() * 0.3) * run.w;
+            const centerZ = horizontal
+                ? run.y + (0.35 + rng() * 0.3) * run.h
+                : run.y + fraction * run.h;
+            const count = run.kind === 'block' && rng() < 0.35 ? 3 : 2;
+            for (let shard = 0; shard < count; shard++) {
+                const primary = shard === 0;
+                const radius = primary ? 4.2 + rng() * 3.2 : 2.2 + rng() * 2.5;
+                const height = primary ? 22 + rng() * 22 : 10 + rng() * 18;
+                const tiltX = (rng() - 0.5) * 0.65;
+                const tiltZ = (rng() - 0.5) * 0.65;
+                const spreadX = Math.max(0, Math.min(10, run.w - 12)) * (primary ? 0.1 : 0.45);
+                const spreadZ = Math.max(0, Math.min(10, run.h - 12)) * (primary ? 0.1 : 0.45);
+                const px = centerX + (rng() - 0.5) * spreadX;
+                const pz = centerZ + (rng() - 0.5) * spreadZ;
+                appendCrystalShard(
+                    THREE, builder, px, run.height - 2, pz,
+                    radius, height, tiltX, tiltZ, palette, rng, true
+                );
+            }
+        }
+    }
+
+    function appendFrostedMasonry(THREE, builder, run, palette, rng) {
+        appendPrism(builder, run, run.height, palette, { capHeight: 5, inset: 3, baseHeight: 16 });
+
+        // Snow blanket over the top face, kept just inside the prism's cap.
+        let snowHeight = 0;
+        const snowInset = 4;
+        if (run.w - snowInset * 2 > 4 && run.h - snowInset * 2 > 4) {
+            snowHeight = 1.6 + rng() * 2.2;
+            appendSlab(
+                builder,
+                run.x + snowInset, run.x + run.w - snowInset,
+                run.height, run.height + snowHeight,
+                run.y + snowInset, run.y + run.h - snowInset,
+                palette.snow.clone().offsetHSL(0, -0.015, -0.06),
+                palette.snow.clone().offsetHSL(0, -0.01, -0.02),
+                palette.snow.clone().offsetHSL(0, -0.01, 0.02)
+            );
+        }
+
+        // Frozen battlements, each capped with snow.
+        const horizontal = run.w >= run.h;
+        const length = Math.max(run.w, run.h);
+        const count = run.kind === 'block' ? 1 : clamp(Math.round(length / 190), 1, 2);
+        for (let i = 0; i < count; i++) {
+            const blockW = Math.min(horizontal ? 8 + rng() * 8 : 5 + rng() * 3, Math.max(4, run.w - 12));
+            const blockD = Math.min(horizontal ? 5 + rng() * 3 : 8 + rng() * 8, Math.max(4, run.h - 12));
+            const acrossX = run.x + (run.w - blockW) / 2 + (rng() - 0.5) * Math.max(0, run.w - blockW - 10);
+            const acrossZ = run.y + (run.h - blockD) / 2 + (rng() - 0.5) * Math.max(0, run.h - blockD - 10);
+            const alongCenter = horizontal
+                ? run.x + clamp((i + 0.5) / count + (rng() - 0.5) * 0.1, 0.12, 0.88) * run.w
+                : run.y + clamp((i + 0.5) / count + (rng() - 0.5) * 0.1, 0.12, 0.88) * run.h;
+            const x0 = horizontal ? clamp(alongCenter - blockW / 2, run.x + 6, run.x + run.w - blockW - 6) : acrossX;
+            const z0 = horizontal ? acrossZ : clamp(alongCenter - blockD / 2, run.y + 6, run.y + run.h - blockD - 6);
+            const blockHeight = 5 + rng() * 7;
+            appendSlab(
+                builder, x0, x0 + blockW, run.height, run.height + blockHeight,
+                z0, z0 + blockD,
+                palette.cap.clone().offsetHSL(0, 0, -0.02),
+                palette.capTop.clone().offsetHSL(0, 0, -0.02),
+                palette.snow.clone().offsetHSL(0, 0, -0.03)
+            );
+        }
+
+        appendIcicles(THREE, builder, run, palette, rng);
+    }
+
+    function appendIceCrystalBarrier(THREE, builder, run, palette, rng) {
+        appendPrism(builder, run, run.height, palette, { capHeight: 8, inset: 4, baseHeight: 16 });
+        appendIceCrystalCluster(THREE, builder, run, palette, rng);
+    }
+
     function buildBarrierGeometry(THREE, plan) {
         const builder = new MeshBuilder(THREE);
         plan.barrierRuns.forEach((run) => {
@@ -434,6 +636,10 @@
             } else if (run.family === 'sunbrick-ruin') {
                 appendPrism(builder, run, run.height, palette, { capHeight: 5, inset: 4, baseHeight: 16 });
                 appendRuinCrest(THREE, builder, run, palette, rng);
+            } else if (run.family === 'frosted-masonry') {
+                appendFrostedMasonry(THREE, builder, run, palette, rng);
+            } else if (run.family === 'ice-crystal') {
+                appendIceCrystalBarrier(THREE, builder, run, palette, rng);
             } else {
                 appendPrism(builder, run, run.height, palette, { capHeight: 9, inset: 5, baseHeight: 14 });
                 if (run.kind === 'block') {
@@ -460,6 +666,60 @@
      * readable from every camera yaw and stands high enough to update the
      * 2.5D skyline without changing the collision footprint.
      */
+    function appendFrostSpire(THREE, builder, landmark, rng) {
+        const support = landmark.support;
+        const cx = landmark.x;
+        const cz = landmark.y;
+        const stonePalette = makeBarrierPalette(THREE, 'frosted-masonry', rng);
+        const icePalette = makeBarrierPalette(THREE, 'ice-crystal', rng);
+        const plinthTop = landmark.baseHeight + 24;
+        appendPrism(builder, support, plinthTop, stonePalette, { capHeight: 5, inset: 3, baseHeight: 10 });
+        appendSlab(
+            builder,
+            support.x + 4, support.x + support.w - 4,
+            plinthTop, plinthTop + 2.4,
+            support.y + 4, support.y + support.h - 4,
+            stonePalette.snow.clone().offsetHSL(0, -0.015, -0.05),
+            stonePalette.snow.clone().offsetHSL(0, -0.01, -0.02),
+            stonePalette.snow.clone().offsetHSL(0, -0.01, 0.02)
+        );
+        const baseY = plinthTop + 2.4;
+        appendSnowMounds(THREE, builder, support, baseY, stonePalette, rng, 4, 2);
+
+        // The central blade is the skyline anchor; the surrounding shards
+        // lean outward so the landmark reads as a crown rather than a pine.
+        appendCrystalShard(
+            THREE, builder, cx, baseY, cz,
+            9.5, 138 + rng() * 26, (rng() - 0.5) * 0.06, (rng() - 0.5) * 0.06,
+            icePalette, rng
+        );
+        const satelliteCount = 5;
+        for (let i = 0; i < satelliteCount; i++) {
+            const angle = (i / satelliteCount) * Math.PI * 2 + rng() * 0.35;
+            const distance = 7 + rng() * 4.5;
+            const px = cx + Math.cos(angle) * distance;
+            const pz = cz + Math.sin(angle) * distance;
+            const radius = 3.2 + rng() * 2.6;
+            const height = 46 + rng() * 52;
+            const tilt = 0.22 + rng() * 0.24;
+            appendCrystalShard(
+                THREE, builder, px, baseY, pz,
+                radius, height, Math.sin(angle) * tilt, -Math.cos(angle) * tilt,
+                icePalette, rng
+            );
+        }
+        for (let i = 0; i < 3; i++) {
+            const angle = rng() * Math.PI * 2;
+            const distance = 4 + rng() * 6;
+            appendCrystalShard(
+                THREE, builder, cx + Math.cos(angle) * distance, baseY, cz + Math.sin(angle) * distance,
+                2 + rng() * 1.4, 18 + rng() * 26,
+                (rng() - 0.5) * 0.5, (rng() - 0.5) * 0.5,
+                icePalette, rng
+            );
+        }
+    }
+
     function appendSunArch(THREE, builder, landmark, rng) {
         const support = landmark.support;
         const cx = landmark.x;
@@ -549,6 +809,10 @@
                 appendSunArch(THREE, builder, landmark, rng);
                 return;
             }
+            if (landmark.kind === 'frost-spire') {
+                appendFrostSpire(THREE, builder, landmark, rng);
+                return;
+            }
             const support = landmark.support;
             const moundHeight = landmark.baseHeight + 4;
             const moundPalette = makeBarrierPalette(THREE, 'mossy-masonry', rng);
@@ -599,6 +863,23 @@
     // ---------------------------------------------------------------------
     // Ground
     // ---------------------------------------------------------------------
+
+    function drawWrappedEllipse(ctx, x, y, radiusX, radiusY, rotation, width, height, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        const bound = Math.max(radiusX, radiusY);
+        for (let ox = -width; ox <= width; ox += width) {
+            for (let oy = -height; oy <= height; oy += height) {
+                if (x + ox + bound < 0 || x + ox - bound > width) continue;
+                if (y + oy + bound < 0 || y + oy - bound > height) continue;
+                ctx.beginPath();
+                ctx.ellipse(x + ox, y + oy, radiusX, radiusY, rotation, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        ctx.restore();
+    }
 
     function drawWrappedCircle(ctx, x, y, radius, width, height, color, alpha) {
         ctx.save();
@@ -792,10 +1073,138 @@
         return texture;
     }
 
+    function makeFrostspireGroundTexture(THREE, plan) {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+
+        const rng = makeRng((plan.seed ^ 0x2f0517e) >>> 0);
+        ctx.fillStyle = '#364451';
+        ctx.fillRect(0, 0, size, size);
+
+        const slateColors = ['#2b3743', '#3d4b59', '#48596a', '#303d4a', '#536576', '#28333f'];
+        for (let i = 0; i < 38; i++) {
+            drawWrappedCircle(
+                ctx, rng() * size, rng() * size, 14 + rng() * 42, size, size,
+                slateColors[Math.floor(rng() * slateColors.length)], 0.06 + rng() * 0.08
+            );
+        }
+
+        // Pale frost and snow patches collecting in shallow hollows.
+        const frostColors = ['#93a8b7', '#b1c3d0', '#c5d6e0', '#7d92a3'];
+        for (let i = 0; i < 16; i++) {
+            drawWrappedEllipse(
+                ctx, rng() * size, rng() * size, 18 + rng() * 52, 7 + rng() * 16,
+                (rng() - 0.5) * 0.7, size, size,
+                frostColors[Math.floor(rng() * frostColors.length)], 0.045 + rng() * 0.055
+            );
+        }
+
+        // Frozen puddles: elliptical, wind-stretched, and cracked.
+        for (let i = 0; i < 10; i++) {
+            const x = rng() * size;
+            const y = rng() * size;
+            const radius = 7 + rng() * 14;
+            const stretch = 1.2 + rng() * 0.8;
+            const rotation = (rng() - 0.5) * 0.7;
+            drawWrappedEllipse(ctx, x, y, radius * stretch, radius, rotation, size, size, '#a7c0cf', 0.11);
+            drawWrappedEllipse(ctx, x - radius * 0.12, y - radius * 0.18, radius * stretch * 0.55, radius * 0.55, rotation, size, size, '#d5e6ee', 0.10);
+            ctx.save();
+            ctx.globalAlpha = 0.2;
+            ctx.strokeStyle = '#e8f4f8';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(x - radius * stretch * 0.55, y + radius * 0.1);
+            ctx.lineTo(x - radius * 0.1, y - radius * 0.25);
+            ctx.lineTo(x + radius * stretch * 0.35, y + radius * 0.15);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Faint wind-blown snow streaks.
+        for (let i = 0; i < 150; i++) {
+            const x = rng() * size;
+            const y = rng() * size;
+            const length = 10 + rng() * 34;
+            const lift = (rng() - 0.5) * 4;
+            ctx.save();
+            ctx.globalAlpha = 0.06 + rng() * 0.11;
+            ctx.strokeStyle = i % 2 === 0 ? '#d4e4ec' : '#7e93a2';
+            ctx.lineWidth = 0.6 + rng() * 1.0;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.quadraticCurveTo(x + length * 0.5, y + lift, x + length, y + lift * 0.25);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        const speckColors = ['#b8cad6', '#d4e2ea', '#1f2a35', '#768a9a'];
+        for (let i = 0; i < 560; i++) {
+            ctx.save();
+            ctx.globalAlpha = 0.12 + rng() * 0.22;
+            ctx.fillStyle = speckColors[Math.floor(rng() * speckColors.length)];
+            const x = Math.floor(rng() * size);
+            const y = Math.floor(rng() * size);
+            const length = 1 + Math.floor(rng() * 3);
+            if (rng() > 0.45) ctx.fillRect(x, y, length, 1);
+            else ctx.fillRect(x, y, 1, length);
+            ctx.restore();
+        }
+
+        // Thin fractures in the slate.
+        for (let i = 0; i < 18; i++) {
+            const x = rng() * size;
+            const y = rng() * size;
+            ctx.save();
+            ctx.globalAlpha = 0.16 + rng() * 0.14;
+            ctx.strokeStyle = i % 3 === 0 ? '#b7d0dd' : '#202b36';
+            ctx.lineWidth = 0.7 + rng() * 0.9;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            let px = x;
+            let py = y;
+            for (let step = 0; step < 4; step++) {
+                px += (rng() - 0.5) * 24;
+                py += (rng() - 0.5) * 15;
+                ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Tiny snow crystal clusters.
+        for (let i = 0; i < 26; i++) {
+            const x = rng() * size;
+            const y = rng() * size;
+            ctx.save();
+            ctx.globalAlpha = 0.28 + rng() * 0.22;
+            ctx.strokeStyle = '#e1eef4';
+            ctx.lineWidth = 0.7;
+            for (let arm = 0; arm < 3; arm++) {
+                const angle = arm * Math.PI / 3 + rng() * 0.1;
+                ctx.beginPath();
+                ctx.moveTo(x - Math.cos(angle) * 3, y - Math.sin(angle) * 3);
+                ctx.lineTo(x + Math.cos(angle) * 3, y + Math.sin(angle) * 3);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 2;
+        return texture;
+    }
+
     function makeGroundTexture(THREE, plan) {
-        return plan.biomeId === 'sunstone-canyon'
-            ? makeSunstoneGroundTexture(THREE, plan)
-            : makeVerdantGroundTexture(THREE, plan);
+        if (plan.biomeId === 'sunstone-canyon') return makeSunstoneGroundTexture(THREE, plan);
+        if (plan.biomeId === 'frostspire') return makeFrostspireGroundTexture(THREE, plan);
+        return makeVerdantGroundTexture(THREE, plan);
     }
 
     function buildGround(THREE, plan) {
@@ -1178,10 +1587,185 @@
         return texture;
     }
 
+    function makeFrostspireHorizonTexture(THREE, plan) {
+        const width = 1024;
+        const height = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+
+        const atmosphere = plan.atmosphere || {};
+        const skyTop = cssHex(atmosphere.background != null ? atmosphere.background : 0x8199b7);
+        const gradient = ctx.createLinearGradient(0, 0, 0, height);
+        gradient.addColorStop(0, skyTop);
+        gradient.addColorStop(0.28, '#9bb3ce');
+        gradient.addColorStop(0.44, '#bfd0de');
+        gradient.addColorStop(0.54, '#d9e5ec');
+        gradient.addColorStop(0.62, '#b8cad8');
+        gradient.addColorStop(0.72, '#879aad');
+        gradient.addColorStop(1, '#35434f');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+
+        const rng = makeRng((plan.seed ^ 0x2f0517e) >>> 0);
+
+        // Cold stars high above the glacier.
+        for (let i = 0; i < 70; i++) {
+            const x = rng() * width;
+            const y = 8 + rng() * 88;
+            const radius = 0.35 + rng() * 0.8;
+            ctx.save();
+            ctx.globalAlpha = 0.18 + rng() * 0.46;
+            ctx.fillStyle = i % 4 === 0 ? '#e7f3ff' : '#c6dcf4';
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // Aurora ribbons. Long periodic curves keep the horizon seamless.
+        function drawAuroraBand(baseY, amplitude, cycles, phase, topColor, midColor, bottomColor, lineWidth) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'screen';
+            ctx.lineCap = 'round';
+            const bandGradient = ctx.createLinearGradient(0, baseY - 46, 0, baseY + 46);
+            bandGradient.addColorStop(0, topColor);
+            bandGradient.addColorStop(0.35, midColor);
+            bandGradient.addColorStop(0.65, midColor);
+            bandGradient.addColorStop(1, bottomColor);
+            ctx.strokeStyle = bandGradient;
+            for (let pass = 0; pass < 3; pass++) {
+                ctx.globalAlpha = pass === 0 ? 0.28 : (pass === 1 ? 0.5 : 0.72);
+                ctx.lineWidth = lineWidth * [1.9, 1.15, 0.45][pass];
+                ctx.beginPath();
+                for (let x = -16; x <= width + 16; x += 8) {
+                    const y = baseY +
+                        Math.sin((Math.PI * 2 * cycles * x) / width + phase) * amplitude +
+                        Math.sin((Math.PI * 2 * (cycles + 1) * x) / width + phase * 1.7) * amplitude * 0.35;
+                    if (x === -16) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+        drawAuroraBand(
+            64, 26, 2, 0.35,
+            'rgba(126, 255, 205, 0)', 'rgba(126, 255, 205, 0.52)', 'rgba(126, 255, 205, 0)',
+            15
+        );
+        drawAuroraBand(
+            90, 18, 3, 1.35,
+            'rgba(185, 152, 255, 0)', 'rgba(185, 152, 255, 0.42)', 'rgba(185, 152, 255, 0)',
+            12
+        );
+        drawAuroraBand(
+            48, 16, 4, 2.2,
+            'rgba(128, 202, 255, 0)', 'rgba(128, 202, 255, 0.34)', 'rgba(128, 202, 255, 0)',
+            9
+        );
+
+        function drawPeak(cx, baseY, peakWidth, peakHeight, bodyColor, snowColor) {
+            wrappedFeature(ctx, width, cx, (offsetX) => {
+                ctx.fillStyle = bodyColor;
+                ctx.beginPath();
+                ctx.moveTo(offsetX - peakWidth / 2, baseY);
+                ctx.lineTo(offsetX - peakWidth * 0.14, baseY - peakHeight);
+                ctx.lineTo(offsetX + peakWidth * 0.04, baseY - peakHeight * 0.73);
+                ctx.lineTo(offsetX + peakWidth * 0.18, baseY - peakHeight * 0.89);
+                ctx.lineTo(offsetX + peakWidth * 0.32, baseY - peakHeight * 0.55);
+                ctx.lineTo(offsetX + peakWidth / 2, baseY);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = snowColor;
+                ctx.beginPath();
+                ctx.moveTo(offsetX - peakWidth * 0.14, baseY - peakHeight);
+                ctx.lineTo(offsetX - peakWidth * 0.24, baseY - peakHeight * 0.7);
+                ctx.lineTo(offsetX - peakWidth * 0.08, baseY - peakHeight * 0.78);
+                ctx.lineTo(offsetX + peakWidth * 0.04, baseY - peakHeight * 0.73);
+                ctx.lineTo(offsetX + peakWidth * 0.18, baseY - peakHeight * 0.89);
+                ctx.lineTo(offsetX + peakWidth * 0.12, baseY - peakHeight * 0.7);
+                ctx.closePath();
+                ctx.fill();
+            });
+        }
+
+        // Far ice peaks in three hazy groups.
+        const farPeaks = [
+            [86, 144, 176, 62], [254, 147, 142, 50], [438, 143, 196, 78],
+            [622, 146, 158, 56], [782, 144, 174, 68], [954, 147, 150, 54]
+        ];
+        farPeaks.forEach((spec) => {
+            drawPeak(spec[0], spec[1], spec[2], spec[3], 'rgba(151, 168, 188, 0.6)', 'rgba(206, 221, 233, 0.78)');
+        });
+
+        // Mid-distance peaks.
+        const midPeaks = [
+            [150, 155, 160, 58], [356, 156, 146, 46], [592, 154, 184, 66], [868, 156, 158, 52]
+        ];
+        midPeaks.forEach((spec) => {
+            drawPeak(spec[0], spec[1], spec[2], spec[3], 'rgba(108, 127, 149, 0.9)', 'rgba(190, 207, 222, 0.92)');
+        });
+
+        // A low glacier wall running the width of the horizon.
+        ctx.fillStyle = 'rgba(181, 201, 216, 0.94)';
+        periodicSilhouette(ctx, width, height, 157, [
+            { amp: 3.5, cycles: 3, phase: 0.9 },
+            { amp: 2.5, cycles: 8, phase: 1.7 },
+            { amp: 1.2, cycles: 19, phase: 0.5 }
+        ]);
+        ctx.save();
+        ctx.globalAlpha = 0.32;
+        ctx.strokeStyle = '#5f7f98';
+        for (let i = 0; i < 24; i++) {
+            const x = rng() * width;
+            const depth = 12 + rng() * 18;
+            ctx.lineWidth = 0.8 + rng() * 1.1;
+            ctx.beginPath();
+            ctx.moveTo(x, 151 + rng() * 5);
+            ctx.lineTo(x + (rng() - 0.5) * 10, 151 + depth);
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        // Near snow-covered ridge.
+        ctx.fillStyle = 'rgba(75, 92, 111, 0.98)';
+        periodicSilhouette(ctx, width, height, 169, [
+            { amp: 5, cycles: 4, phase: 0.3 },
+            { amp: 3.5, cycles: 11, phase: 1.2 },
+            { amp: 1.6, cycles: 27, phase: 2.4 }
+        ]);
+
+        const nearSnow = [
+            [92, 166, 100, 20], [330, 168, 128, 26], [564, 167, 96, 17],
+            [760, 168, 120, 23], [954, 166, 88, 18]
+        ];
+        nearSnow.forEach((spec) => {
+            drawPeak(spec[0], spec[1], spec[2], spec[3], 'rgba(86, 104, 124, 0.96)', 'rgba(213, 226, 236, 0.94)');
+        });
+
+        // Cold mist so the bottom blends into the scene fog.
+        const haze = ctx.createLinearGradient(0, 164, 0, height);
+        haze.addColorStop(0, 'rgba(49, 63, 78, 0)');
+        haze.addColorStop(0.45, 'rgba(49, 63, 78, 0.78)');
+        haze.addColorStop(1, 'rgba(35, 47, 60, 0.98)');
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, 164, width, height - 164);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.ClampToEdgeWrapping;
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 2;
+        return texture;
+    }
+
     function makeHorizonTexture(THREE, plan) {
-        return plan.biomeId === 'sunstone-canyon'
-            ? makeSunstoneHorizonTexture(THREE, plan)
-            : makeVerdantHorizonTexture(THREE, plan);
+        if (plan.biomeId === 'sunstone-canyon') return makeSunstoneHorizonTexture(THREE, plan);
+        if (plan.biomeId === 'frostspire') return makeFrostspireHorizonTexture(THREE, plan);
+        return makeVerdantHorizonTexture(THREE, plan);
     }
 
     function buildHorizon(THREE, plan) {
@@ -1232,6 +1816,8 @@
 
     function buildAmbient(THREE, plan) {
         const rng = makeRng((plan.seed ^ 0x1eafc0de) >>> 0);
+        const dust = plan.ambientId === 'dust-motes';
+        const snow = plan.ambientId === 'snow-motes';
         const baseX = new Float32Array(AMBIENT_COUNT);
         const baseZ = new Float32Array(AMBIENT_COUNT);
         const baseY = new Float32Array(AMBIENT_COUNT);
@@ -1240,7 +1826,7 @@
         for (let i = 0; i < AMBIENT_COUNT; i++) {
             baseX[i] = rng() * AMBIENT_SPAN_X;
             baseZ[i] = rng() * AMBIENT_SPAN_Z;
-            baseY[i] = 24 + rng() * 225;
+            baseY[i] = snow ? 18 + rng() * 282 : 24 + rng() * 225;
             phase[i] = rng() * Math.PI * 2;
             positions[i * 3] = 0;
             positions[i * 3 + 1] = baseY[i];
@@ -1249,15 +1835,14 @@
         const geometry = new THREE.BufferGeometry();
         geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
-        const dust = plan.ambientId === 'dust-motes';
         const texture = makeAmbientTexture(THREE);
         const material = new THREE.PointsMaterial({
             map: texture || null,
-            color: dust ? 0xffdfa8 : 0xf6ecac,
-            size: dust ? 2.2 : 2.6,
+            color: snow ? 0xeaf6ff : (dust ? 0xffdfa8 : 0xf6ecac),
+            size: snow ? 2.1 : (dust ? 2.2 : 2.6),
             sizeAttenuation: true,
             transparent: true,
-            opacity: dust ? 0.58 : 0.72,
+            opacity: snow ? 0.68 : (dust ? 0.58 : 0.72),
             depthWrite: false,
             alphaTest: 0.03,
             fog: false,
@@ -1275,6 +1860,10 @@
             phase,
             spanX: AMBIENT_SPAN_X,
             spanZ: AMBIENT_SPAN_Z,
+            motion: snow ? 'snow' : 'float',
+            fallSpeed: snow ? 24 : 0,
+            topY: snow ? 300 : 0,
+            bottomY: snow ? 18 : 0,
             texture
         };
         return points;
@@ -1336,7 +1925,7 @@
         root.add(horizon.mesh);
 
         let ambient = null;
-        if (plan.ambientId === 'leaf-motes' || plan.ambientId === 'dust-motes') {
+        if (plan.ambientId === 'leaf-motes' || plan.ambientId === 'dust-motes' || plan.ambientId === 'snow-motes') {
             ambient = buildAmbient(THREE, plan);
             materials.add(ambient.material);
             if (ambient.material.map) textures.add(ambient.material.map);
