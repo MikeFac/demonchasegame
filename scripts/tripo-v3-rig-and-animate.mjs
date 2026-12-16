@@ -17,8 +17,9 @@ const sourceDir = path.resolve(
 const outputDir = path.join(sourceDir, 'rigged-and-animated');
 const rigDir = path.join(outputDir, 'rig');
 const animationDir = path.join(outputDir, 'animations');
+const skipAnimations = process.env.TRIPO_SKIP_ANIMATIONS === '1';
 const rigCreditCap = 30;
-const animationCreditCap = 50;
+const animationCreditCap = skipAnimations ? 0 : 50;
 const totalCreditCap = rigCreditCap + animationCreditCap;
 const pollIntervalMs = 3000;
 const pollTimeoutMs = 20 * 60 * 1000;
@@ -325,54 +326,61 @@ async function main() {
     }
     const rigDownloads = await downloadOutputs(rigTask.output, rigDir);
 
-    const animationPayload = {
-        input: rigTaskId,
-        animations: animations.map((item) => item.preset),
-        out_format: 'glb',
-        bake_animation: true,
-        export_with_geometry: true,
-        animate_in_place: true
-    };
-    const existingAnimationRequest = await readJsonIfPresent(path.join(animationDir, 'request.json'));
-    const animationTaskId = existingAnimationRequest?.taskId
-        || await postTask('/animations/retarget', animationPayload);
-    if (!existingAnimationRequest) {
+    let animationTaskId = null;
+    let animationTask = null;
+    let animationDownloads = [];
+    if (!skipAnimations) {
+        const animationPayload = {
+            input: rigTaskId,
+            animations: animations.map((item) => item.preset),
+            out_format: 'glb',
+            bake_animation: true,
+            export_with_geometry: true,
+            animate_in_place: true
+        };
+        const existingAnimationRequest = await readJsonIfPresent(path.join(animationDir, 'request.json'));
+        animationTaskId = existingAnimationRequest?.taskId
+            || await postTask('/animations/retarget', animationPayload);
+        if (!existingAnimationRequest) {
+            await fs.writeFile(
+                path.join(animationDir, 'request.json'),
+                `${JSON.stringify({
+                    api: 'v3',
+                    endpoint: '/animations/retarget',
+                    rigTaskId,
+                    taskId: animationTaskId,
+                    creditCap: animationCreditCap,
+                    roles: animations,
+                    payload: animationPayload
+                }, null, 2)}\n`,
+                { flag: 'wx' }
+            );
+            console.log(`Created animation task ${animationTaskId}`);
+        } else {
+            console.log(`Resuming animation task ${animationTaskId}`);
+        }
+        animationTask = await pollTask(animationTaskId, 'Animation retarget');
         await fs.writeFile(
-            path.join(animationDir, 'request.json'),
-            `${JSON.stringify({
-                api: 'v3',
-                endpoint: '/animations/retarget',
-                rigTaskId,
-                taskId: animationTaskId,
-                creditCap: animationCreditCap,
-                roles: animations,
-                payload: animationPayload
-            }, null, 2)}\n`,
-            { flag: 'wx' }
+            path.join(animationDir, 'task.json'),
+            `${JSON.stringify(animationTask, null, 2)}\n`
         );
-        console.log(`Created animation task ${animationTaskId}`);
+        if (Number.isFinite(animationTask.credits_consumed)
+            && animationTask.credits_consumed > animationCreditCap) {
+            throw new Error(
+                `Animation retarget consumed ${animationTask.credits_consumed} credits, above the ${animationCreditCap}-credit cap`
+            );
+        }
+        animationDownloads = await downloadOutputs(
+            animationTask.output,
+            animationDir,
+            animations.map((item) => item.role)
+        );
     } else {
-        console.log(`Resuming animation task ${animationTaskId}`);
+        console.log('Skipping animation retarget (TRIPO_SKIP_ANIMATIONS=1); rig only.');
     }
-    const animationTask = await pollTask(animationTaskId, 'Animation retarget');
-    await fs.writeFile(
-        path.join(animationDir, 'task.json'),
-        `${JSON.stringify(animationTask, null, 2)}\n`
-    );
-    if (Number.isFinite(animationTask.credits_consumed)
-        && animationTask.credits_consumed > animationCreditCap) {
-        throw new Error(
-            `Animation retarget consumed ${animationTask.credits_consumed} credits, above the ${animationCreditCap}-credit cap`
-        );
-    }
-    const animationDownloads = await downloadOutputs(
-        animationTask.output,
-        animationDir,
-        animations.map((item) => item.role)
-    );
 
     const balanceAfter = await fetchJson(`${apiBase}/account/balance`);
-    const creditsConsumed = (rigTask.credits_consumed || 0) + (animationTask.credits_consumed || 0);
+    const creditsConsumed = (rigTask.credits_consumed || 0) + (animationTask?.credits_consumed || 0);
     if (creditsConsumed > totalCreditCap) {
         throw new Error(`Combined tasks consumed ${creditsConsumed} credits, above the ${totalCreditCap}-credit cap`);
     }
@@ -383,10 +391,11 @@ async function main() {
         rigModel: rigPayload.model,
         rigType: rigPayload.rig_type,
         rigSpec: rigPayload.spec,
-        animations,
+        animations: skipAnimations ? [] : animations,
         animateInPlace: true,
+        animationsSkipped: skipAnimations,
         rigCredits: rigTask.credits_consumed,
-        animationCredits: animationTask.credits_consumed,
+        animationCredits: animationTask ? animationTask.credits_consumed : 0,
         totalCredits: creditsConsumed,
         balanceBefore: balanceBefore.balance,
         balanceAfter: balanceAfter.balance,

@@ -1,0 +1,826 @@
+{
+  "assetDir": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated",
+  "poses": [
+    {
+      "role": "idle",
+      "normalizedTime": 0,
+      "passed": true,
+      "animation": {
+        "name": "idle",
+        "duration": 15.3667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.439,
+          0.15,
+          -1.26
+        ],
+        "max": [
+          1.731,
+          2.811,
+          0.478
+        ],
+        "size": [
+          3.169,
+          2.661,
+          1.737
+        ],
+        "center": [
+          0.146,
+          1.481,
+          -0.391
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/idle-00/shot-0.png"
+    },
+    {
+      "role": "idle",
+      "normalizedTime": 0.25,
+      "passed": true,
+      "animation": {
+        "name": "idle",
+        "duration": 15.3667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.407,
+          0.131,
+          -1.291
+        ],
+        "max": [
+          1.761,
+          2.809,
+          0.473
+        ],
+        "size": [
+          3.168,
+          2.678,
+          1.764
+        ],
+        "center": [
+          0.177,
+          1.47,
+          -0.409
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/idle-25/shot-0.png"
+    },
+    {
+      "role": "idle",
+      "normalizedTime": 0.5,
+      "passed": true,
+      "animation": {
+        "name": "idle",
+        "duration": 15.3667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.349,
+          0.183,
+          -1.489
+        ],
+        "max": [
+          1.759,
+          2.778,
+          0.464
+        ],
+        "size": [
+          3.108,
+          2.595,
+          1.953
+        ],
+        "center": [
+          0.205,
+          1.481,
+          -0.513
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/idle-50/shot-0.png"
+    },
+    {
+      "role": "idle",
+      "normalizedTime": 0.75,
+      "passed": true,
+      "animation": {
+        "name": "idle",
+        "duration": 15.3667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.292,
+          0.095,
+          -1.528
+        ],
+        "max": [
+          1.769,
+          2.768,
+          0.473
+        ],
+        "size": [
+          3.061,
+          2.673,
+          2
+        ],
+        "center": [
+          0.239,
+          1.431,
+          -0.527
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/idle-75/shot-0.png"
+    },
+    {
+      "role": "walk",
+      "normalizedTime": 0,
+      "passed": true,
+      "animation": {
+        "name": "walk",
+        "duration": 2.3667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.275,
+          -0.099,
+          -0.953
+        ],
+        "max": [
+          1.728,
+          2.77,
+          0.807
+        ],
+        "size": [
+          3.003,
+          2.869,
+          1.759
+        ],
+        "center": [
+          0.227,
+          1.335,
+          -0.073
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/walk-00/shot-0.png"
+    },
+    {
+      "role": "walk",
+      "normalizedTime": 0.25,
+      "passed": true,
+      "animation": {
+        "name": "walk",
+        "duration": 2.3667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.347,
+          0.01,
+          -1.024
+        ],
+        "max": [
+          1.601,
+          2.78,
+          0.826
+        ],
+        "size": [
+          2.948,
+          2.77,
+          1.851
+        ],
+        "center": [
+          0.127,
+          1.395,
+          -0.099
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/walk-25/shot-0.png"
+    },
+    {
+      "role": "walk",
+      "normalizedTime": 0.5,
+      "passed": true,
+      "animation": {
+        "name": "walk",
+        "duration": 2.3667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.318,
+          -0.051,
+          -0.945
+        ],
+        "max": [
+          1.76,
+          2.776,
+          0.822
+        ],
+        "size": [
+          3.077,
+          2.827,
+          1.767
+        ],
+        "center": [
+          0.221,
+          1.362,
+          -0.062
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/walk-50/shot-0.png"
+    },
+    {
+      "role": "walk",
+      "normalizedTime": 0.75,
+      "passed": true,
+      "animation": {
+        "name": "walk",
+        "duration": 2.3667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.282,
+          -0.047,
+          -1.085
+        ],
+        "max": [
+          1.592,
+          2.774,
+          0.836
+        ],
+        "size": [
+          2.874,
+          2.82,
+          1.921
+        ],
+        "center": [
+          0.155,
+          1.363,
+          -0.125
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/walk-75/shot-0.png"
+    },
+    {
+      "role": "attack",
+      "normalizedTime": 0,
+      "passed": true,
+      "animation": {
+        "name": "slash",
+        "duration": 6.6,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.236,
+          0.001,
+          -1.439
+        ],
+        "max": [
+          1.912,
+          2.64,
+          0.72
+        ],
+        "size": [
+          3.147,
+          2.64,
+          2.159
+        ],
+        "center": [
+          0.338,
+          1.321,
+          -0.359
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/attack-00/shot-0.png"
+    },
+    {
+      "role": "attack",
+      "normalizedTime": 0.25,
+      "passed": true,
+      "animation": {
+        "name": "slash",
+        "duration": 6.6,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.64,
+          0.158,
+          -1.106
+        ],
+        "max": [
+          1.796,
+          2.817,
+          0.899
+        ],
+        "size": [
+          3.436,
+          2.659,
+          2.005
+        ],
+        "center": [
+          0.078,
+          1.487,
+          -0.103
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/attack-25/shot-0.png"
+    },
+    {
+      "role": "attack",
+      "normalizedTime": 0.5,
+      "passed": true,
+      "animation": {
+        "name": "slash",
+        "duration": 6.6,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -0.878,
+          0.167,
+          -1.948
+        ],
+        "max": [
+          2.106,
+          2.559,
+          0.733
+        ],
+        "size": [
+          2.984,
+          2.392,
+          2.681
+        ],
+        "center": [
+          0.614,
+          1.363,
+          -0.608
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/attack-50/shot-0.png"
+    },
+    {
+      "role": "attack",
+      "normalizedTime": 0.75,
+      "passed": true,
+      "animation": {
+        "name": "slash",
+        "duration": 6.6,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.283,
+          0.06,
+          -1.4
+        ],
+        "max": [
+          1.902,
+          2.629,
+          0.75
+        ],
+        "size": [
+          3.185,
+          2.569,
+          2.15
+        ],
+        "center": [
+          0.309,
+          1.345,
+          -0.325
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/attack-75/shot-0.png"
+    },
+    {
+      "role": "hit",
+      "normalizedTime": 0,
+      "passed": true,
+      "animation": {
+        "name": "hurt",
+        "duration": 13.8667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -0.09,
+          -0.993,
+          -1.946
+        ],
+        "max": [
+          2.173,
+          1.624,
+          0.67
+        ],
+        "size": [
+          2.263,
+          2.617,
+          2.616
+        ],
+        "center": [
+          1.042,
+          0.315,
+          -0.638
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/hit-00/shot-0.png"
+    },
+    {
+      "role": "hit",
+      "normalizedTime": 0.25,
+      "passed": true,
+      "animation": {
+        "name": "hurt",
+        "duration": 13.8667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          0.286,
+          -1.001,
+          -1.684
+        ],
+        "max": [
+          2.079,
+          1.646,
+          0.687
+        ],
+        "size": [
+          1.792,
+          2.647,
+          2.372
+        ],
+        "center": [
+          1.182,
+          0.322,
+          -0.499
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/hit-25/shot-0.png"
+    },
+    {
+      "role": "hit",
+      "normalizedTime": 0.5,
+      "passed": true,
+      "animation": {
+        "name": "hurt",
+        "duration": 13.8667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          0.292,
+          -1.13,
+          -1.598
+        ],
+        "max": [
+          2.08,
+          1.733,
+          0.689
+        ],
+        "size": [
+          1.789,
+          2.863,
+          2.287
+        ],
+        "center": [
+          1.186,
+          0.301,
+          -0.455
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/hit-50/shot-0.png"
+    },
+    {
+      "role": "hit",
+      "normalizedTime": 0.75,
+      "passed": true,
+      "animation": {
+        "name": "hurt",
+        "duration": 13.8667,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          0.27,
+          -0.899,
+          -1.748
+        ],
+        "max": [
+          2.069,
+          1.606,
+          0.678
+        ],
+        "size": [
+          1.799,
+          2.505,
+          2.427
+        ],
+        "center": [
+          1.169,
+          0.353,
+          -0.535
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/hit-75/shot-0.png"
+    },
+    {
+      "role": "death",
+      "normalizedTime": 0,
+      "passed": true,
+      "animation": {
+        "name": "fall",
+        "duration": 3.0333,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          0.151,
+          -0.385,
+          -1.969
+        ],
+        "max": [
+          1.946,
+          2.557,
+          0.72
+        ],
+        "size": [
+          1.796,
+          2.942,
+          2.689
+        ],
+        "center": [
+          1.049,
+          1.086,
+          -0.624
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/death-00/shot-0.png"
+    },
+    {
+      "role": "death",
+      "normalizedTime": 0.25,
+      "passed": true,
+      "animation": {
+        "name": "fall",
+        "duration": 3.0333,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -0.264,
+          -0.433,
+          -1.91
+        ],
+        "max": [
+          1.831,
+          2.557,
+          0.925
+        ],
+        "size": [
+          2.095,
+          2.99,
+          2.836
+        ],
+        "center": [
+          0.783,
+          1.062,
+          -0.492
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/death-25/shot-0.png"
+    },
+    {
+      "role": "death",
+      "normalizedTime": 0.5,
+      "passed": true,
+      "animation": {
+        "name": "fall",
+        "duration": 3.0333,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -0.873,
+          -1.507,
+          -1.438
+        ],
+        "max": [
+          1.891,
+          2.248,
+          1.16
+        ],
+        "size": [
+          2.764,
+          3.755,
+          2.598
+        ],
+        "center": [
+          0.509,
+          0.371,
+          -0.139
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/death-50/shot-0.png"
+    },
+    {
+      "role": "death",
+      "normalizedTime": 0.75,
+      "passed": true,
+      "animation": {
+        "name": "fall",
+        "duration": 3.0333,
+        "tracks": 234
+      },
+      "scene": {
+        "meshes": 1,
+        "skinnedMeshes": 1,
+        "bones": 78,
+        "uniqueJoints": 78,
+        "materials": 1
+      },
+      "bounds": {
+        "min": [
+          -1.087,
+          -1.313,
+          -1.644
+        ],
+        "max": [
+          2.197,
+          1.162,
+          1.334
+        ],
+        "size": [
+          3.284,
+          2.475,
+          2.978
+        ],
+        "center": [
+          0.555,
+          -0.076,
+          -0.155
+        ]
+      },
+      "errors": [],
+      "screenshot": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated/deformation-test/animated/death-75/shot-0.png"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,20 @@
+{
+  "taskId": "94ff643f-d6fc-4dfb-a3c4-809ffd3ada7e",
+  "status": "success",
+  "model": "P1-20260311",
+  "sourceImage": "output/imagegen/demon-reference-candidates-gpt-image-2/despair-a.png",
+  "outputDir": "output/tripo/despair-a-p1-5000-2026-12-16",
+  "creditsConsumed": 50,
+  "balanceBefore": 1200,
+  "balanceAfter": 1150,
+  "downloaded": [
+    {
+      "filename": "model_url.glb",
+      "bytes": 4805436
+    },
+    {
+      "filename": "rendered_image_url.webp",
+      "bytes": 118554
+    }
+  ]
+}

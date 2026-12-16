@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-16T00:15:57.130Z",
+  "directory": "output/tripo/unbelief-b-p1-5000-2026-12-16/rigged-and-animated",
+  "files": [
+    {
+      "filename": "animations/model_url.glb",
+      "bytes": 6194240,
+      "megabytes": 5.91,
+      "scenes": 1,
+      "nodes": 80,
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 5045,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "skins": 1,
+      "joints": 78,
+      "animationTargetNodes": 78,
+      "animations": [
+        {
+          "name": "fall",
+          "durationSeconds": 3.0333,
+          "channels": 234,
+          "samplers": 234
+        },
+        {
+          "name": "hurt",
+          "durationSeconds": 13.8667,
+          "channels": 234,
+          "samplers": 234
+        },
+        {
+          "name": "idle",
+          "durationSeconds": 15.3667,
+          "channels": 234,
+          "samplers": 234
+        },
+        {
+          "name": "slash",
+          "durationSeconds": 6.6,
+          "channels": 234,
+          "samplers": 234
+        },
+        {
+          "name": "walk",
+          "durationSeconds": 2.3667,
+          "channels": 234,
+          "samplers": 234
+        }
+      ]
+    },
+    {
+      "filename": "rig/model_url.glb",
+      "bytes": 4949732,
+      "megabytes": 4.72,
+      "scenes": 1,
+      "nodes": 80,
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 5045,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "skins": 1,
+      "joints": 78,
+      "animationTargetNodes": 0,
+      "animations": []
+    }
+  ]
+}

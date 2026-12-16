@@ -1,0 +1,19 @@
+{
+  "api": "v3",
+  "endpoint": "/generation/image-to-model",
+  "sourceImage": "output/imagegen/demon-reference-candidates-gpt-image-2/despair-a.png",
+  "fileToken": "file_5740e5a2-595b-4f97-86fa-490ffe0a97d5",
+  "taskId": "94ff643f-d6fc-4dfb-a3c4-809ffd3ada7e",
+  "maxCredits": 50,
+  "payload": {
+    "input": "file_5740e5a2-595b-4f97-86fa-490ffe0a97d5",
+    "model": "P1-20260311",
+    "texture": true,
+    "pbr": true,
+    "texture_alignment": "original_image",
+    "orientation": "align_image",
+    "enable_image_autofix": false,
+    "export_uv": true,
+    "face_limit": 5000
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-16T00:28:38.936Z",
+  "directory": "output/tripo/despair-a-p1-5000-2026-12-16/rigged-and-animated",
+  "files": [
+    {
+      "filename": "rig/model_url.glb",
+      "bytes": 4872280,
+      "megabytes": 4.65,
+      "scenes": 1,
+      "nodes": 80,
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 5038,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "skins": 1,
+      "joints": 78,
+      "animationTargetNodes": 0,
+      "animations": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "api": "v3",
+  "endpoint": "/animations/rig",
+  "sourceTaskId": "2b628621-632d-410c-93f9-e84faa9b35f9",
+  "taskId": "d5015ca5-d7c5-48ae-87ff-d55abba31709",
+  "creditCap": 30,
+  "payload": {
+    "input": "2b628621-632d-410c-93f9-e84faa9b35f9",
+    "model": "v2.5-20260210",
+    "rig_type": "biped",
+    "spec": "tripo",
+    "out_format": "glb"
+  }
+}

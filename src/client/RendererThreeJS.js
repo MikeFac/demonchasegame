@@ -295,9 +295,8 @@ class RendererThreeJS extends Renderer3D {
             const mixer = new THREE.AnimationMixer(model);
             const actions = new Map();
             for (const clip of prototype.clips) {
-                const normalized = this._normalizeClipName(clip.name);
-                const canonical = (config.clips || []).find((name) => normalized.includes(this._normalizeClipName(name)));
-                if (!canonical || actions.has(canonical)) continue;
+                const canonical = this._resolveClipRole(clip.name);
+                if (!canonical || !(config.clips || []).includes(canonical) || actions.has(canonical)) continue;
                 const action = mixer.clipAction(clip);
                 if (canonical === 'death') action.clampWhenFinished = true;
                 actions.set(canonical, action);
@@ -311,6 +310,23 @@ class RendererThreeJS extends Renderer3D {
 
     _normalizeClipName(name) {
         return String(name || '').trim().toLowerCase().replace(/[ ._-]+/g, '');
+    }
+
+    /**
+     * Map embedded clip names to the five game roles. Tripo returns both
+     * "preset:slash" style names and unprefixed names ("slash", "hurt",
+     * "fall") depending on the pipeline/version, so match known aliases rather
+     * than requiring an exact string.
+     */
+    _resolveClipRole(name) {
+        const normalized = this._normalizeClipName(name);
+        if (!normalized) return null;
+        if (normalized.includes('idle')) return 'idle';
+        if (normalized.includes('walk')) return 'walk';
+        if (normalized.includes('slash') || normalized.includes('attack') || normalized.includes('box')) return 'attack';
+        if (normalized.includes('hurt') || normalized.includes('hit')) return 'hit';
+        if (normalized.includes('death') || normalized.includes('fall') || normalized.includes('defeat')) return 'death';
+        return null;
     }
 
     _setAnimation(group, name) {

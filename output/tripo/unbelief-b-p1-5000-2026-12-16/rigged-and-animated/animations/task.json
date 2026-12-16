@@ -1,0 +1,29 @@
+{
+  "type": "animate_retarget",
+  "status": "success",
+  "progress": 100,
+  "input": {
+    "animations": [
+      "preset:idle",
+      "preset:walk",
+      "preset:slash",
+      "preset:hurt",
+      "preset:fall"
+    ],
+    "out_format": "glb",
+    "animate_in_place": true,
+    "original_model_id": "33e5b462-9df3-4b35-8c9d-af8f7100216c",
+    "export_with_geometry": true
+  },
+  "output": {
+    "model_url": "https://openapi-dl.data.tripo3d.com/tcli_a5567d48a6854bbcac1a6512ac2254cb/20261216/70d47214-d9b7-4b1d-9fca-6bdefb9152c2/tripo_retarget_70d47214-d9b7-4b1d-9fca-6bdefb9152c2.glb?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV9hNTU2N2Q0OGE2ODU0YmJjYWMxYTY1MTJhYzIyNTRjYi8yMDI2MTIxNi83MGQ0NzIxNC1kOWI3LTRiMWQtOWZjYS02YmRlZmI5MTUyYzIvdHJpcG9fcmV0YXJnZXRfNzBkNDcyMTQtZDliNy00YjFkLTlmY2EtNmJkZWZiOTE1MmMyLmdsYiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5NzQ2NjUwMn19fV19&Signature=NMee7E8QeEM0rqOrSjbExB40lH-BCAUbCgmvKk2zqwE2wxKEzObCEKgFMUmK4lg8aZahi8L2-GaMo5fIAou7Tqf6RRlVZdNxfHMR2Kv1AFEJtxY1pwwQkMyXZ1ZifElQdgLdc4o6bPdrVqCHY5TAouTKggnh4tGuJ0D5KtoxT4XDTcOLSNblCtbaeq0tFL7DoC7FyJlkgwRcD~6WNmrWsJHwYXKdZpYon0N88Fj0X4T74LIc59Ggu8nqbOaaSzkB3EcEJu7KLfH1qyAJ-~DzkCZzqXiG69FWMvlRucku0~5UEXmV57LW0Rh8PfNr3iHbSlIwBD3Xo3vOKkRI0xVBmg__&Key-Pair-Id=K1676C64NMVM2J"
+  },
+  "currency": "USD",
+  "task_id": "70d47214-d9b7-4b1d-9fca-6bdefb9152c2",
+  "created_at": "2026-12-16T00:14:46.400177Z",
+  "completed_at": "2026-12-16T00:15:02.045378Z",
+  "credits_consumed": 50,
+  "cost_amount": "0.50",
+  "files_expire_at": "2026-12-24T00:00:00Z",
+  "files_expired": false
+}

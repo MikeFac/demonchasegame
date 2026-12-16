@@ -1,0 +1,19 @@
+{
+  "api": "v3",
+  "endpoint": "/generation/image-to-model",
+  "sourceImage": "output/imagegen/demon-reference-candidates-gpt-image-2/infirmity-a.png",
+  "fileToken": "file_c5e59c12-97a6-42c7-9775-8c59f467e278",
+  "taskId": "584887fd-3d20-4dec-b06c-fda3ea6a1d1e",
+  "maxCredits": 50,
+  "payload": {
+    "input": "file_c5e59c12-97a6-42c7-9775-8c59f467e278",
+    "model": "P1-20260311",
+    "texture": true,
+    "pbr": true,
+    "texture_alignment": "original_image",
+    "orientation": "align_image",
+    "enable_image_autofix": false,
+    "export_uv": true,
+    "face_limit": 5000
+  }
+}

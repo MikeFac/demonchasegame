@@ -11,7 +11,7 @@
  *
  * Usage:
  *   node scripts/tripo-generate-demon-roster.mjs
- *   node scripts/tripo-generate-demon-roster.mjs --only Goliath
+ *   node scripts/tripo-generate-demon-roster.mjs --only Unbelief
  *   node scripts/tripo-generate-demon-roster.mjs --variants b
  *   node scripts/tripo-generate-demon-roster.mjs --execute --allow-partial
  */
@@ -36,38 +36,43 @@ const RIG_MODEL = 'v2.5-20260210';
 const RIG_SPEC = 'tripo';
 const P1_MODEL = 'P1-20260311';
 
-// README first-pass shortlist, except that the six already-integrated demons
-// were produced from B references. New runs default to the shortlist; pass
-// `--variants b` to keep all new characters on the B reference instead.
+// Regular demon roster in the order used by the game's DEMON_TYPES map.
+// Goliath is deliberately absent from this regular-demon batch, but its
+// generated Tripo output is retained for the separate David & Goliath story
+// boss rather than discarded.
+//
+// Variants come from the README first-pass shortlist, except that the six
+// already-integrated demons were produced from B references. New runs default
+// to the shortlist; pass `--variants b` to keep all new characters on B.
 const ROSTER = [
-    { type: 'Blindness', shortlist: 'a' },
-    { type: 'Condemnation', shortlist: 'b' },
-    { type: 'Confusion', shortlist: 'b' },
-    { type: 'Deception', shortlist: 'b' },
-    { type: 'Depression', shortlist: 'a' },
-    { type: 'Despair', shortlist: 'a' },
-    { type: 'Doubt', shortlist: 'b' },
     { type: 'Fear', shortlist: 'b' },
-    { type: 'Goliath', shortlist: 'a' },
+    { type: 'Condemnation', shortlist: 'b' },
+    { type: 'Unbelief', shortlist: 'b' },
     { type: 'Ignorance', shortlist: 'b' },
-    { type: 'Infirmity', shortlist: 'a' },
-    { type: 'Poverty', shortlist: 'a' },
-    { type: 'Pride', shortlist: 'a' },
-    { type: 'Shame', shortlist: 'b' },
+    { type: 'Depression', shortlist: 'a' },
     { type: 'Strife', shortlist: 'b' },
-    { type: 'Swarm', shortlist: 'a' },
+    { type: 'Confusion', shortlist: 'b' },
+    { type: 'Infirmity', shortlist: 'a' },
+    { type: 'Doubt', shortlist: 'b' },
+    { type: 'Deception', shortlist: 'b' },
+    { type: 'Despair', shortlist: 'a' },
+    { type: 'Pride', shortlist: 'a' },
     { type: 'Temptation', shortlist: 'b' },
-    { type: 'Unbelief', shortlist: 'b' }
+    { type: 'Poverty', shortlist: 'a' },
+    { type: 'Shame', shortlist: 'b' },
+    { type: 'Blindness', shortlist: 'a' },
+    { type: 'Swarm', shortlist: 'a' }
 ];
 
 function parseArgs(argv) {
-    const options = { execute: false, allowPartial: false, variants: 'shortlist', only: null, date: null };
+    const options = { execute: false, allowPartial: false, variants: 'shortlist', only: null, date: null, noAnimations: false };
     const today = new Date();
     options.date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
     for (let index = 0; index < argv.length; index++) {
         const arg = argv[index];
         if (arg === '--execute') options.execute = true;
         else if (arg === '--allow-partial') options.allowPartial = true;
+        else if (arg === '--no-animations') options.noAnimations = true;
         else if (arg === '--variants') options.variants = String(argv[++index] || '').toLowerCase();
         else if (arg.startsWith('--variants=')) options.variants = arg.split('=').slice(1).join('=').toLowerCase();
         else if (arg === '--only') options.only = String(argv[++index] || '').toLowerCase();
@@ -134,11 +139,11 @@ function stateFor(type) {
     return { integrated, outputDir, body, rig, animated };
 }
 
-function plannedSteps(state) {
+function plannedSteps(state, noAnimations) {
     const steps = [];
     if (!state.body) steps.push('body');
     if (!state.rig) steps.push('rig');
-    if (!state.animated) steps.push('animations');
+    if (!noAnimations && !state.animated) steps.push('animations');
     return steps;
 }
 
@@ -189,8 +194,9 @@ function printHelp() {
 Options:
   --execute            Actually submit paid Tripo work (default is a dry-run plan)
   --allow-partial      Process as many complete demons as the balance covers
+  --no-animations      Stop after body + rig (75 credits); defer the 50-credit animation pass
   --variants b         Use all B reference images instead of the README shortlist
-  --only <Type>        Limit the plan/run to one demon type, e.g. --only Goliath
+  --only <Type>        Limit the plan/run to one demon type, e.g. --only Unbelief
   --date <YYYY-MM-DD>  Date suffix for new output directories
 `);
 }
@@ -208,7 +214,7 @@ async function main() {
         const variant = options.variants === 'b' ? 'b' : entry.shortlist;
         const imagePath = path.join(imageRoot, `${entry.type.toLowerCase()}-${variant}.png`);
         const state = stateFor(entry.type);
-        const steps = state.integrated ? [] : plannedSteps(state);
+        const steps = state.integrated ? [] : plannedSteps(state, options.noAnimations);
         const proposedDir = state.outputDir || (state.integrated
             ? null
             : availableOutputDir(path.join(tripoRoot, `${entry.type.toLowerCase()}-${variant}-p1-5000-${options.date}`)));
@@ -243,6 +249,7 @@ async function main() {
     console.log(`Tripo demon roster — ${options.execute ? 'EXECUTE' : 'DRY RUN'}`);
     console.log(`Date suffix: ${options.date}`);
     console.log(`Reference selection: ${options.variants === 'b' ? 'all B' : 'README shortlist'}`);
+    console.log(`Scope: ${options.noAnimations ? 'body + rig only (animations deferred)' : 'body + rig + animations'}`);
     console.log(`Balance: ${balance == null ? 'unavailable (' + balanceError + ')' : balance + ' credits'}`);
     console.log('');
     console.log('Type          Variant  State                       Next steps              Cost   Image');
@@ -269,7 +276,7 @@ async function main() {
     console.log(`Pending demons: ${pending.length}; estimated cost: ${totalCost} credits.`);
 
     if (!pending.length) {
-        console.log('Nothing to do — every selected demon already has an animated GLB or an integration manifest entry.');
+        console.log('Nothing to do — every selected demon is already within the selected scope.');
         return;
     }
 
@@ -332,19 +339,24 @@ async function main() {
             remaining = await fetchBalance();
         }
 
-        if (!entry.state.rig || !entry.state.animated) {
-            const nextCost = (entry.state.rig ? 0 : COSTS.rig) + (entry.state.animated ? 0 : COSTS.animations);
+        const needsRig = !entry.state.rig;
+        const needsAnimations = !options.noAnimations && !entry.state.animated;
+        if (needsRig || needsAnimations) {
+            const nextCost = (needsRig ? COSTS.rig : 0) + (needsAnimations ? COSTS.animations : 0);
             if (remaining < nextCost) {
                 throw new Error(`Insufficient balance for ${entry.type} rig/animation step (${nextCost} credits).`);
             }
             runNode('tripo-v3-rig-and-animate.mjs', {
                 TRIPO_LOW_POLY_DIR: path.relative(projectRoot, outputDir),
                 TRIPO_RIG_MODEL: RIG_MODEL,
-                TRIPO_RIG_SPEC: RIG_SPEC
-            }, `${entry.type}: rig + animations`);
-            const animatedFile = path.join(outputDir, 'rigged-and-animated', 'animations', 'model_url.glb');
-            if (!exists(animatedFile)) {
-                throw new Error(`${entry.type}: rig/animation step did not produce ${path.relative(projectRoot, animatedFile)}`);
+                TRIPO_RIG_SPEC: RIG_SPEC,
+                TRIPO_SKIP_ANIMATIONS: options.noAnimations ? '1' : '0'
+            }, `${entry.type}: ${options.noAnimations ? 'rig only' : 'rig + animations'}`);
+            const expectedFile = path.join(
+                outputDir, 'rigged-and-animated', options.noAnimations ? 'rig' : 'animations', 'model_url.glb'
+            );
+            if (!exists(expectedFile)) {
+                throw new Error(`${entry.type}: rig/animation step did not produce ${path.relative(projectRoot, expectedFile)}`);
             }
             remaining = await fetchBalance();
         }
@@ -357,6 +369,11 @@ async function main() {
         return;
     }
 
+    if (options.noAnimations) {
+        console.log(`\nRig-only generation finished for ${processedCount} demon(s).`);
+        console.log('Animations were intentionally deferred. Run the rig/animation step later without --no-animations.');
+        return;
+    }
     console.log(`\nRequested generation finished for ${processedCount} demon(s). Before integrating any result:`);
     console.log('1. Run the deformation test and review its contact sheet.');
     console.log('2. Copy accepted GLBs into public/assets/3d/models/ and add them to the manifest.');

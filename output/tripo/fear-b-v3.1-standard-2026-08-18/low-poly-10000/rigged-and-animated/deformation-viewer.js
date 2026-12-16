@@ -4,12 +4,18 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const roles = ['idle', 'walk', 'attack', 'hit', 'death'];
 const roleClipNames = {
-    idle: ['preset:idle', 'preset:biped:idle'],
-    walk: ['preset:walk', 'preset:biped:walk'],
-    attack: ['preset:slash', 'preset:biped:box_01'],
-    hit: ['preset:hurt', 'preset:biped:hurt'],
-    death: ['preset:fall', 'preset:biped:defeat_02']
+    idle: ['idle'],
+    walk: ['walk'],
+    attack: ['slash', 'attack', 'box01'],
+    hit: ['hurt', 'hit'],
+    death: ['fall', 'death', 'defeat', 'defeat02']
 };
+function normalizeClipName(name) {
+    return String(name || '').toLowerCase()
+        .replace(/^preset:/, '')
+        .replace(/^biped:/, '')
+        .replace(/[^a-z0-9]+/g, '');
+}
 const params = new URLSearchParams(location.search);
 const sourceOverride = params.get('source');
 let roleIndex = Math.max(0, roles.indexOf(params.get('clip') || 'idle'));
@@ -127,9 +133,8 @@ async function loadRole() {
     try {
         const gltf = await new GLTFLoader().loadAsync(animationUrl());
         model = gltf.scene;
-        const expectedNames = roleClipNames[currentRole()] || [];
-        clip = gltf.animations.find((candidate) => expectedNames.includes(candidate.name))
-            || gltf.animations[roleIndex]
+        const expectedNames = (roleClipNames[currentRole()] || []).map(normalizeClipName);
+        clip = gltf.animations.find((candidate) => expectedNames.includes(normalizeClipName(candidate.name)))
             || gltf.animations[0]
             || null;
         if (!clip && !sourceOverride) throw new Error('GLB contains no animation clip');

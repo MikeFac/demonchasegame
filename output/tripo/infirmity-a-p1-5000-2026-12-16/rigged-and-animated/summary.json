@@ -1,0 +1,28 @@
+{
+  "sourceTaskId": "584887fd-3d20-4dec-b06c-fda3ea6a1d1e",
+  "rigTaskId": "222f4d11-6b71-46ed-8b40-85f294d34dfa",
+  "animationTaskId": null,
+  "rigModel": "v2.5-20260210",
+  "rigType": "biped",
+  "rigSpec": "tripo",
+  "animations": [],
+  "animateInPlace": true,
+  "animationsSkipped": true,
+  "rigCredits": 25,
+  "animationCredits": 0,
+  "totalCredits": 25,
+  "balanceBefore": 1100,
+  "balanceAfter": 1075,
+  "observedSharedBalanceDelta": 25,
+  "rigDownloads": [
+    {
+      "filename": "model_url.glb",
+      "bytes": 4372552
+    },
+    {
+      "filename": "rendered_image_url.webp",
+      "bytes": 94834
+    }
+  ],
+  "animationDownloads": []
+}

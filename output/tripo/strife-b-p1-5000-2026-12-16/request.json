@@ -1,0 +1,19 @@
+{
+  "api": "v3",
+  "endpoint": "/generation/image-to-model",
+  "sourceImage": "output/imagegen/demon-reference-candidates-gpt-image-2/strife-b.png",
+  "fileToken": "file_96c7b3f8-9022-40e8-b07a-69eea140e68d",
+  "taskId": "2b628621-632d-410c-93f9-e84faa9b35f9",
+  "maxCredits": 50,
+  "payload": {
+    "input": "file_96c7b3f8-9022-40e8-b07a-69eea140e68d",
+    "model": "P1-20260311",
+    "texture": true,
+    "pbr": true,
+    "texture_alignment": "original_image",
+    "orientation": "align_image",
+    "enable_image_autofix": false,
+    "export_uv": true,
+    "face_limit": 5000
+  }
+}

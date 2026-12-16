@@ -1,0 +1,20 @@
+{
+  "taskId": "584887fd-3d20-4dec-b06c-fda3ea6a1d1e",
+  "status": "success",
+  "model": "P1-20260311",
+  "sourceImage": "output/imagegen/demon-reference-candidates-gpt-image-2/infirmity-a.png",
+  "outputDir": "output/tripo/infirmity-a-p1-5000-2026-12-16",
+  "creditsConsumed": 50,
+  "balanceBefore": 1250,
+  "balanceAfter": 1200,
+  "downloaded": [
+    {
+      "filename": "model_url.glb",
+      "bytes": 4305868
+    },
+    {
+      "filename": "rendered_image_url.webp",
+      "bytes": 95556
+    }
+  ]
+}

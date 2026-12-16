@@ -70,6 +70,9 @@ try {
 
         const playerChecks = [];
         const walkStates = [];
+        const playerActions = playerGroup.userData.assetAnimation
+            ? Array.from(playerGroup.userData.assetAnimation.actions.keys()).sort()
+            : [];
         const angles = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
         const previous = {
             viewAngle: player.viewAngle,
@@ -132,6 +135,9 @@ try {
             monsterChecks.push({
                 assetKey,
                 rotationY: config.rotationY,
+                actions: wrapper.userData.assetAnimation
+                    ? Array.from(wrapper.userData.assetAnimation.actions.keys()).sort()
+                    : [],
                 samples
             });
             renderer._disposeEntityObject(wrapper);
@@ -140,6 +146,7 @@ try {
         return {
             player: playerChecks,
             walk: walkStates,
+            playerActions,
             monsters: monsterChecks,
             convention: renderer.assetManifest?.characterConvention || null
         };
@@ -157,6 +164,10 @@ try {
     });
     if (!(result.player || []).length) failures.push('no player orientation checks ran');
     if (!(result.monsters || []).length) failures.push('no authored monster orientation checks ran');
+    const expectedRoles = ['attack', 'death', 'hit', 'idle', 'walk'];
+    if (JSON.stringify(result.playerActions || []) !== JSON.stringify(expectedRoles)) {
+        failures.push(`player animation roles are ${JSON.stringify(result.playerActions)}, expected ${JSON.stringify(expectedRoles)}`);
+    }
     (result.monsters || []).forEach((check) => {
         check.samples.forEach((sample) => {
             if (!(sample.dot >= 0.999)) {
@@ -165,6 +176,9 @@ try {
         });
         if (Math.abs(check.rotationY + 1.5708) > 0.0001) {
             failures.push(`${check.assetKey} rotationY is ${check.rotationY}, expected -1.5708`);
+        }
+        if (JSON.stringify(check.actions || []) !== JSON.stringify(expectedRoles)) {
+            failures.push(`${check.assetKey} animation roles are ${JSON.stringify(check.actions)}, expected ${JSON.stringify(expectedRoles)}`);
         }
     });
     if (errors.length) failures.push('browser errors: ' + errors.join(' | '));

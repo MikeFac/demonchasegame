@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-16T00:23:15.574Z",
+  "directory": "output/tripo/despair-a-p1-5000-2026-12-16",
+  "files": [
+    {
+      "filename": "model_url.glb",
+      "bytes": 4805436,
+      "megabytes": 4.58,
+      "scenes": 1,
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 5038,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "skins": 0,
+      "joints": 0,
+      "animationTargetNodes": 0,
+      "animations": []
+    }
+  ]
+}

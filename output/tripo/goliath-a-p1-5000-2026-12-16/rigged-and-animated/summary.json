@@ -1,0 +1,53 @@
+{
+  "sourceTaskId": "a0393cfb-839b-4541-ac3b-31dcd5b4eea5",
+  "rigTaskId": "6f6df3e1-ed0c-48cc-aec1-cfe5a1591506",
+  "animationTaskId": "2ef91cc0-3be8-4c7d-9435-70a3dd4866d1",
+  "rigModel": "v2.5-20260210",
+  "rigType": "biped",
+  "rigSpec": "tripo",
+  "animations": [
+    {
+      "role": "idle",
+      "preset": "preset:idle"
+    },
+    {
+      "role": "walk",
+      "preset": "preset:walk"
+    },
+    {
+      "role": "attack",
+      "preset": "preset:slash"
+    },
+    {
+      "role": "hit",
+      "preset": "preset:hurt"
+    },
+    {
+      "role": "death",
+      "preset": "preset:fall"
+    }
+  ],
+  "animateInPlace": true,
+  "rigCredits": 25,
+  "animationCredits": 50,
+  "totalCredits": 75,
+  "balanceBefore": 1550,
+  "balanceAfter": 1475,
+  "observedSharedBalanceDelta": 75,
+  "rigDownloads": [
+    {
+      "filename": "model_url.glb",
+      "bytes": 4547936
+    },
+    {
+      "filename": "rendered_image_url.webp",
+      "bytes": 104766
+    }
+  ],
+  "animationDownloads": [
+    {
+      "filename": "model_url.glb",
+      "bytes": 5789348
+    }
+  ]
+}

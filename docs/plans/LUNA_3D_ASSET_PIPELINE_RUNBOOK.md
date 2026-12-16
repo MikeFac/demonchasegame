@@ -113,8 +113,15 @@ npm run test:character-orientation
 ```
 
 The test checks the player's forward axis at four view angles, confirms the walk
-clip is active while moving, and checks every authored demon faces a player on
-two sides.
+clip is active while moving, checks every authored demon faces a player on two
+sides, and asserts that all five action roles (idle, walk, attack, hit, death)
+are mapped.
+
+Clip names vary between Tripo outputs (`preset:idle`/`preset:slash`/`preset:hurt`/
+`preset:fall` in older files, `idle`/`slash`/`hurt`/`fall` in newer ones).
+`RendererThreeJS._resolveClipRole()` maps both forms to the five canonical
+roles; before this was fixed, attack/hit/death silently fell back to idle. The
+deformation viewer was updated with the same role-based clip matching.
 
 ## Remaining demon roster runner
 
@@ -126,22 +133,49 @@ character:
 node scripts/tripo-generate-demon-roster.mjs
 
 # Plan for one demon, or for all B references
-node scripts/tripo-generate-demon-roster.mjs --only Goliath
+node scripts/tripo-generate-demon-roster.mjs --only Unbelief
 node scripts/tripo-generate-demon-roster.mjs --variants b
+
+# Cost-limited pass: 75 credits per demon (body + rig), animation deferred
+node scripts/tripo-generate-demon-roster.mjs --no-animations
 
 # Paid execution. Requires enough balance to cover the whole selected plan,
 # unless --allow-partial is passed (which only runs complete affordable demons).
 node scripts/tripo-generate-demon-roster.mjs --execute --allow-partial
 ```
 
-The wrapper reads the current `public/assets/3d/manifest.json`, skips types that
-are already integrated, reuses any existing P1 output directory, reports body /
-rig / animation state, and accounts for 50 + 25 + 50 credits per missing demon.
+The wrapper covers the regular demon set from `game.js` (not Goliath, which is
+the separate David & Goliath story boss; Goliath's generated output is retained
+at `output/tripo/goliath-a-p1-5000-2026-12-16` for that mission). It reads the current `public/assets/3d/manifest.json`, skips
+types that are already integrated, reuses any existing P1 output directory,
+reports body / rig / animation state, and accounts for 50 + 25 + 50 credits per
+missing demon. `--no-animations` skips the 50-credit animation stage and uses
+the rig-only mode described below.
 It wraps `tripo-v3-image-to-model.mjs` and `tripo-v3-rig-and-animate.mjs`; it
 does not add anything to the manifest and does not run the deformation gate.
 The default reference choice is the first-pass shortlist from the demon
 reference README; `--variants b` keeps every new character on the B references
 used by the six already-integrated demons.
+
+### Rig without animations
+
+To create a biped rig now and defer animation, set `TRIPO_SKIP_ANIMATIONS=1`
+when running the rig script:
+
+```bash
+TRIPO_LOW_POLY_DIR='output/tripo/<character>-p1-5000-<date>' \
+TRIPO_RIG_MODEL='v2.5-20260210' \
+TRIPO_RIG_SPEC='tripo' \
+TRIPO_SKIP_ANIMATIONS=1 \
+node scripts/tripo-v3-rig-and-animate.mjs
+```
+
+That spends 25 credits and downloads the rigged GLB under
+`rigged-and-animated/rig/model_url.glb`; it writes `animationsSkipped: true` in
+the summary. Later, rerun the same command without `TRIPO_SKIP_ANIMATIONS` to
+resume from the existing rig and purchase only the five-clip retarget (50
+credits). The resulting rig-only asset is not ready to integrate until the
+animation pass and deformation test are complete.
 
 ## The reliable body-generation recipe
 

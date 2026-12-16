@@ -1,0 +1,23 @@
+{
+  "type": "animate_rig",
+  "status": "success",
+  "progress": 100,
+  "input": {
+    "spec": "tripo",
+    "topology": "biped",
+    "out_format": "glb",
+    "original_model_id": "566b1d03-c8fa-424f-9625-68cb10fb66e9"
+  },
+  "output": {
+    "model_url": "https://openapi-dl.data.tripo3d.com/tcli_a5567d48a6854bbcac1a6512ac2254cb/20261216/33e5b462-9df3-4b35-8c9d-af8f7100216c/tripo_rigging_33e5b462-9df3-4b35-8c9d-af8f7100216c.glb?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV9hNTU2N2Q0OGE2ODU0YmJjYWMxYTY1MTJhYzIyNTRjYi8yMDI2MTIxNi8zM2U1YjQ2Mi05ZGYzLTRiMzUtOGM5ZC1hZjhmNzEwMDIxNmMvdHJpcG9fcmlnZ2luZ18zM2U1YjQ2Mi05ZGYzLTRiMzUtOGM5ZC1hZjhmNzEwMDIxNmMuZ2xiIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk3NDY2NDgzfX19XX0_&Signature=DXbjx5sJYQTqqEzk5EdOXSxLVn1kYcEXCpxZyk3o4-Wxvl3T5zUfrrMiU7N1Gi8cqxT8UsrYsJDpS0Tbhi8gL7PD2ubo~xJOofRu65oXShg-p6Huqrj6IiOp146ztVwClHi9j6fAN9YR4Q8yaIn2qxwt1ksW2ZAZTIhfd9gIyEiWIeUe29RUkc4U6mvNkP8b6poDj8r7qYbvQMuv2J7FfNVsLt8xR4M3Hf0suZaD5YXR-2NrykqCpw7ku~2XSpBqN5u2pIo89EzGLkeBgZfvsx3Fa43FqTsvUwRZVshvT~ep1P2R~OMiqTop9l25q~uX1zyzxQAohRxXu8dhKA8NCQ__&Key-Pair-Id=K1676C64NMVM2J",
+    "rendered_image_url": "https://openapi-dl.data.tripo3d.com/tcli_a5567d48a6854bbcac1a6512ac2254cb/20261216/33e5b462-9df3-4b35-8c9d-af8f7100216c/legacy_mesh.webp?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV9hNTU2N2Q0OGE2ODU0YmJjYWMxYTY1MTJhYzIyNTRjYi8yMDI2MTIxNi8zM2U1YjQ2Mi05ZGYzLTRiMzUtOGM5ZC1hZjhmNzEwMDIxNmMvbGVnYWN5X21lc2gud2VicCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5NzQ2NjQ4M319fV19&Signature=OMao5orChqtCZv4mS1O5Q~0GlQEOeWeArsBy8vVHDAIUZ~la7MojP56Wl5~FBFtI6F3B5YFXMpCzATmYrXdFFU0mMjUtelGLSvxn54j~tqPzjEEITmNXojKzYAAU-pDvTdyZh~xg7xEBoXFkbMIbnwBBq8DpWA2n~R8MhYKRjDLNO-olKOU6Jpx1mAS90yXSbPDdYraeuT3FvF730l4D0SxgfplHLi7p0fgjmvT8K1QRiH2lTunUiv~6EDDPfpSzCWwcQk4ispadA0QRcMKJ1d86pb-TusMOt2cfXwKEYbvF3V8~xDmQOnc2hVeF1HUaWS4KhWvSAPR1YSSzA-aIJw__&Key-Pair-Id=K1676C64NMVM2J"
+  },
+  "currency": "USD",
+  "task_id": "33e5b462-9df3-4b35-8c9d-af8f7100216c",
+  "created_at": "2026-12-16T00:14:33.638189Z",
+  "completed_at": "2026-12-16T00:14:40.443843Z",
+  "credits_consumed": 25,
+  "cost_amount": "0.25",
+  "files_expire_at": "2026-12-24T00:00:00Z",
+  "files_expired": false
+}
