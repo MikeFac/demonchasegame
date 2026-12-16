@@ -7,7 +7,13 @@
       "fallback": "procedural-player",
       "triangleBudget": 6000,
       "textureBudget": 2048,
-      "clips": ["idle", "walk", "attack", "hit", "death"],
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ],
       "rotationY": -1.5708
     },
     "monster.fear": {
@@ -19,7 +25,13 @@
       "height": 70,
       "scale": 1,
       "rotationY": -1.5708,
-      "clips": ["idle", "walk", "attack", "hit", "death"]
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.doubt": {
       "source": "models/doubt-v25-animated.glb",
@@ -28,7 +40,13 @@
       "textureBudget": 2048,
       "materialBudget": 1,
       "rotationY": -1.5708,
-      "clips": ["idle", "walk", "attack", "hit", "death"]
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.condemnation": {
       "source": "models/condemnation-v25-animated.glb",
@@ -37,7 +55,13 @@
       "textureBudget": 2048,
       "materialBudget": 1,
       "rotationY": -1.5708,
-      "clips": ["idle", "walk", "attack", "hit", "death"]
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.confusion": {
       "source": "models/confusion-v25-animated.glb",
@@ -46,7 +70,13 @@
       "textureBudget": 2048,
       "materialBudget": 1,
       "rotationY": -1.5708,
-      "clips": ["idle", "walk", "attack", "hit", "death"]
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.deception": {
       "source": "models/deception-v25-animated.glb",
@@ -55,7 +85,13 @@
       "textureBudget": 2048,
       "materialBudget": 1,
       "rotationY": -1.5708,
-      "clips": ["idle", "walk", "attack", "hit", "death"]
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.ignorance": {
       "source": "models/ignorance-v25-animated.glb",
@@ -64,7 +100,91 @@
       "textureBudget": 2048,
       "materialBudget": 1,
       "rotationY": -1.5708,
-      "clips": ["idle", "walk", "attack", "hit", "death"]
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    "monster.unbelief": {
+      "source": "models/unbelief-v25-animated.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    "monster.depression": {
+      "source": "models/depression-v25-rigged.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": []
+    },
+    "monster.strife": {
+      "source": "models/strife-v25-rigged.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": []
+    },
+    "monster.infirmity": {
+      "source": "models/infirmity-v25-rigged.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": []
+    },
+    "monster.despair": {
+      "source": "models/despair-v25-rigged.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": []
+    },
+    "monster.goliath": {
+      "source": "models/goliath-v25-animated.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     }
   },
   "characterConvention": {

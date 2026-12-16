@@ -135,6 +135,7 @@ try {
             monsterChecks.push({
                 assetKey,
                 rotationY: config.rotationY,
+                expectedActions: Array.from(new Set(config.clips || [])).sort(),
                 actions: wrapper.userData.assetAnimation
                     ? Array.from(wrapper.userData.assetAnimation.actions.keys()).sort()
                     : [],
@@ -177,8 +178,9 @@ try {
         if (Math.abs(check.rotationY + 1.5708) > 0.0001) {
             failures.push(`${check.assetKey} rotationY is ${check.rotationY}, expected -1.5708`);
         }
-        if (JSON.stringify(check.actions || []) !== JSON.stringify(expectedRoles)) {
-            failures.push(`${check.assetKey} animation roles are ${JSON.stringify(check.actions)}, expected ${JSON.stringify(expectedRoles)}`);
+        const expectedMonsterRoles = check.expectedActions || expectedRoles;
+        if (JSON.stringify(check.actions || []) !== JSON.stringify(expectedMonsterRoles)) {
+            failures.push(`${check.assetKey} animation roles are ${JSON.stringify(check.actions)}, expected ${JSON.stringify(expectedMonsterRoles)}`);
         }
     });
     if (errors.length) failures.push('browser errors: ' + errors.join(' | '));
