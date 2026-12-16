@@ -46,6 +46,45 @@
                 fogNearFirstPerson: 280,
                 fogFarFirstPerson: 980
             }
+        },
+        'sunstone-canyon': {
+            id: 'sunstone-canyon',
+            label: 'Sunstone Canyon',
+            version: 1,
+            aliases: ['sunstone', 'sunstone-canyon', 'canyon', 'desert', 'sandstone', 'earth'],
+            barrierFamilies: {
+                thin: [
+                    { id: 'sandstone-cliff', weight: 0.58 },
+                    { id: 'sunbrick-ruin', weight: 0.42 }
+                ],
+                block: [
+                    { id: 'sandstone-cliff', weight: 0.56 },
+                    { id: 'sunbrick-ruin', weight: 0.44 }
+                ]
+            },
+            barrierHeights: {
+                'sandstone-cliff': { thin: [84, 106], block: [96, 128] },
+                'sunbrick-ruin': { thin: [78, 94], block: [88, 110] }
+            },
+            landmark: {
+                id: 'sun-arch',
+                minCount: 2,
+                maxCount: 3,
+                preferredDistance: [240, 1100],
+                preferredDistanceCenter: 480,
+                spacing: 320
+            },
+            groundId: 'sunstone-sand',
+            horizonId: 'sunstone-canyon-horizon',
+            ambientId: 'dust-motes',
+            atmosphere: {
+                background: 0x9dc8d2,
+                fog: 0xdfb280,
+                fogNear: 620,
+                fogFar: 1450,
+                fogNearFirstPerson: 280,
+                fogFarFirstPerson: 980
+            }
         }
     };
 

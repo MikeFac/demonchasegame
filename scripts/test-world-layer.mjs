@@ -66,13 +66,13 @@ async function capture(page, name) {
     await page.locator('#worldCanvas3D').screenshot({ path: path.join(outputDirectory, name + '-world.png') });
 }
 
-function validateEnvironmentSample(sample, label) {
+function validateEnvironmentSample(sample, label, expectedBiome = 'verdant-ruins') {
     const env = sample.environment;
     if (!env) {
         failure(`${label}: environment stats are missing`);
         return;
     }
-    if (env.biomeId !== 'verdant-ruins') failure(`${label}: biome is ${env.biomeId}`);
+    if (env.biomeId !== expectedBiome) failure(`${label}: biome is ${env.biomeId}`);
     if (!(env.barrierRuns > 0)) failure(`${label}: no barrier runs`);
     if (!(env.environmentTriangles <= 30000)) {
         failure(`${label}: environment triangles ${env.environmentTriangles} exceed 30000`);
@@ -121,6 +121,10 @@ async function sampleEnvironment(page) {
             cameraWallCells: renderer.cameraWallCells ? renderer.cameraWallCells.size : 0,
             childNames: environment ? environment.children.map((child) => child.name) : [],
             biomeId: renderer.environmentBiomeId,
+            landmarkKinds: plan && Array.isArray(plan.landmarks) ? plan.landmarks.map((landmark) => landmark.kind) : [],
+            barrierFamilies: plan && Array.isArray(plan.barrierRuns)
+                ? Array.from(new Set(plan.barrierRuns.map((run) => run.family)))
+                : [],
             spawn: {
                 x: Number.isFinite(gameState.spawnX) ? gameState.spawnX : null,
                 y: Number.isFinite(gameState.spawnY) ? gameState.spawnY : null
@@ -190,9 +194,11 @@ async function testOpenLayoutUsesEnvironment() {
 }
 
 async function testLegacyFallbackRemainsIntact() {
+    // chapter1 uses the kitless "stone" theme, while chapter0's intro mission
+    // now resolves "earth" to Sunstone Canyon.
     const { context, page, errors } = await createPage('third-person', null);
     try {
-        await startMission(page, 'chapter0', 'intro-01', false);
+        await startMission(page, 'chapter1', 'faith-01', false);
         const result = await page.evaluate(() => ({
             environment: window.lowPoly3DStats.environment || null,
             walls: window.lowPoly3DStats.walls,
@@ -205,8 +211,48 @@ async function testLegacyFallbackRemainsIntact() {
         if (!result.floorVisible) failure('legacy fallback: legacy floor is hidden');
         if (!result.wallMeshAttached) failure('legacy fallback: legacy walls are missing');
         if (!(result.walls && result.walls.merged > 0)) failure('legacy fallback: legacy wall stats are missing');
-        if (result.terrainTheme !== 'earth') failure(`legacy fallback: expected earth theme, got ${result.terrainTheme}`);
+        if (result.terrainTheme !== 'stone') failure(`legacy fallback: expected stone theme, got ${result.terrainTheme}`);
         if (errors.length) failure('legacy fallback browser errors: ' + errors.join(' | '));
+    } finally {
+        await context.close();
+    }
+}
+
+async function testSunstoneEarthAliasThirdPerson() {
+    const { context, page, errors } = await createPage('third-person', null);
+    try {
+        // intro-01 carries worldTheme "earth", which now resolves to Sunstone.
+        await startMission(page, 'chapter0', 'intro-01', true);
+        const sample = await sampleEnvironment(page);
+        results.sunstoneAlias = sample;
+        validateEnvironmentSample(sample, 'sunstone alias', 'sunstone-canyon');
+        if (sample.terrainTheme !== 'earth') failure(`sunstone alias: terrainTheme is ${sample.terrainTheme}`);
+        if (sample.urlBiome !== null) failure('sunstone alias: test unexpectedly used a biome query override');
+        if (sample.biomeId !== 'sunstone-canyon') failure('sunstone alias: earth did not resolve to Sunstone Canyon');
+        if (!sample.landmarkKinds.length || sample.landmarkKinds.some((kind) => kind !== 'sun-arch')) {
+            failure(`sunstone alias: unexpected landmark kinds: ${JSON.stringify(sample.landmarkKinds)}`);
+        }
+        if (!sample.barrierFamilies.length || sample.barrierFamilies.some((family) => !['sandstone-cliff', 'sunbrick-ruin'].includes(family))) {
+            failure(`sunstone alias: unexpected barrier families: ${JSON.stringify(sample.barrierFamilies)}`);
+        }
+        await capture(page, 'sunstone-alias-third-person');
+        if (errors.length) failure('sunstone alias browser errors: ' + errors.join(' | '));
+    } finally {
+        await context.close();
+    }
+}
+
+async function testSunstoneFirstPerson() {
+    const { context, page, errors } = await createPage('first-person', 'sunstone-canyon');
+    try {
+        await startMission(page, 'chapter4', 'jesus-03', true);
+        const sample = await sampleEnvironment(page);
+        results.sunstoneFirstPerson = sample;
+        validateEnvironmentSample(sample, 'sunstone first-person', 'sunstone-canyon');
+        const profile = await page.evaluate(() => window.lowPoly3DRenderer.cameraProfile);
+        if (profile !== 'first-person') failure(`sunstone first-person: profile is ${profile}`);
+        await capture(page, 'sunstone-first-person');
+        if (errors.length) failure('sunstone first-person browser errors: ' + errors.join(' | '));
     } finally {
         await context.close();
     }
@@ -273,6 +319,8 @@ try {
     await testForestThemeResolvesWithoutQuery();
     await testOpenLayoutUsesEnvironment();
     await testLegacyFallbackRemainsIntact();
+    await testSunstoneEarthAliasThirdPerson();
+    await testSunstoneFirstPerson();
     await testFirstPersonAndContextRecovery();
 } finally {
     await browser.close();
@@ -287,6 +335,8 @@ console.log(JSON.stringify({
         biomeOverride: results.biomeOverride?.environment,
         forestAlias: results.forestAlias?.environment,
         openLayout: results.openLayout?.environment,
+        sunstoneAlias: results.sunstoneAlias?.environment,
+        sunstoneFirstPerson: results.sunstoneFirstPerson?.environment,
         firstPersonRestored: results.firstPerson?.restored?.environment
     }
 }, null, 2));

@@ -49,13 +49,16 @@ function composeFor(style, extra) {
 
 console.log('BiomeRegistry');
 
-test('maps forest to the Verdant Ruins kit and leaves kitless themes to legacy fallback', () => {
+test('maps forest and earth themes to their kits and leaves kitless themes to legacy fallback', () => {
     assert.strictEqual(BiomeRegistry.resolve('forest'), 'verdant-ruins');
     assert.strictEqual(BiomeRegistry.resolve(' Verdant Ruins '), 'verdant-ruins');
+    assert.strictEqual(BiomeRegistry.resolve('earth'), 'sunstone-canyon');
+    assert.strictEqual(BiomeRegistry.resolve('desert'), 'sunstone-canyon');
+    assert.strictEqual(BiomeRegistry.resolve(' Sunstone Canyon '), 'sunstone-canyon');
     assert.strictEqual(BiomeRegistry.resolve('stone'), null);
-    assert.strictEqual(BiomeRegistry.resolve('earth'), null);
     assert.strictEqual(BiomeRegistry.resolve('city'), null);
     assert.strictEqual(BiomeRegistry.get('forest').id, 'verdant-ruins');
+    assert.strictEqual(BiomeRegistry.get('earth').id, 'sunstone-canyon');
     assert.strictEqual(BiomeRegistry.get('unknown'), null);
 });
 
@@ -76,6 +79,26 @@ test('composes a valid plan for every generated map style', () => {
         plan.barrierRuns.forEach((run) => {
             assert.ok(run.height >= WorldComposer.MIN_BARRIER_HEIGHT, style + ' short barrier');
         });
+    });
+});
+
+test('composes a valid Sunstone Canyon plan for every generated map style', () => {
+    const styles = MapGeneratorFactory.AVAILABLE_STYLES;
+    styles.forEach((style) => {
+        const { map, plan } = composeFor(style, { biomeId: 'sunstone-canyon' });
+        const validation = WorldComposer.validate(plan, { walls: map.walls, cellSize: 25 });
+        assert.strictEqual(validation.ok, true, style + ': ' + JSON.stringify(validation.errors));
+        assert.ok(plan.barrierRuns.length > 0, style + ' has no Sunstone barrier runs');
+        assert.ok(plan.landmarks.length >= 2 && plan.landmarks.length <= 3,
+            style + ' landmark count ' + plan.landmarks.length);
+        assert.strictEqual(plan.biomeId, 'sunstone-canyon');
+        plan.landmarks.forEach((landmark) => assert.strictEqual(landmark.kind, 'sun-arch'));
+        plan.barrierRuns.forEach((run) => {
+            assert.ok(['sandstone-cliff', 'sunbrick-ruin'].includes(run.family),
+                style + ' used unexpected Sunstone family ' + run.family);
+            assert.ok(run.height >= WorldComposer.MIN_BARRIER_HEIGHT, style + ' short Sunstone barrier');
+        });
+        assert.ok(plan.stats.familyCounts['sandstone-cliff'] > 0, style + ' has no sandstone cliffs');
     });
 });
 

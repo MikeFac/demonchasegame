@@ -9,9 +9,10 @@ shared gameplay rules are out of scope.
 Phase 0's foundation and the first part of the Verdant Ruins vertical slice are
 implemented on branch `feature/3d-world-biomes`:
 
-- `src/client/worlds/BiomeRegistry.js` — declarative biome/alias registry. The
-  existing `forest` theme resolves to `verdant-ruins`; kitless themes return null
-  and keep the legacy wall renderer.
+- `src/client/worlds/BiomeRegistry.js` — declarative biome/alias registry.
+  `forest` resolves to `verdant-ruins`; `earth`, `desert`, `sandstone` and
+  `canyon` resolve to `sunstone-canyon`. Kitless themes return null and keep the
+  legacy wall renderer.
 - `src/client/worlds/WorldComposer.js` — pure, deterministic planner producing
   barrier runs, landmark anchors, horizon/ground/atmosphere ids and validation
   helpers. It is runnable in Node and uses no `Math.random()`.
@@ -35,6 +36,29 @@ are written to `output/web-game/world-layer/`.
 
 Still to do for the full Phase 1/2 gate: real-phone profiling, explicit mission
 biome metadata, authored GLB landmarks/KTX2 atlases, and the remaining biomes.
+
+### Sunstone Canyon checkpoint — 2026-12-16
+
+The second pilot biome is implemented procedurally on the same branch:
+
+- `sunstone-canyon` kit in `BiomeRegistry.js` with its own barrier families,
+  heights, landmark contract, ground/horizon/ambient ids and warm atmosphere.
+  `earth` (used by chapter 0 intro-01 and chapter 2) now resolves to this kit.
+- `EnvironmentGeometry.js` builds terraced sandstone cliffs with two inset
+  stratum slabs, sunbrick ruins with broken crenellation blocks and occasional
+  teal glazed cap tiles, a four-pier sun arch with golden sunstone, packed-sand
+  ground art, a turquoise-sky/mesa/sun horizon strip with a distant natural
+  arch, and dust motes.
+- Procedural only for now: no authored GLB/KTX2 landmark or texture assets yet.
+- Coverage added: Sunstone composition checks across all six generated map
+  styles in `test/world-composer-test.js`; `test-world-layer.mjs` now exercises
+  the `earth` alias in 2.5D, Sunstone in first person, and keeps the legacy
+  fallback test on the kitless `stone` chapter. Review screenshots live in
+  `output/web-game/sunstone-review/`.
+
+Still to do for Sunstone: real-phone review, authored or higher-detail landmark
+and texture treatment, and explicit per-mission biome metadata so generated
+missions can request this kit directly.
 
 ## Decision summary
 

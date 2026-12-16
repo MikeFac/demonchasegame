@@ -36,6 +36,26 @@
             capTop: 0x30572d,
             moss: 0x2d542a,
             lump: 0x264b27
+        },
+        'sandstone-cliff': {
+            baseDark: 0x1d120d,
+            base: 0x322017,
+            bodyLow: 0x4f2e20,
+            bodyHigh: 0x6e4027,
+            cap: 0x824d2f,
+            capTop: 0x995e38,
+            moss: 0x6a402c,
+            accent: 0x8b5938
+        },
+        'sunbrick-ruin': {
+            baseDark: 0x231612,
+            base: 0x3a2119,
+            bodyLow: 0x573026,
+            bodyHigh: 0x744334,
+            cap: 0x8e593d,
+            capTop: 0xa36f49,
+            moss: 0x633c2d,
+            accent: 0x276b6b
         }
     };
 
@@ -287,6 +307,120 @@
         }
     }
 
+    /** Simple coloured box used by the sandstone strata, ruin crests and sun arch. */
+    function appendSlab(builder, x0, x1, y0, y1, z0, z1, lowColor, highColor, topColor) {
+        const sides = [
+            [x1, z0, x0, z0],
+            [x0, z1, x1, z1],
+            [x0, z0, x0, z1],
+            [x1, z1, x1, z0]
+        ];
+        for (let i = 0; i < sides.length; i++) {
+            const side = sides[i];
+            builder.addQuad(
+                [side[0], y0, side[1]], [side[2], y0, side[3]],
+                [side[2], y1, side[3]], [side[0], y1, side[1]],
+                lowColor, lowColor, highColor, highColor
+            );
+        }
+        builder.addQuad(
+            [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0],
+            topColor, topColor, topColor, topColor
+        );
+    }
+
+    function appendCanyonRockChips(THREE, builder, run, height, palette, rng, inset, count) {
+        const maxRadius = Math.max(0, Math.min(run.w - inset * 2, run.h - inset * 2) * 0.18);
+        if (maxRadius < 3) return;
+        for (let i = 0; i < count; i++) {
+            const radius = Math.min(maxRadius, 4.5 + rng() * 4);
+            const margin = radius * 0.75 + 1.5;
+            if (run.w < (inset + margin) * 2 || run.h < (inset + margin) * 2) continue;
+            const px = run.x + inset + margin + rng() * (run.w - (inset + margin) * 2);
+            const pz = run.y + inset + margin + rng() * (run.h - (inset + margin) * 2);
+            const geometry = new THREE.IcosahedronGeometry(radius, 0);
+            geometry.scale(1.12, 0.52, 1.12);
+            geometry.rotateY(rng() * Math.PI * 2);
+            geometry.translate(px, height + radius * 0.08, pz);
+            const color = palette.moss.clone().offsetHSL(
+                (rng() - 0.5) * 0.015,
+                (rng() - 0.5) * 0.05,
+                (rng() - 0.5) * 0.04
+            );
+            builder.addGeometry(geometry, () => color);
+            geometry.dispose();
+        }
+    }
+
+    /**
+     * Sandstone cliff: a tall eroded prisms body with two inset strata slabs
+     * stepping inward at the top. The stepped skyline is what separates it
+     * from Verdant Ruins' small mossy cap.
+     */
+    function appendTerracedCliff(THREE, builder, run, palette, rng) {
+        appendPrism(builder, run, run.height, palette, { capHeight: 6, inset: 3, baseHeight: 16 });
+        let y = run.height;
+        let insetX = clamp(Math.min(run.w, run.h) * 0.14, 2.5, 8);
+        let insetZ = insetX;
+        const canTakeTwoLayers = run.w - insetX * 2 > 12 && run.h - insetZ * 2 > 12;
+        const layerCount = canTakeTwoLayers && (run.kind === 'block' || rng() < 0.55) ? 2 : 1;
+        let topInsetX = insetX;
+        let topInsetZ = insetZ;
+        for (let layer = 0; layer < layerCount; layer++) {
+            if (layer > 0) {
+                insetX += clamp(run.w * 0.11, 2, 6);
+                insetZ += clamp(run.h * 0.11, 2, 6);
+            }
+            const x0 = run.x + insetX;
+            const x1 = run.x + run.w - insetX;
+            const z0 = run.y + insetZ;
+            const z1 = run.y + run.h - insetZ;
+            if (x1 - x0 < 6 || z1 - z0 < 6) break;
+            const slabHeight = (layer === 0 ? 6 : 4) + rng() * 6;
+            const low = palette.cap.clone().offsetHSL((rng() - 0.5) * 0.01, -0.02, -0.02 + layer * 0.015);
+            const high = palette.capTop.clone().offsetHSL((rng() - 0.5) * 0.012, -0.01, -0.01 + layer * 0.02);
+            const top = palette.capTop.clone().offsetHSL((rng() - 0.5) * 0.01, -0.02, 0.04 + layer * 0.025);
+            appendSlab(builder, x0, x1, y, y + slabHeight, z0, z1, low, high, top);
+            y += slabHeight;
+            topInsetX = insetX;
+            topInsetZ = insetZ;
+        }
+        appendCanyonRockChips(
+            THREE, builder, run, y, palette, rng,
+            Math.max(topInsetX, topInsetZ) + 2,
+            run.kind === 'block' ? 2 : 1
+        );
+    }
+
+    /**
+     * Sunbrick ruin: a warm, flatter wall with sand-blasted crenellation blocks.
+     * A single teal-glazed cap tile per run hints at the old canyon kingdom.
+     */
+    function appendRuinCrest(THREE, builder, run, palette, rng) {
+        const horizontal = run.w >= run.h;
+        const length = Math.max(run.w, run.h);
+        const count = run.kind === 'block' ? 2 : clamp(Math.round(length / 150), 1, 3);
+        for (let i = 0; i < count; i++) {
+            const blockW = Math.min(horizontal ? 9 + rng() * 9 : 6 + rng() * 4, Math.max(4, run.w - 12));
+            const blockD = Math.min(horizontal ? 6 + rng() * 4 : 9 + rng() * 9, Math.max(4, run.h - 12));
+            const acrossX = run.x + (run.w - blockW) / 2 + (rng() - 0.5) * Math.max(0, run.w - blockW - 10);
+            const acrossZ = run.y + (run.h - blockD) / 2 + (rng() - 0.5) * Math.max(0, run.h - blockD - 10);
+            const blockCenter = horizontal
+                ? run.x + clamp((i + 0.5) / count + (rng() - 0.5) * 0.1, 0.12, 0.88) * run.w
+                : run.y + clamp((i + 0.5) / count + (rng() - 0.5) * 0.1, 0.12, 0.88) * run.h;
+            const x0 = horizontal ? clamp(blockCenter - blockW / 2, run.x + 6, run.x + run.w - blockW - 6) : acrossX;
+            const z0 = horizontal ? acrossZ : clamp(blockCenter - blockD / 2, run.y + 6, run.y + run.h - blockD - 6);
+            const blockHeight = 5 + rng() * 8;
+            const glazed = i === count - 1 && rng() < 0.65;
+            const low = palette.cap.clone().offsetHSL((rng() - 0.5) * 0.012, -0.02, -0.01);
+            const high = palette.capTop.clone().offsetHSL((rng() - 0.5) * 0.012, -0.01, 0.0);
+            const top = glazed
+                ? palette.accent.clone().offsetHSL(0, -0.04, 0.02)
+                : palette.capTop.clone().offsetHSL((rng() - 0.5) * 0.01, -0.02, 0.04);
+            appendSlab(builder, x0, x0 + blockW, run.height, run.height + blockHeight, z0, z0 + blockD, low, high, top);
+        }
+    }
+
     function buildBarrierGeometry(THREE, plan) {
         const builder = new MeshBuilder(THREE);
         plan.barrierRuns.forEach((run) => {
@@ -295,6 +429,11 @@
             if (run.family === 'hedge-ribbon') {
                 appendPrism(builder, run, run.height, palette, { capHeight: 14, inset: 8, baseHeight: 12 });
                 appendHedgeLumps(THREE, builder, run, run.height, palette, rng);
+            } else if (run.family === 'sandstone-cliff') {
+                appendTerracedCliff(THREE, builder, run, palette, rng);
+            } else if (run.family === 'sunbrick-ruin') {
+                appendPrism(builder, run, run.height, palette, { capHeight: 5, inset: 4, baseHeight: 16 });
+                appendRuinCrest(THREE, builder, run, palette, rng);
             } else {
                 appendPrism(builder, run, run.height, palette, { capHeight: 9, inset: 5, baseHeight: 14 });
                 if (run.kind === 'block') {
@@ -315,10 +454,101 @@
         geometry.dispose();
     }
 
+    /**
+     * Sun arch: four sandstone piers on a plinth carry a square sun-bleached
+     * canopy, with a teal-glazed inlay and a floating golden sunstone. It is
+     * readable from every camera yaw and stands high enough to update the
+     * 2.5D skyline without changing the collision footprint.
+     */
+    function appendSunArch(THREE, builder, landmark, rng) {
+        const support = landmark.support;
+        const cx = landmark.x;
+        const cz = landmark.y;
+        const palette = makeBarrierPalette(THREE, 'sandstone-cliff', rng);
+        const plinthTop = landmark.baseHeight + 24;
+        appendPrism(builder, support, plinthTop, palette, { capHeight: 4, inset: 3, baseHeight: 9 });
+
+        const pillarOffset = 8.1;
+        const pillarWidth = 4.2;
+        const pillarHeight = 68 + rng() * 22;
+        const pillarLow = palette.bodyHigh.clone().offsetHSL(0, -0.02, 0.02);
+        const pillarHigh = palette.cap.clone();
+        const pillarTop = palette.capTop.clone();
+        for (let ix = 0; ix < 2; ix++) {
+            for (let iz = 0; iz < 2; iz++) {
+                const px = cx + (ix === 0 ? -pillarOffset : pillarOffset);
+                const pz = cz + (iz === 0 ? -pillarOffset : pillarOffset);
+                appendSlab(
+                    builder,
+                    px - pillarWidth / 2, px + pillarWidth / 2,
+                    plinthTop, plinthTop + pillarHeight,
+                    pz - pillarWidth / 2, pz + pillarWidth / 2,
+                    pillarLow, pillarHigh, pillarTop
+                );
+            }
+        }
+
+        const beamY = plinthTop + pillarHeight;
+        const beamHeight = 7;
+        const beamDepth = 5.2;
+        const beamLow = palette.base.clone();
+        const beamHigh = palette.cap.clone();
+        const beamTop = palette.capTop.clone();
+        const beamSpan = pillarOffset + pillarWidth / 2 + 0.7;
+        for (let iz = 0; iz < 2; iz++) {
+            const bz = cz + (iz === 0 ? -pillarOffset : pillarOffset);
+            appendSlab(
+                builder, cx - beamSpan, cx + beamSpan,
+                beamY, beamY + beamHeight,
+                bz - beamDepth / 2, bz + beamDepth / 2,
+                beamLow, beamHigh, beamTop
+            );
+        }
+        for (let ix = 0; ix < 2; ix++) {
+            const bx = cx + (ix === 0 ? -pillarOffset : pillarOffset);
+            appendSlab(
+                builder, bx - beamDepth / 2, bx + beamDepth / 2,
+                beamY, beamY + beamHeight,
+                cz - beamSpan, cz + beamSpan,
+                beamLow, beamHigh, beamTop
+            );
+        }
+
+        const roofY = beamY + beamHeight;
+        appendSlab(
+            builder, cx - 10.5, cx + 10.5, roofY, roofY + 4, cz - 10.5, cz + 10.5,
+            palette.cap.clone(), palette.capTop.clone(), palette.capTop.clone()
+        );
+        appendSlab(
+            builder, cx - 7.2, cx + 7.2, roofY + 4, roofY + 5.5, cz - 7.2, cz + 7.2,
+            palette.accent.clone(), palette.accent.clone().offsetHSL(0, 0, 0.03),
+            palette.accent.clone().offsetHSL(0, 0, 0.03)
+        );
+        appendSlab(
+            builder, cx - 4.4, cx + 4.4, roofY + 5.5, roofY + 10.5, cz - 4.4, cz + 4.4,
+            palette.cap.clone(), palette.capTop.clone(), palette.capTop.clone()
+        );
+
+        const orbRadius = 7.5;
+        const orbY = roofY + 10.5 + orbRadius + 2;
+        const orbGeometry = new THREE.IcosahedronGeometry(orbRadius, 1);
+        orbGeometry.translate(cx, orbY, cz);
+        const sunLow = new THREE.Color(0xd98c2f);
+        const sunHigh = new THREE.Color(0xffcf66);
+        builder.addGeometry(orbGeometry, (x, y) => {
+            return sunLow.clone().lerp(sunHigh, clamp((y - (orbY - orbRadius)) / (orbRadius * 2), 0, 1));
+        });
+        orbGeometry.dispose();
+    }
+
     function buildLandmarkGeometry(THREE, plan) {
         const builder = new MeshBuilder(THREE);
         plan.landmarks.forEach((landmark) => {
             const rng = makeRng(landmark.seed);
+            if (landmark.kind === 'sun-arch') {
+                appendSunArch(THREE, builder, landmark, rng);
+                return;
+            }
             const support = landmark.support;
             const moundHeight = landmark.baseHeight + 4;
             const moundPalette = makeBarrierPalette(THREE, 'mossy-masonry', rng);
@@ -386,7 +616,7 @@
         ctx.restore();
     }
 
-    function makeGroundTexture(THREE, plan) {
+    function makeVerdantGroundTexture(THREE, plan) {
         const size = 512;
         const canvas = document.createElement('canvas');
         canvas.width = size;
@@ -431,6 +661,141 @@
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.anisotropy = 2;
         return texture;
+    }
+
+    function makeSunstoneGroundTexture(THREE, plan) {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+
+        const rng = makeRng((plan.seed ^ 0x715e11) >>> 0);
+        ctx.fillStyle = '#70502f';
+        ctx.fillRect(0, 0, size, size);
+
+        const patchColors = ['#62422a', '#7e5837', '#8a603c', '#68472b', '#936840', '#5a3c27'];
+        for (let i = 0; i < 36; i++) {
+            drawWrappedCircle(
+                ctx, rng() * size, rng() * size, 14 + rng() * 42, size, size,
+                patchColors[Math.floor(rng() * patchColors.length)], 0.06 + rng() * 0.08
+            );
+        }
+
+        // Broad wind-shaped dune ribbons, wrapped at the tile seam.
+        for (let i = 0; i < 8; i++) {
+            const baseY = rng() * size;
+            const amplitude = 6 + rng() * 15;
+            const phase = rng() * Math.PI * 2;
+            const frequency = 0.011 + rng() * 0.012;
+            const ribbonAlpha = 0.045 + rng() * 0.035;
+            const ribbonColor = i % 2 === 0 ? '#c18d59' : '#5f412a';
+            const ribbonWidth = 18 + rng() * 28;
+            for (let wrap = -1; wrap <= 1; wrap++) {
+                ctx.save();
+                ctx.globalAlpha = ribbonAlpha;
+                ctx.strokeStyle = ribbonColor;
+                ctx.lineWidth = ribbonWidth;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                for (let x = -24; x <= size + 24; x += 16) {
+                    const y = baseY + wrap * size + Math.sin(x * frequency + phase) * amplitude;
+                    if (x === -24) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // Small wind ripples.
+        for (let i = 0; i < 260; i++) {
+            const x = rng() * size;
+            const y = rng() * size;
+            const length = 10 + rng() * 28;
+            const lift = (rng() - 0.5) * 5;
+            ctx.save();
+            ctx.globalAlpha = 0.07 + rng() * 0.12;
+            ctx.strokeStyle = i % 2 === 0 ? '#c1925e' : '#65462d';
+            ctx.lineWidth = 0.7 + rng() * 1.1;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.quadraticCurveTo(x + length * 0.5, y + lift, x + length, y + lift * 0.3);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        const speckColors = ['#593f28', '#bb8b57', '#9d764a', '#c59a65'];
+        for (let i = 0; i < 620; i++) {
+            ctx.save();
+            ctx.globalAlpha = 0.14 + rng() * 0.24;
+            ctx.fillStyle = speckColors[Math.floor(rng() * speckColors.length)];
+            const x = Math.floor(rng() * size);
+            const y = Math.floor(rng() * size);
+            const length = 1 + Math.floor(rng() * 3);
+            if (rng() > 0.42) ctx.fillRect(x, y, length, 1);
+            else ctx.fillRect(x, y, 1, length);
+            ctx.restore();
+        }
+
+        // Sun-warmed pebbles with a tiny highlight, plus broken dry-earth marks.
+        for (let i = 0; i < 46; i++) {
+            const x = rng() * size;
+            const y = rng() * size;
+            const radius = 1.2 + rng() * 3.4;
+            drawWrappedCircle(ctx, x, y, radius, size, size, '#5e4029', 0.38 + rng() * 0.2);
+            drawWrappedCircle(ctx, x - radius * 0.3, y - radius * 0.35, radius * 0.45, size, size, '#c79a63', 0.4);
+        }
+        for (let i = 0; i < 14; i++) {
+            const x = rng() * size;
+            const y = rng() * size;
+            ctx.save();
+            ctx.globalAlpha = 0.22 + rng() * 0.15;
+            ctx.strokeStyle = '#59402b';
+            ctx.lineWidth = 0.8 + rng() * 0.8;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            let px = x;
+            let py = y;
+            for (let step = 0; step < 4; step++) {
+                px += (rng() - 0.5) * 22;
+                py += (rng() - 0.5) * 14;
+                ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Sparse sun-dried grass clusters.
+        for (let i = 0; i < 12; i++) {
+            const x = rng() * size;
+            const y = rng() * size;
+            for (let blade = 0; blade < 3; blade++) {
+                ctx.save();
+                ctx.globalAlpha = 0.32 + rng() * 0.2;
+                ctx.strokeStyle = blade % 2 === 0 ? '#8f7a4b' : '#9b8351';
+                ctx.lineWidth = 0.7;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + (rng() - 0.5) * 7, y - 2 - rng() * 4);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 2;
+        return texture;
+    }
+
+    function makeGroundTexture(THREE, plan) {
+        return plan.biomeId === 'sunstone-canyon'
+            ? makeSunstoneGroundTexture(THREE, plan)
+            : makeVerdantGroundTexture(THREE, plan);
     }
 
     function buildGround(THREE, plan) {
@@ -495,7 +860,7 @@
         draw(x + width);
     }
 
-    function makeHorizonTexture(THREE, plan) {
+    function makeVerdantHorizonTexture(THREE, plan) {
         const width = 1024;
         const height = 256;
         const canvas = document.createElement('canvas');
@@ -641,6 +1006,184 @@
         return texture;
     }
 
+    function makeSunstoneHorizonTexture(THREE, plan) {
+        const width = 1024;
+        const height = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+
+        const atmosphere = plan.atmosphere || {};
+        const skyTop = cssHex(atmosphere.background != null ? atmosphere.background : 0x9dc8d2);
+        const gradient = ctx.createLinearGradient(0, 0, 0, height);
+        gradient.addColorStop(0, skyTop);
+        gradient.addColorStop(0.36, '#a6d0d7');
+        gradient.addColorStop(0.48, '#c2dcd8');
+        gradient.addColorStop(0.52, '#e8d3af');
+        gradient.addColorStop(0.56, '#efc28e');
+        gradient.addColorStop(0.60, '#d79f70');
+        gradient.addColorStop(0.65, '#ad7657');
+        gradient.addColorStop(1, '#4b3028');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+
+        const rng = makeRng((plan.seed ^ 0x5a17c0de) >>> 0);
+
+        // Pale low sun with an ochre halo in the turquoise sky.
+        const sunX = 318;
+        const sunY = 88;
+        const glow = ctx.createRadialGradient(sunX, sunY, 5, sunX, sunY, 190);
+        glow.addColorStop(0, 'rgba(255, 232, 170, 0.55)');
+        glow.addColorStop(0.28, 'rgba(255, 216, 142, 0.24)');
+        glow.addColorStop(1, 'rgba(255, 205, 124, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(sunX - 210, sunY - 210, 420, 430);
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 229, 165, 0.86)';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        for (let i = 0; i < 7; i++) {
+            const cx = rng() * width;
+            const cy = 30 + rng() * 56;
+            const rx = 46 + rng() * 110;
+            const ry = 2.5 + rng() * 5;
+            const alpha = 0.10 + rng() * 0.12;
+            wrappedFeature(ctx, width, cx, (offsetX) => {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = '#fff0d1';
+                ctx.beginPath();
+                ctx.ellipse(offsetX, cy, rx, ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+        }
+
+        function drawMesa(cx, baseY, mesaWidth, mesaHeight, bodyColor, capColor) {
+            const topY = baseY - mesaHeight;
+            wrappedFeature(ctx, width, cx, (offsetX) => {
+                ctx.fillStyle = bodyColor;
+                ctx.beginPath();
+                ctx.moveTo(offsetX - mesaWidth * 0.5, baseY);
+                ctx.lineTo(offsetX - mesaWidth * 0.43, baseY - mesaHeight * 0.26);
+                ctx.lineTo(offsetX - mesaWidth * 0.34, baseY - mesaHeight * 0.46);
+                ctx.lineTo(offsetX - mesaWidth * 0.28, baseY - mesaHeight * 0.72);
+                ctx.lineTo(offsetX - mesaWidth * 0.27, topY);
+                ctx.lineTo(offsetX + mesaWidth * 0.17, topY);
+                ctx.lineTo(offsetX + mesaWidth * 0.20, baseY - mesaHeight * 0.66);
+                ctx.lineTo(offsetX + mesaWidth * 0.31, baseY - mesaHeight * 0.43);
+                ctx.lineTo(offsetX + mesaWidth * 0.39, baseY - mesaHeight * 0.22);
+                ctx.lineTo(offsetX + mesaWidth * 0.5, baseY);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = capColor;
+                ctx.beginPath();
+                ctx.moveTo(offsetX - mesaWidth * 0.265, topY + 1);
+                ctx.lineTo(offsetX + mesaWidth * 0.165, topY + 1);
+                ctx.lineTo(offsetX + mesaWidth * 0.19, topY + mesaHeight * 0.14);
+                ctx.lineTo(offsetX - mesaWidth * 0.29, topY + mesaHeight * 0.14);
+                ctx.closePath();
+                ctx.fill();
+                ctx.save();
+                ctx.globalAlpha = 0.18;
+                ctx.fillStyle = '#2f1e18';
+                ctx.fillRect(offsetX - mesaWidth * 0.28, topY + mesaHeight * 0.28, mesaWidth * 0.49, 2);
+                ctx.restore();
+            });
+        }
+
+        // Far mesas, half dissolved in afternoon dust.
+        for (let i = 0; i < 5; i++) {
+            drawMesa(
+                rng() * width, 143 + rng() * 5, 130 + rng() * 130, 20 + rng() * 22,
+                'rgba(186, 132, 101, 0.54)', 'rgba(202, 147, 111, 0.6)'
+            );
+        }
+
+        // Distant natural arch/ruin silhouette.
+        const archColor = 'rgba(154, 103, 78, 0.78)';
+        wrappedFeature(ctx, width, 632, (offsetX) => {
+            ctx.fillStyle = archColor;
+            ctx.fillRect(offsetX - 25, 112, 7, 41);
+            ctx.fillRect(offsetX + 18, 116, 7, 37);
+            ctx.beginPath();
+            ctx.moveTo(offsetX - 28, 117);
+            ctx.quadraticCurveTo(offsetX - 8, 88, offsetX + 9, 99);
+            ctx.quadraticCurveTo(offsetX + 17, 104, offsetX + 24, 109);
+            ctx.lineTo(offsetX + 24, 116);
+            ctx.quadraticCurveTo(offsetX + 11, 103, offsetX - 3, 99);
+            ctx.quadraticCurveTo(offsetX - 15, 96, offsetX - 28, 124);
+            ctx.closePath();
+            ctx.fill();
+        });
+
+        // Mid-distance canyon rim.
+        ctx.fillStyle = 'rgba(147, 93, 68, 0.86)';
+        periodicSilhouette(ctx, width, height, 152, [
+            { amp: 9, cycles: 3, phase: 0.7 },
+            { amp: 5, cycles: 8, phase: 2.1 },
+            { amp: 2, cycles: 19, phase: 0.4 }
+        ]);
+
+        // Buttes standing above the mid rim.
+        for (let i = 0; i < 4; i++) {
+            drawMesa(
+                rng() * width, 158 + rng() * 4, 68 + rng() * 86, 26 + rng() * 30,
+                'rgba(134, 82, 60, 0.94)', 'rgba(158, 103, 75, 0.96)'
+            );
+        }
+
+        // Near rim and fallen rock teeth.
+        ctx.fillStyle = 'rgba(86, 54, 43, 0.98)';
+        periodicSilhouette(ctx, width, height, 168, [
+            { amp: 6, cycles: 4, phase: 0.2 },
+            { amp: 4, cycles: 11, phase: 1.5 },
+            { amp: 2, cycles: 27, phase: 2.3 }
+        ]);
+        for (let i = 0; i < 32; i++) {
+            const x = rng() * width;
+            const baseY = 168 + rng() * 4;
+            const rockW = 5 + rng() * 13;
+            const rockH = 5 + rng() * 17;
+            wrappedFeature(ctx, width, x, (offsetX) => {
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(103, 64, 48, 0.97)' : 'rgba(74, 47, 38, 0.98)';
+                ctx.beginPath();
+                ctx.moveTo(offsetX - rockW / 2, baseY);
+                ctx.lineTo(offsetX - rockW * 0.18, baseY - rockH);
+                ctx.lineTo(offsetX + rockW * 0.24, baseY - rockH * 0.82);
+                ctx.lineTo(offsetX + rockW / 2, baseY);
+                ctx.closePath();
+                ctx.fill();
+            });
+        }
+
+        // Warm dust haze so the horizon melts into the scene fog.
+        const haze = ctx.createLinearGradient(0, 166, 0, height);
+        haze.addColorStop(0, 'rgba(80, 50, 40, 0)');
+        haze.addColorStop(0.42, 'rgba(80, 50, 40, 0.78)');
+        haze.addColorStop(1, 'rgba(66, 41, 34, 0.98)');
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, 166, width, height - 166);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.ClampToEdgeWrapping;
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 2;
+        return texture;
+    }
+
+    function makeHorizonTexture(THREE, plan) {
+        return plan.biomeId === 'sunstone-canyon'
+            ? makeSunstoneHorizonTexture(THREE, plan)
+            : makeVerdantHorizonTexture(THREE, plan);
+    }
+
     function buildHorizon(THREE, plan) {
         const geometry = new THREE.CylinderGeometry(HORIZON_RADIUS, HORIZON_RADIUS, HORIZON_HEIGHT, 48, 1, true);
         const texture = makeHorizonTexture(THREE, plan);
@@ -706,14 +1249,15 @@
         const geometry = new THREE.BufferGeometry();
         geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
+        const dust = plan.ambientId === 'dust-motes';
         const texture = makeAmbientTexture(THREE);
         const material = new THREE.PointsMaterial({
             map: texture || null,
-            color: 0xf6ecac,
-            size: 2.6,
+            color: dust ? 0xffdfa8 : 0xf6ecac,
+            size: dust ? 2.2 : 2.6,
             sizeAttenuation: true,
             transparent: true,
-            opacity: 0.72,
+            opacity: dust ? 0.58 : 0.72,
             depthWrite: false,
             alphaTest: 0.03,
             fog: false,
@@ -792,7 +1336,7 @@
         root.add(horizon.mesh);
 
         let ambient = null;
-        if (plan.ambientId === 'leaf-motes') {
+        if (plan.ambientId === 'leaf-motes' || plan.ambientId === 'dust-motes') {
             ambient = buildAmbient(THREE, plan);
             materials.add(ambient.material);
             if (ambient.material.map) textures.add(ambient.material.map);
