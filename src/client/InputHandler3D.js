@@ -331,6 +331,17 @@ class InputHandler3D extends InputHandler {
     }
 
     _isLookZone(point) {
+        const controls = this._getControlRects();
+        const pad = controls.pad;
+        if (pad) {
+            // Touches inside the compact D-pad footprint should never turn into
+            // accidental camera drags, including on its empty corners/hub.
+            const margin = 8;
+            if (point.x >= pad.x - margin && point.x <= pad.x + pad.width + margin &&
+                point.y >= pad.y - margin && point.y <= pad.y + pad.height + margin) {
+                return false;
+            }
+        }
         const top = (typeof UILayout !== 'undefined' && UILayout.playableTop)
             ? UILayout.playableTop
             : this.constants.QUALITY_LINE_HEIGHT + this.constants.BUTTON_HEIGHT;

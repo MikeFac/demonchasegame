@@ -121,6 +121,7 @@ async function testThirdPerson() {
             renderer: window.renderer?.constructor?.name,
             camera: state.camera,
             controls: get3DControlLayout(gameCanvas, Constants.QUALITY_LINE_HEIGHT, window.viewMode),
+            viewportWidth: Viewport.width,
             supportProbeCount: state.performance?.supportProbeCount,
             context: state.context
         };
@@ -144,6 +145,16 @@ async function testThirdPerson() {
     if (result.camera?.localPlayerVisible !== true) failures.push('third-person local player is hidden');
     if (result.controls?.size < 48 || result.controls?.size > 66) {
         failures.push(`third-person controls are outside the compact range: ${result.controls?.size}`);
+    }
+    if (!result.controls?.pad || result.controls.pad.x > result.viewportWidth * 0.25) {
+        failures.push(`third-person D-pad is not docked to the left edge: ${JSON.stringify(result.controls?.pad)}`);
+    }
+    if (!result.controls?.fire || result.controls.fire.x < result.viewportWidth * 0.65) {
+        failures.push(`third-person fire control is not docked to the right edge: ${JSON.stringify(result.controls?.fire)}`);
+    }
+    if (result.controls?.pad && result.controls?.fire &&
+        result.controls.pad.x + result.controls.pad.width >= result.controls.fire.x) {
+        failures.push('third-person D-pad and fire control overlap the middle of the screen');
     }
     if (Math.abs(result.controlTurnRadians) < 0.02) failures.push('third-person compact turn control did not respond');
     if (result.supportProbeCount !== 1) failures.push(`third-person support probes: ${result.supportProbeCount}`);

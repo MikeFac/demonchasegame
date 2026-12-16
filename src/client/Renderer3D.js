@@ -1,32 +1,51 @@
 function get3DControlLayout(canvas, qualityLineHeight, viewMode = 'third-person', quizTop) {
     const firstPerson = viewMode === 'first-person';
     const gap = 6;
-    // Five controls in one row with accessible 48/58 px targets. The row is
-    // centered with 3 px minimum side margins at 320 px logical width.
-    const baseSize = firstPerson
+    // Preserve the existing accessible 48/58 px touch targets, but arrange
+    // them as a compact D-pad in the lower-left instead of a centered row.
+    const size = firstPerson
         ? Math.min(76, Math.max(58, Viewport.width * 0.12))
         : Math.min(66, Math.max(48, Viewport.width * 0.105));
-    const maxSize = Math.floor((Viewport.width - 6 - gap * 4) / 5);
-    const size = Math.max(36, Math.min(baseSize, maxSize));
-    const totalWidth = size * 5 + gap * 4;
-    const startX = Math.max(3, Math.round((Viewport.width - totalWidth) / 2));
-    // Keep the row above the active quiz block. Most quizzes start their verse
-    // at height - 118; the discipleship grid can start higher, so callers pass
-    // its top edge explicitly.
-    const minY = (typeof UILayout !== 'undefined' ? UILayout.playableTop : qualityLineHeight + 24) + 8;
-    const defaultY = Math.round(Viewport.height - size - 138);
+    const padWidth = size * 3 + gap * 2;
+    const padHeight = padWidth;
+    const margin = Math.max(8, Math.round(Viewport.width * 0.03));
     const textTop = (typeof quizTop === 'number' && isFinite(quizTop)) ? quizTop : (Viewport.height - 118);
-    const y = Math.max(minY, Math.min(defaultY, Math.round(textTop - size - 20)));
-    const step = size + gap;
-    const rect = (index) => ({ x: startX + index * step, y, width: size, height: size });
-
+    const minY = (typeof UILayout !== 'undefined' ? UILayout.playableTop : qualityLineHeight + 24) + 8;
+    // Keep the controls above the active quiz block, but pinned to the screen
+    // edges. The whole middle band stays available for the world and actors.
+    const desiredBottom = Math.min(Viewport.height - 8, Math.round(textTop - 14));
+    const padTop = Math.max(minY, desiredBottom - padHeight);
+    const padBottom = padTop + padHeight;
+    const padLeft = margin;
+    const pad = {
+        x: padLeft,
+        y: padTop,
+        width: padWidth,
+        height: padHeight,
+        cx: padLeft + padWidth / 2,
+        cy: padTop + padHeight / 2
+    };
+    const cell = (col, row) => ({
+        x: padLeft + col * (size + gap),
+        y: padTop + row * (size + gap),
+        width: size,
+        height: size
+    });
+    const fireSize = Math.min(Math.max(56, Math.round(size * 1.3)), Math.max(56, Viewport.width - padLeft - padWidth - margin - 8));
     return {
         size,
-        left: rect(0),
-        right: rect(1),
-        stop: rect(2),
-        forward: rect(3),
-        fire: rect(4)
+        fireSize,
+        pad,
+        left: cell(0, 1),
+        right: cell(2, 1),
+        forward: cell(1, 0),
+        stop: cell(1, 2),
+        fire: {
+            x: Viewport.width - margin - fireSize,
+            y: padBottom - fireSize,
+            width: fireSize,
+            height: fireSize
+        }
     };
 }
 
@@ -403,11 +422,49 @@ class Renderer3D extends Renderer {
         }
         const controls = get3DControlLayout(this.canvas, this.QUALITY_LINE_HEIGHT, this.viewMode, quizTop);
         const firstPerson = this.viewMode === 'first-person';
+        this._drawControlPadPlate(controls);
+        this._drawControlButton(controls.forward.x, controls.forward.y, controls.forward.width, controls.forward.height, { type: 'forward', hold: firstPerson });
         this._drawControlButton(controls.left.x, controls.left.y, controls.left.width, controls.left.height, { type: 'turn-left' });
         this._drawControlButton(controls.right.x, controls.right.y, controls.right.width, controls.right.height, { type: 'turn-right' });
         this._drawControlButton(controls.stop.x, controls.stop.y, controls.stop.width, controls.stop.height, { type: firstPerson ? 'back' : 'stop' });
-        this._drawControlButton(controls.forward.x, controls.forward.y, controls.forward.width, controls.forward.height, { type: 'forward', hold: firstPerson });
         this._drawControlButton(controls.fire.x, controls.fire.y, controls.fire.width, controls.fire.height, { type: 'fire' });
+    }
+
+    _drawControlPadPlate(controls) {
+        const pad = controls.pad;
+        if (!pad) return;
+        const ctx = this.ctx;
+        const inset = 4;
+        const x = pad.x - inset;
+        const y = pad.y - inset;
+        const width = pad.width + inset * 2;
+        const height = pad.height + inset * 2;
+        const radius = Math.min(26, width * 0.18);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(12, 22, 32, 0.28)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Small hub in the empty center makes the cluster read as one control.
+        ctx.beginPath();
+        ctx.arc(pad.cx, pad.cy, Math.max(3, controls.size * 0.14), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.fill();
+        ctx.restore();
     }
 
     _drawControlButton(x, y, width, height, spec) {
