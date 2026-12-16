@@ -124,6 +124,48 @@
                 fogNearFirstPerson: 280,
                 fogFarFirstPerson: 980
             }
+        },
+        'highland-meadows': {
+            id: 'highland-meadows',
+            label: 'Highland Meadows',
+            version: 1,
+            aliases: [
+                'highland', 'highlands', 'meadow', 'meadows', 'hill', 'hills',
+                'green-hills', 'grassland', 'pasture', 'downs', 'stone'
+            ],
+            barrierFamilies: {
+                thin: [
+                    { id: 'grassy-hill', weight: 0.56 },
+                    { id: 'limestone-cliff', weight: 0.44 }
+                ],
+                block: [
+                    { id: 'grassy-hill', weight: 0.38 },
+                    { id: 'limestone-cliff', weight: 0.62 }
+                ]
+            },
+            barrierHeights: {
+                'grassy-hill': { thin: [80, 96], block: [84, 102] },
+                'limestone-cliff': { thin: [84, 102], block: [90, 116] }
+            },
+            landmark: {
+                id: 'stone-circle',
+                minCount: 2,
+                maxCount: 3,
+                preferredDistance: [220, 1100],
+                preferredDistanceCenter: 480,
+                spacing: 320
+            },
+            groundId: 'highland-meadow',
+            horizonId: 'highland-meadows-horizon',
+            ambientId: 'pollen-motes',
+            atmosphere: {
+                background: 0x85bcdf,
+                fog: 0xb2cec7,
+                fogNear: 620,
+                fogFar: 1450,
+                fogNearFirstPerson: 280,
+                fogFarFirstPerson: 980
+            }
         }
     };
 

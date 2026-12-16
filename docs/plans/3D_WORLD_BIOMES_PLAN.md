@@ -12,8 +12,9 @@ implemented on branch `feature/3d-world-biomes`:
 - `src/client/worlds/BiomeRegistry.js` — declarative biome/alias registry.
   `forest` resolves to `verdant-ruins`; `earth`, `desert`, `sandstone` and
   `canyon` resolve to `sunstone-canyon`; `crystal` and other ice/glacier
-  aliases resolve to `frostspire`. Kitless themes return null and keep the
-  legacy wall renderer.
+  aliases resolve to `frostspire`; `stone`, `highland`, `meadows` and
+  `green-hills` resolve to `highland-meadows`. Kitless themes such as `city`
+  return null and keep the legacy wall renderer.
 - `src/client/worlds/WorldComposer.js` — pure, deterministic planner producing
   barrier runs, landmark anchors, horizon/ground/atmosphere ids and validation
   helpers. It is runnable in Node and uses no `Math.random()`.
@@ -38,7 +39,7 @@ are written to `output/web-game/world-layer/`.
 Still to do for the full Phase 1/2 gate: real-phone profiling, explicit mission
 biome metadata, authored GLB landmarks/KTX2 atlases, and the wave-2 biomes. All
 three pilot kits (Verdant Ruins, Sunstone Canyon, Frostspire) now have
-procedural art.
+procedural art, plus the bonus Highland Meadows kit.
 
 ### Sunstone Canyon checkpoint — 2026-12-16
 
@@ -88,6 +89,34 @@ Still to do for Frostspire: real-phone review, authored/higher-detail landmark
 and texture treatment, and explicit per-mission biome metadata. This completes
 the three-biome pilot art pass; the next gate is the phone performance review
 before wave 2.
+
+### Highland Meadows checkpoint — 2026-12-16
+
+A bonus fourth kit was added for green hills, rocks and cliffs:
+
+- `highland-meadows` in `BiomeRegistry.js` with the previously kitless `stone`
+  theme (chapter 1) plus `highland`, `meadows`, `hills`, `green-hills`,
+  `grassland` and other aliases.
+- `EnvironmentGeometry.js` adds two barrier families:
+  - `grassy-hill` — a lowered turf core with rounded, wildflower-dotted hill
+    mounds supplying the rolling crest.
+  - `limestone-cliff` — a gray limestone body and top with inset rock shelves,
+    crag teeth, small turf patches and scattered moss.
+- Landmark `stone-circle` — a stone henge/trilithon gate braced by a broad
+  centre stone, low ring stones, boulders and wildflowers on a rock-and-turf
+  plinth.
+- Bright meadow ground texture with flat stones, ripples and four wildflower
+  colors; a daytime horizon of cumulus clouds, blue-green downs, gray crags and
+  tree clumps; golden pollen motes.
+- `stone` maps to this biome; `city` and other still-kitless themes keep the
+  legacy fallback. Tests cover the alias, a direct first-person override, and a
+  dense-city budget regression (roughly 25.7k environment triangles on the
+  tested city mission).
+
+Still to do for Highland Meadows: real-phone review, authored/higher-detail
+landmark and texture treatment, and explicit per-mission biome metadata.
+
+Review screenshots live in `output/web-game/highland-review/`.
 
 ## Decision summary
 
@@ -422,13 +451,15 @@ The first wave deliberately spans green, warm mineral, and cold mineral worlds.
 | **Verdant Ruins** | mossy ashlar and hedges / cloister ruins, giant roots | clover and worn flagstone | a vast tree over a broken arch; ruined aqueduct | hazy treetop sea and distant terraces | drifting pollen/leaves |
 | **Sunstone Canyon** | layered sandstone cliffs / rock-cut tombs, watchtowers | packed sand and sun-bleached paving | a natural sun arch or obelisk | mesas, buttes, a pale sun disc | dust motes |
 | **Frostspire** | blue ice blocks and frosted masonry / frozen vaults, crystal clusters | dark slate with pale frost | a great crystal spire | glacier wall, icy peaks, aurora band | slow snow |
+| **Highland Meadows** (bonus) | grassy hills and limestone crags / rocky shelves and crag teeth | meadow grass with wildflowers | a stone circle / trilithon henge on a rock-and-turf plinth | rolling downs, gray crags, cumulus clouds | drifting pollen |
 | **Tideglass Shore** (wave 2) | coral walls and tide-carved blocks / shell shrines, sunken temple | wet sand and tide stone | a colossal shell arch or lighthouse | sea horizon, sea stacks, bright cloud bank | bubbles, water glints |
 | **Emberfall** (wave 2) | black basalt columns and scorched ramparts / forge gate, furnace shrine | charcoal stone and ash paths | a furnace gate or drifting ember plume | volcano silhouette and smoke band | rising embers |
 | **Skyhold** (wave 2) | pale cloudstone and marble ramparts / sky temple, wind-carved spires | pale marble paving and cloud-shadow patches | a floating ring or statue over the cloud sea | floating islands and cloud sea | thin cloud wisps |
 
-The existing city/village kit can become a **Lantern District** biome later, and
-stone/shadow/void remain supported fallbacks. They do not need to be redesigned
-before the first three new biomes prove the pipeline.
+The existing city/village kit can become a **Lantern District** biome later.
+`city`, `shadow` and `void` remain supported fallbacks; `stone` now resolves to
+Highland Meadows. They do not need to be redesigned before the first three new
+biomes prove the pipeline.
 
 ### 4.4 Example: the Verdant Ruins vertical slice
 

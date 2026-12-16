@@ -49,7 +49,7 @@ function composeFor(style, extra) {
 
 console.log('BiomeRegistry');
 
-test('maps forest, earth and crystal themes to their kits and leaves kitless themes to legacy fallback', () => {
+test('maps forest, earth, crystal and stone themes to their kits and leaves kitless themes to legacy fallback', () => {
     assert.strictEqual(BiomeRegistry.resolve('forest'), 'verdant-ruins');
     assert.strictEqual(BiomeRegistry.resolve(' Verdant Ruins '), 'verdant-ruins');
     assert.strictEqual(BiomeRegistry.resolve('earth'), 'sunstone-canyon');
@@ -58,11 +58,14 @@ test('maps forest, earth and crystal themes to their kits and leaves kitless the
     assert.strictEqual(BiomeRegistry.resolve('crystal'), 'frostspire');
     assert.strictEqual(BiomeRegistry.resolve('ice'), 'frostspire');
     assert.strictEqual(BiomeRegistry.resolve(' Frostspire '), 'frostspire');
-    assert.strictEqual(BiomeRegistry.resolve('stone'), null);
+    assert.strictEqual(BiomeRegistry.resolve('stone'), 'highland-meadows');
+    assert.strictEqual(BiomeRegistry.resolve('highlands'), 'highland-meadows');
+    assert.strictEqual(BiomeRegistry.resolve('green-hills'), 'highland-meadows');
     assert.strictEqual(BiomeRegistry.resolve('city'), null);
     assert.strictEqual(BiomeRegistry.get('forest').id, 'verdant-ruins');
     assert.strictEqual(BiomeRegistry.get('earth').id, 'sunstone-canyon');
     assert.strictEqual(BiomeRegistry.get('crystal').id, 'frostspire');
+    assert.strictEqual(BiomeRegistry.get('stone').id, 'highland-meadows');
     assert.strictEqual(BiomeRegistry.get('unknown'), null);
 });
 
@@ -124,6 +127,27 @@ test('composes a valid Frostspire plan for every generated map style', () => {
         });
         assert.ok(plan.stats.familyCounts['frosted-masonry'] > 0, style + ' has no frosted masonry');
         assert.ok(plan.stats.familyCounts['ice-crystal'] > 0, style + ' has no ice crystals');
+    });
+});
+
+test('composes a valid Highland Meadows plan for every generated map style', () => {
+    const styles = MapGeneratorFactory.AVAILABLE_STYLES;
+    styles.forEach((style) => {
+        const { map, plan } = composeFor(style, { biomeId: 'highland-meadows' });
+        const validation = WorldComposer.validate(plan, { walls: map.walls, cellSize: 25 });
+        assert.strictEqual(validation.ok, true, style + ': ' + JSON.stringify(validation.errors));
+        assert.ok(plan.barrierRuns.length > 0, style + ' has no Highland barrier runs');
+        assert.ok(plan.landmarks.length >= 2 && plan.landmarks.length <= 3,
+            style + ' landmark count ' + plan.landmarks.length);
+        assert.strictEqual(plan.biomeId, 'highland-meadows');
+        plan.landmarks.forEach((landmark) => assert.strictEqual(landmark.kind, 'stone-circle'));
+        plan.barrierRuns.forEach((run) => {
+            assert.ok(['grassy-hill', 'limestone-cliff'].includes(run.family),
+                style + ' used unexpected Highland family ' + run.family);
+            assert.ok(run.height >= WorldComposer.MIN_BARRIER_HEIGHT, style + ' short Highland barrier');
+        });
+        assert.ok(plan.stats.familyCounts['grassy-hill'] > 0, style + ' has no grassy hills');
+        assert.ok(plan.stats.familyCounts['limestone-cliff'] > 0, style + ' has no limestone cliffs');
     });
 });
 

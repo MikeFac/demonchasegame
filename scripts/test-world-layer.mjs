@@ -15,7 +15,7 @@ function failure(message) {
     failures.push(message);
 }
 
-async function createPage(viewMode, biome) {
+async function createPage(viewMode, biome, extraParams) {
     const context = await browser.newContext({ viewport: { width: 920, height: 900 } });
     const page = await context.newPage();
     const errors = [];
@@ -32,6 +32,9 @@ async function createPage(viewMode, biome) {
     const url = new URL(baseUrl);
     url.searchParams.set('viewMode', viewMode);
     if (biome) url.searchParams.set('biome', biome);
+    if (extraParams) {
+        Object.keys(extraParams).forEach((key) => url.searchParams.set(key, extraParams[key]));
+    }
     await page.goto(url.href, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => {
         const splash = document.getElementById('splashScreen');
@@ -194,9 +197,9 @@ async function testOpenLayoutUsesEnvironment() {
 }
 
 async function testLegacyFallbackRemainsIntact() {
-    // chapter1 uses the kitless "stone" theme, while chapter0's intro mission
-    // now resolves "earth" to Sunstone Canyon.
-    const { context, page, errors } = await createPage('third-person', null);
+    // The stone theme now has a Highland Meadows kit. Keep the legacy path
+    // covered explicitly with the older ?theme= debug override on a stone map.
+    const { context, page, errors } = await createPage('third-person', null, { theme: 'stone' });
     try {
         await startMission(page, 'chapter1', 'faith-01', false);
         const result = await page.evaluate(() => ({
@@ -301,6 +304,64 @@ async function testFrostspireFirstPerson() {
     }
 }
 
+async function testHighlandStoneAliasThirdPerson() {
+    const { context, page, errors } = await createPage('third-person', null);
+    try {
+        // chapter1 carries the "stone" theme, which now resolves to Highland Meadows.
+        await startMission(page, 'chapter1', 'faith-01', true);
+        const sample = await sampleEnvironment(page);
+        results.highlandAlias = sample;
+        validateEnvironmentSample(sample, 'highland stone alias', 'highland-meadows');
+        if (sample.terrainTheme !== 'stone') failure(`highland stone alias: terrainTheme is ${sample.terrainTheme}`);
+        if (sample.urlBiome !== null) failure('highland stone alias: test unexpectedly used a biome query override');
+        if (sample.biomeId !== 'highland-meadows') failure('highland stone alias: stone did not resolve to Highland Meadows');
+        if (!sample.landmarkKinds.length || sample.landmarkKinds.some((kind) => kind !== 'stone-circle')) {
+            failure(`highland stone alias: unexpected landmark kinds: ${JSON.stringify(sample.landmarkKinds)}`);
+        }
+        if (!sample.barrierFamilies.length || sample.barrierFamilies.some((family) => !['grassy-hill', 'limestone-cliff'].includes(family))) {
+            failure(`highland stone alias: unexpected barrier families: ${JSON.stringify(sample.barrierFamilies)}`);
+        }
+        await capture(page, 'highland-stone-third-person');
+        if (errors.length) failure('highland stone alias browser errors: ' + errors.join(' | '));
+    } finally {
+        await context.close();
+    }
+}
+
+async function testHighlandFirstPerson() {
+    const { context, page, errors } = await createPage('first-person', 'highland-meadows');
+    try {
+        await startMission(page, 'chapter4', 'jesus-03', true);
+        const sample = await sampleEnvironment(page);
+        results.highlandFirstPerson = sample;
+        validateEnvironmentSample(sample, 'highland first-person', 'highland-meadows');
+        const profile = await page.evaluate(() => window.lowPoly3DRenderer.cameraProfile);
+        if (profile !== 'first-person') failure(`highland first-person: profile is ${profile}`);
+        if (!sample.environment || sample.environment.ambientPoints !== 56) {
+            failure(`highland first-person: expected pollen ambient points, got ${sample.environment?.ambientPoints}`);
+        }
+        await capture(page, 'highland-first-person');
+        if (errors.length) failure('highland first-person browser errors: ' + errors.join(' | '));
+    } finally {
+        await context.close();
+    }
+}
+
+async function testHighlandCityBudget() {
+    // The city map is the densest barrier case; keep the Highland budget
+    // regression covered rather than relying only on sparse mission maps.
+    const { context, page, errors } = await createPage('third-person', 'highland-meadows');
+    try {
+        await startMission(page, 'chapter3', 'battle-01', true);
+        const sample = await sampleEnvironment(page);
+        results.highlandCityBudget = sample;
+        validateEnvironmentSample(sample, 'highland city budget', 'highland-meadows');
+        if (errors.length) failure('highland city budget browser errors: ' + errors.join(' | '));
+    } finally {
+        await context.close();
+    }
+}
+
 async function testFirstPersonAndContextRecovery() {
     const { context, page, errors } = await createPage('first-person', 'verdant-ruins');
     try {
@@ -366,6 +427,9 @@ try {
     await testSunstoneFirstPerson();
     await testFrostspireCrystalAliasThirdPerson();
     await testFrostspireFirstPerson();
+    await testHighlandStoneAliasThirdPerson();
+    await testHighlandFirstPerson();
+    await testHighlandCityBudget();
     await testFirstPersonAndContextRecovery();
 } finally {
     await browser.close();
@@ -384,6 +448,9 @@ console.log(JSON.stringify({
         sunstoneFirstPerson: results.sunstoneFirstPerson?.environment,
         frostspireAlias: results.frostspireAlias?.environment,
         frostspireFirstPerson: results.frostspireFirstPerson?.environment,
+        highlandAlias: results.highlandAlias?.environment,
+        highlandFirstPerson: results.highlandFirstPerson?.environment,
+        highlandCityBudget: results.highlandCityBudget?.environment,
         firstPersonRestored: results.firstPerson?.restored?.environment
     }
 }, null, 2));
