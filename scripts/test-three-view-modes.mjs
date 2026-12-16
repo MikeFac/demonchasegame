@@ -317,8 +317,14 @@ async function testFirstPerson() {
         failures.push('first-person local player is visible');
     }
     if (initial.camera?.framing?.nearestMonsterId !== null) failures.push('first-person camera auto-framed a monster');
-    if (firstPersonControls.size < 58 || firstPersonControls.size > 76) {
-        failures.push(`first-person controls are outside the hold-friendly range: ${firstPersonControls.size}`);
+    if (!firstPersonControls.compact) {
+        failures.push('first-person controls are not using the compact layout');
+    }
+    if (!(firstPersonControls.buttonCssSize >= 44 && firstPersonControls.buttonCssSize <= 48)) {
+        failures.push(`first-person directional controls are outside the 44-48 CSS px target: ${firstPersonControls.buttonCssSize}`);
+    }
+    if (!(firstPersonControls.fireCssSize >= 56 && firstPersonControls.fireCssSize <= 60)) {
+        failures.push(`first-person FIRE button is outside the 56-60 CSS px target: ${firstPersonControls.fireCssSize}`);
     }
     if (mouseForwardPressed !== 1 || mouseForwardReleased !== 0) {
         failures.push(`first-person hold control did not press/release cleanly: ${mouseForwardPressed}/${mouseForwardReleased}`);

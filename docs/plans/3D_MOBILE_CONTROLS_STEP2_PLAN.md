@@ -17,6 +17,10 @@ Step 1 is implemented in this branch:
 - The empty middle band stays clear of controls.
 - Touching the dead space inside the D-pad footprint no longer starts a
   first-person look drag.
+- First-person follow-up: the D-pad is compacted to 44–48 CSS px buttons with a
+  56–60 CSS px FIRE button, sized in CSS pixels so it does not keep growing on
+  wider windows. Direction labels (HOLD/BACK) are removed in first person, the
+  FIRE label remains, and the backing plate is tighter.
 
 Step 1 deliberately preserves the old tank-style movement. This plan is the
 next, behavioral step: a true directional left-thumb stick with a compact

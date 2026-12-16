@@ -1,11 +1,31 @@
 function get3DControlLayout(canvas, qualityLineHeight, viewMode = 'third-person', quizTop) {
     const firstPerson = viewMode === 'first-person';
-    const gap = 6;
-    // Preserve the existing accessible 48/58 px touch targets, but arrange
-    // them as a compact D-pad in the lower-left instead of a centered row.
-    const size = firstPerson
-        ? Math.min(76, Math.max(58, Viewport.width * 0.12))
-        : Math.min(66, Math.max(48, Viewport.width * 0.105));
+    let gap = 6;
+    let size;
+    let fireSize;
+    const compactInfo = {};
+
+    if (firstPerson) {
+        // First-person touch controls are deliberately compact and stay the
+        // same physical size on wider windows. Size them in CSS pixels, but
+        // keep 44-48 px directional targets and a 56-60 px FIRE button.
+        const rect = canvas && typeof canvas.getBoundingClientRect === 'function'
+            ? canvas.getBoundingClientRect()
+            : null;
+        const cssScale = rect && rect.width > 0 ? rect.width / Math.max(1, Viewport.width) : 1;
+        const cssWidth = rect && rect.width > 0 ? rect.width : Viewport.width;
+        const buttonCssSize = Math.round(Math.min(48, Math.max(44, cssWidth * 0.12)));
+        const fireCssSize = Math.round(Math.min(60, Math.max(56, buttonCssSize + 12)));
+        size = buttonCssSize / cssScale;
+        fireSize = fireCssSize / cssScale;
+        gap = 4 / cssScale;
+        compactInfo.compact = true;
+        compactInfo.buttonCssSize = buttonCssSize;
+        compactInfo.fireCssSize = fireCssSize;
+    } else {
+        size = Math.min(66, Math.max(48, Viewport.width * 0.105));
+    }
+
     const padWidth = size * 3 + gap * 2;
     const padHeight = padWidth;
     const margin = Math.max(8, Math.round(Viewport.width * 0.03));
@@ -31,7 +51,13 @@ function get3DControlLayout(canvas, qualityLineHeight, viewMode = 'third-person'
         width: size,
         height: size
     });
-    const fireSize = Math.min(Math.max(56, Math.round(size * 1.3)), Math.max(56, Viewport.width - padLeft - padWidth - margin - 8));
+
+    if (!firstPerson) {
+        fireSize = Math.min(Math.max(56, Math.round(size * 1.3)), Math.max(56, Viewport.width - padLeft - padWidth - margin - 8));
+    } else {
+        fireSize = Math.min(fireSize, Math.max(56, Viewport.width - padLeft - padWidth - margin - 8));
+    }
+
     return {
         size,
         fireSize,
@@ -45,7 +71,8 @@ function get3DControlLayout(canvas, qualityLineHeight, viewMode = 'third-person'
             y: padBottom - fireSize,
             width: fireSize,
             height: fireSize
-        }
+        },
+        ...compactInfo
     };
 }
 
@@ -422,19 +449,20 @@ class Renderer3D extends Renderer {
         }
         const controls = get3DControlLayout(this.canvas, this.QUALITY_LINE_HEIGHT, this.viewMode, quizTop);
         const firstPerson = this.viewMode === 'first-person';
+        const compact = !!controls.compact;
         this._drawControlPadPlate(controls);
-        this._drawControlButton(controls.forward.x, controls.forward.y, controls.forward.width, controls.forward.height, { type: 'forward', hold: firstPerson });
-        this._drawControlButton(controls.left.x, controls.left.y, controls.left.width, controls.left.height, { type: 'turn-left' });
-        this._drawControlButton(controls.right.x, controls.right.y, controls.right.width, controls.right.height, { type: 'turn-right' });
-        this._drawControlButton(controls.stop.x, controls.stop.y, controls.stop.width, controls.stop.height, { type: firstPerson ? 'back' : 'stop' });
-        this._drawControlButton(controls.fire.x, controls.fire.y, controls.fire.width, controls.fire.height, { type: 'fire' });
+        this._drawControlButton(controls.forward.x, controls.forward.y, controls.forward.width, controls.forward.height, { type: 'forward', hold: firstPerson, compact });
+        this._drawControlButton(controls.left.x, controls.left.y, controls.left.width, controls.left.height, { type: 'turn-left', compact });
+        this._drawControlButton(controls.right.x, controls.right.y, controls.right.width, controls.right.height, { type: 'turn-right', compact });
+        this._drawControlButton(controls.stop.x, controls.stop.y, controls.stop.width, controls.stop.height, { type: firstPerson ? 'back' : 'stop', compact });
+        this._drawControlButton(controls.fire.x, controls.fire.y, controls.fire.width, controls.fire.height, { type: 'fire', compact });
     }
 
     _drawControlPadPlate(controls) {
         const pad = controls.pad;
         if (!pad) return;
         const ctx = this.ctx;
-        const inset = 4;
+        const inset = controls.compact ? 3 : 4;
         const x = pad.x - inset;
         const y = pad.y - inset;
         const width = pad.width + inset * 2;
@@ -489,7 +517,7 @@ class Renderer3D extends Renderer {
         this.ctx.fill();
 
         this.ctx.strokeStyle = warm ? 'rgba(255, 214, 168, 0.72)' : 'rgba(255, 255, 255, 0.4)';
-        this.ctx.lineWidth = 2;
+        this.ctx.lineWidth = spec.compact ? 1.5 : 2;
         this.ctx.stroke();
 
         this.ctx.fillStyle = 'rgba(255,255,255,0.18)';
@@ -517,18 +545,20 @@ class Renderer3D extends Renderer {
         this.ctx.restore();
 
         this.ctx.fillStyle = warm ? '#ffd9bf' : 'rgba(247, 241, 223, 0.92)';
-        this.ctx.font = 'bold 11px Arial';
+        this.ctx.font = `bold ${spec.compact ? 10 : 11}px Arial`;
         this.ctx.textAlign = 'center';
         const labelY = y + height - 10;
         const label = spec.type === 'fire'
             ? 'FIRE'
-            : (spec.type === 'stop'
-                ? 'STOP'
-                : (spec.type === 'back'
-                    ? 'BACK'
-                    : (spec.type === 'forward' && spec.hold
-                        ? 'HOLD'
-                        : ((spec.type === 'turn-left' || spec.type === 'turn-right') ? 'HOLD' : ''))));
+            : (spec.compact
+                ? ''
+                : (spec.type === 'stop'
+                    ? 'STOP'
+                    : (spec.type === 'back'
+                        ? 'BACK'
+                        : (spec.type === 'forward' && spec.hold
+                            ? 'HOLD'
+                            : ((spec.type === 'turn-left' || spec.type === 'turn-right') ? 'HOLD' : '')))));
         if (label) {
             this.ctx.fillText(label, x + width / 2, labelY);
         }
