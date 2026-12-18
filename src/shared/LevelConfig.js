@@ -85,7 +85,9 @@ const LevelConfig = {
     },
     levelData: {
         1: {
-            qualities: ['Faith', 'Courage', 'Knowledge'],
+            // Keep at least four categories here so solo games start on a varied
+            // category instead of always falling back to the same one.
+            qualities: ['Faith', 'Courage', 'Knowledge', 'Love', 'Hope'],
             monsters: ['Fear', 'Ignorance', 'Blindness', 'Doubt', 'Confusion'],
             boss: {
                 demonType: 'Fear',

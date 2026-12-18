@@ -14,7 +14,7 @@ const I18n = (function () {
     let _strings = {};
     let _loaded = false;
     let _lang = 'en';
-    const LOCALE_CACHE_VERSION = '3.2';
+    const LOCALE_CACHE_VERSION = '3.5';
 
     const _defaultLanguageCapabilities = {
         scriptType: 'alphabetic',

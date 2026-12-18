@@ -1638,7 +1638,7 @@ document.addEventListener('visibilitychange', function () {
 
 // Warn before closing tab during offline game (no save/resume yet)
 window.addEventListener('beforeunload', function (e) {
-    if (offlineMode && network && network.engine && network.engine.shouldRun) {
+    if (offlineMode && network && network.engine && network.engine.shouldRun && !gameOverFlag) {
         e.preventDefault();
     }
 });
@@ -2327,6 +2327,7 @@ let menuOpen = false;
 
 // Multiplayer state
 let isSoloGame = true; // Updated from server gameConfig
+let activeSoloRunMode = 'solo'; // 'solo' | 'fun' | 'verseFocus'
 let meleeHitProbabilityNoAnswer = 0.0; // Default normal-mode behavior: no free melee hits without a correct answer
 
 // Mission system state
@@ -2871,6 +2872,11 @@ function setOfflineMode(enabled) {
  * Check if player is in onboarding window (level 1, within 5 min)
  */
 function isInOnboardingWindow() {
+    // Verse Focus has its own read-first pacing; floating tips would cover
+    // the pinned verse and its answers.
+    if (window.VerseFocusMode && typeof VerseFocusMode.isActive === 'function' && VerseFocusMode.isActive()) {
+        return false;
+    }
     if (player.level > 1) return false;
     if (!sessionStartTime) return true; // If session time not set, assume we're in onboarding
     const elapsed = Date.now() - sessionStartTime;
@@ -3336,16 +3342,93 @@ function applyConfig(config) {
     return false;
 }
 
+/**
+ * Level 1 is the onboarding level and must always offer a real spread of
+ * categories. Missions and custom content can remove categories from the
+ * default list, so pad it back up to this minimum when possible.
+ */
+const MIN_LEVEL_ONE_QUALITIES = 4;
+
+function isCategoryPlayable(category) {
+    if (!category) return false;
+    if (typeof organizedVerses === 'undefined' || !organizedVerses) return false;
+    const entries = organizedVerses[category];
+    if (!entries || entries.length === 0) return false;
+    if (Array.isArray(ALL_QUALITIES) && ALL_QUALITIES.length > 0 && ALL_QUALITIES.indexOf(category) === -1) {
+        return false;
+    }
+    return true;
+}
+
+function resolveLevelQualities(level) {
+    const activeLevelData = customLevelData || levelData;
+    const levelEntry = activeLevelData ? activeLevelData[level] : null;
+    const requested = (levelEntry && Array.isArray(levelEntry.qualities)) ? levelEntry.qualities : [];
+    const resolved = [];
+
+    requested.forEach(function (category) {
+        if (isCategoryPlayable(category) && resolved.indexOf(category) === -1) {
+            resolved.push(category);
+        }
+    });
+
+    // Top up the built-in campaign's level 1 so it never shrinks below the minimum.
+    // Custom/mission configs keep their own category list untouched.
+    if (!customLevelData && Number(level) === 1 && resolved.length < MIN_LEVEL_ONE_QUALITIES &&
+        Array.isArray(ALL_QUALITIES) && ALL_QUALITIES.length > 0) {
+        ALL_QUALITIES.forEach(function (category) {
+            if (resolved.length >= MIN_LEVEL_ONE_QUALITIES) return;
+            if (resolved.indexOf(category) === -1 && isCategoryPlayable(category)) {
+                resolved.push(category);
+            }
+        });
+    }
+
+    return resolved;
+}
+
+function getPlayableQualities() {
+    if (typeof organizedVerses === 'undefined' || !organizedVerses) return [];
+    const source = (Array.isArray(QUALITIES) && QUALITIES.length > 0)
+        ? QUALITIES
+        : (Array.isArray(ALL_QUALITIES) ? ALL_QUALITIES : []);
+    return source.filter(isCategoryPlayable);
+}
+
+function pickRandomFrom(list) {
+    if (!Array.isArray(list) || list.length === 0) return null;
+    return list[Math.floor(Math.random() * list.length)];
+}
+
+function pickRandomLevelQuality(level) {
+    let pool = resolveLevelQualities(level);
+    if (pool.length === 0) pool = getPlayableQualities();
+    return pickRandomFrom(pool);
+}
+
+function applyLevelQualities(level) {
+    const resolved = resolveLevelQualities(level);
+    if (resolved.length > 0) {
+        QUALITIES = resolved;
+    } else if (!Array.isArray(QUALITIES) || QUALITIES.length === 0) {
+        QUALITIES = Array.isArray(ALL_QUALITIES) ? ALL_QUALITIES.slice() : [];
+    }
+    return QUALITIES;
+}
+
 function setLevelData(gameState) {
     const activeLevelData = customLevelData || levelData;
     const numLevels = Object.keys(activeLevelData).length;
     console.log("Number of levels:", numLevels, customLevelData ? "(custom)" : "(default)");
     if (numLevels >= gameState.gameLevel) {
         const levelConfig = activeLevelData[gameState.gameLevel];
-        // Filter qualities to only include categories that exist in the content
-        QUALITIES = levelConfig.qualities.filter(function (q) { return ALL_QUALITIES.includes(q); });
-        if (QUALITIES.length === 0) {
-            QUALITIES = ALL_QUALITIES;
+        // Category pool for this level, filtered to available content (level 1 padded to 4+)
+        applyLevelQualities(gameState.gameLevel);
+
+        // Rotate to a random category from this level instead of keeping the previous one
+        const levelQuality = pickRandomLevelQuality(gameState.gameLevel);
+        if (levelQuality) {
+            window.vQuality = levelQuality;
         }
         MAX_MONSTERS = levelConfig.maxMonsters;
         PLAYER_SPEED = levelConfig.playerSpeed;
@@ -3631,6 +3714,9 @@ function startReviewModeManaged(options) {
 
 function showMainMenuInternal() {
     clearReviewAndLearnDeeplinkState();
+    if (window.VerseFocusMode && typeof window.VerseFocusMode.isActive === 'function' && window.VerseFocusMode.isActive()) {
+        window.VerseFocusMode.exit();
+    }
     resetGameState();
     window.gameMode = 'menu';
     const menuScreen = document.getElementById('menuScreen');
@@ -3652,6 +3738,9 @@ function showMainMenu() {
 }
 
 function _startGameInternal(mode, roomId, missionOpts) {
+    if (mode === 'solo' || mode === 'fun' || mode === 'verseFocus') {
+        activeSoloRunMode = mode;
+    }
     // Remove overland click handler so it doesn't fire during gameplay
     if (overlandClickHandler) {
         canvas.removeEventListener('click', overlandClickHandler);
@@ -3700,6 +3789,43 @@ function _startGameInternal(mode, roomId, missionOpts) {
             if (!_gameLoopRunning) gameLoop();
         }).catch((error) => {
             console.error('Error initializing game:', error);
+        });
+        return;
+    }
+
+    // ===== VERSE FOCUS: one demon, one verse, three staged questions =====
+    if (mode === 'verseFocus' && window.VerseFocusMode) {
+        console.log('Starting VERSE FOCUS mode');
+
+        resetGameState();
+
+        offlineMode = true;
+        localStorage.setItem('offlinePreferred', 'true');
+
+        if (window.Analytics) {
+            Analytics.trackGameStart('verse_focus', true);
+            Analytics.startSession(true);
+        }
+
+        network = new LocalNetwork();
+
+        const menuScreen = document.getElementById('menuScreen');
+        if (menuScreen) menuScreen.style.display = 'none';
+        canvas.style.display = 'block';
+        canvas.style.pointerEvents = 'auto';
+        canvas.style.zIndex = '1';
+
+        const focusConfig = VerseFocusMode.buildConfig();
+        applyConfig(focusConfig);
+
+        init().then(() => {
+            const quizSettings = focusConfig.quizSettings;
+            const mapStyle = (focusConfig.levels && focusConfig.levels[0] && focusConfig.levels[0].mapStyle) || 'open';
+            network.sendStartSoloGame('custom', quizSettings, 'normal', mapStyle, focusConfig);
+            if (!_gameLoopRunning) gameLoop();
+            VerseFocusMode.begin();
+        }).catch((error) => {
+            console.error('Error initializing Verse Focus:', error);
         });
         return;
     }
@@ -3885,9 +4011,40 @@ function _startGameInternal(mode, roomId, missionOpts) {
     });
 }
 
+function restartSoloRun() {
+    // The old run may still be in its 10-second end-game cool-down, so clear
+    // the game-over state and let the normal start path reset the engine.
+    gameOverModalVisible = false;
+    gameOverFlag = false;
+    finalStats = null;
+    if (typeof gameOver !== 'undefined' && gameOver) {
+        try {
+            gameOver.pause();
+            gameOver.currentTime = 0;
+        } catch (error) {
+            // Audio may not be ready yet; restart still proceeds.
+        }
+    }
+
+    if (window.VerseFocusMode &&
+        typeof window.VerseFocusMode.isActive === 'function' &&
+        window.VerseFocusMode.isActive() &&
+        typeof window.startVerseFocus === 'function') {
+        window.VerseFocusMode.exit();
+        window.startVerseFocus();
+        return;
+    }
+
+    if (activeSoloRunMode === 'fun') {
+        startGame('fun');
+        return;
+    }
+    startGame('solo');
+}
+
 function startGame(mode, roomId, missionOpts) {
     if (window.ModeManager && typeof window.ModeManager.start === 'function' &&
-        (mode === 'solo' || mode === 'join' || mode === 'fun')) {
+        (mode === 'solo' || mode === 'join' || mode === 'fun' || mode === 'verseFocus')) {
         return ModeManager.start('soloDungeon', {
             mode: mode,
             roomId: roomId,
@@ -3896,6 +4053,18 @@ function startGame(mode, roomId, missionOpts) {
     }
     return _startGameInternal(mode, roomId, missionOpts);
 }
+
+function startVerseFocus() {
+    if (!window.VerseFocusMode || typeof window.VerseFocusMode.prepare !== 'function') {
+        console.error('Verse Focus mode is not available');
+        if (typeof showToast === 'function') showToast('Verse Focus is not available', 2500);
+        return;
+    }
+    window.VerseFocusMode.prepare();
+    startGame('verseFocus');
+}
+
+window.startVerseFocus = startVerseFocus;
 
 // Get quiz settings from sliders (for solo game)
 function getQuizSettingsFromSliders() {
@@ -3913,28 +4082,8 @@ function setupMainMenuButtons() {
     if (mainMenuButtonsInitialized) return;
     mainMenuButtonsInitialized = true;
 
-    document.getElementById('btnSolo').addEventListener('click', () => {
-        if (window.Analytics) Analytics.trackMenuClick('solo');
-        startDefaultSoloExperience();
-    });
-    document.getElementById('btnMultiplayer').addEventListener('click', () => {
-        if (window.Analytics) Analytics.trackMenuClick('multiplayer');
-        if (!navigator.onLine) {
-            showToast(t('toasts.multiplayerRequiresInternet'), 3000);
-            return;
-        }
-        window.location.href = '/lobby';
-    });
-    document.getElementById('btnCustomGame').addEventListener('click', () => {
-        if (window.Analytics) Analytics.trackMenuClick('custom_game');
-        window.location.href = '/config';
-    });
-    document.getElementById('btnMissions').addEventListener('click', () => {
-        if (window.Analytics) Analytics.trackMenuClick('missions');
-        const menuScreen = document.getElementById('menuScreen');
-        if (menuScreen) menuScreen.style.display = 'none';
-        showOverland();
-    });
+    // The 4x4 tile grid is handled by MenuController (tap -> enlarged preview
+    // -> confirm). Only the inline text links are wired here.
     const discipleshipTrackLink = document.getElementById('discipleshipTrackLink');
     if (discipleshipTrackLink) {
         discipleshipTrackLink.addEventListener('click', (event) => {
@@ -3945,19 +4094,6 @@ function setupMainMenuButtons() {
             });
         });
     }
-    document.getElementById('btnFunMode').addEventListener('click', () => {
-        if (window.Analytics) Analytics.trackMenuClick('fun_mode');
-        startGame('fun');
-    });
-    document.getElementById('btnLearnVerses').addEventListener('click', () => {
-        if (window.Analytics) Analytics.trackMenuClick('learn_verses');
-        window._enterReviewAfterInit = { returnTo: 'game' };
-        startGame('solo');
-    });
-    document.getElementById('btnGroups').addEventListener('click', () => {
-        if (window.Analytics) Analytics.trackMenuClick('groups');
-        showGroupsPanel();
-    });
     const worldsLink = document.getElementById('worldsLink');
     if (worldsLink) {
         worldsLink.addEventListener('click', (event) => {
@@ -4141,6 +4277,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (logoImg) {
                     logoImg.classList.toggle('logo-small', isOpen);
                 }
+            };
+
+            // MenuController's Options tile opens this directly.
+            window.openMenuSettings = function () {
+                setSettingsMenuOpen(true);
+            };
+            window.closeMenuSettings = function () {
+                setSettingsMenuOpen(false);
             };
 
             btnSettings.addEventListener('click', () => {
@@ -4960,7 +5104,10 @@ async function init() {
                             pendingMissionContentOverride = override;
                             applyMissionContentOverride(override);
                             if (override && override.allQualities && override.allQualities.length > 0) {
-                                window.vQuality = override.allQualities[0];
+                                const overrideQualities = override.allQualities.filter(function (q) {
+                                    return organizedVerses && organizedVerses[q] && organizedVerses[q].length > 0;
+                                });
+                                window.vQuality = pickRandomFrom(overrideQualities) || override.allQualities[0];
                                 if (window.QuizManager && typeof QuizManager.pickQualityVerse === 'function') {
                                     QuizManager.pickQualityVerse();
                                 }
@@ -5116,16 +5263,14 @@ async function init() {
             applyMissionContentOverride(pendingMissionContentOverride);
         }
 
-        // Apply level 1 qualities from custom config (if present)
+        // Apply level 1 qualities (custom config wins, otherwise shared LevelConfig defaults)
         // This must happen after ALL_QUALITIES is populated but before window.vQuality is picked
-        if (customLevelData && customLevelData[1] && customLevelData[1].qualities && customLevelData[1].qualities.length > 0) {
-            QUALITIES = customLevelData[1].qualities;
-            console.log('Custom level 1 qualities applied:', QUALITIES);
-        } else if (!QUALITIES || QUALITIES.length === 0) {
-            QUALITIES = ALL_QUALITIES;
-        }
+        applyLevelQualities(1);
+        console.log('Level 1 qualities applied:', QUALITIES);
 
-        window.vQuality = QUALITIES[Math.floor(Math.random() * QUALITIES.length)]; // Initial random quality
+        // Start on a random category from this level rather than always the same one
+        const initialQuality = pickRandomLevelQuality(1) || pickRandomFrom(QUALITIES);
+        window.vQuality = initialQuality || 'Faith';
 
         qualityIndex = {};
         for (const quality of ALL_QUALITIES) {
@@ -5159,6 +5304,8 @@ async function init() {
         // Set up the timer to display a new verse every 40 seconds
         if (verseTimer) clearInterval(verseTimer);
         verseTimer = setInterval(function () {
+            // Verse Focus owns the quiz and never rotates on a timer.
+            if (window.VerseFocusMode && VerseFocusMode.isActive()) return;
             // Reading a verse in need-comparison must not be interrupted, so hold
             // the rotation while its popup is open.
             if (currentQuiz && currentQuiz.mode === 'need_comparison' && currentQuiz.popupIndex != null) return;
@@ -5366,8 +5513,8 @@ async function init() {
                     console.log('[GAMEOVER] Returning to lobby (multiplayer)');
                     window.location.href = '/lobby';
                 } else {
-                    console.log('[GAMEOVER] Reloading page (solo)');
-                    window.location.reload();
+                    console.log('[GAMEOVER] Restarting solo run');
+                    restartSoloRun();
                 }
             },
             onGameClick: (x, y) => {
@@ -6185,8 +6332,13 @@ async function startMission(worldId, missionId) {
                 loadVersesFromBundle();
             }
             window.organizedVerses = organizedVerses;
-            if (!window.vQuality) {
-                window.vQuality = (mission.qualities && mission.qualities[0]) || 'Faith';
+            const waveQualities = (mission.qualities || []).filter(function (q) {
+                return organizedVerses[q] && organizedVerses[q].length > 0;
+            });
+            if (!window.vQuality || !organizedVerses[window.vQuality]) {
+                window.vQuality = pickRandomFrom(waveQualities)
+                    || pickRandomFrom(Object.keys(organizedVerses))
+                    || 'Faith';
             }
             if (window.WaveGameLauncher) {
                 try {
@@ -6566,7 +6718,10 @@ function gameLoop(generation) {
         const nearbyNpcInteraction = getNearbyMissionNpcInteraction();
         const missionTaskLog = getMissionTaskLog();
         const uiState = {
-            vQuality: (currentQuiz && currentQuiz.contentCategory) ? currentQuiz.contentCategory : window.vQuality,
+            vQuality: (currentQuiz && currentQuiz.contentCategory &&
+                organizedVerses && organizedVerses[currentQuiz.contentCategory])
+                ? currentQuiz.contentCategory
+                : window.vQuality,
             currentCombatCategory: player ? player.currentCombatCategory : null,
             onboardingGuide,
             startHereSummaryVisible: !!startHereSummaryState,
@@ -6616,7 +6771,8 @@ function gameLoop(generation) {
             flashMessages,
             currentGameSpeed,
             speedPromptVisible,
-            speedOnboardingVisible: !speedOnboardingDismissed && !speedPromptVisible && !onboardingGuide,
+            speedOnboardingVisible: !speedOnboardingDismissed && !speedPromptVisible && !onboardingGuide &&
+                !(window.VerseFocusMode && VerseFocusMode.isActive()),
             storyPause: storyPauseState,
             integratedStory: integratedStoryState,
             visuals: {
@@ -6940,7 +7096,9 @@ function gameLoop(generation) {
 
             const wasMoving = player.isMoving;
             const movementDirection = Math.max(-1, Math.min(1, Number(movementIntent.forward) || 0));
-            player.isMoving = movementDirection !== 0;
+            // Turning in place is still movement: play the walk cycle instead of
+            // snapping back to a frozen idle pose while the character pivots.
+            player.isMoving = movementDirection !== 0 || Math.abs(turnRadians) > 0.0001;
             if (wasMoving && !player.isMoving) {
                 player.currentFrame = 0;
                 player.frameTimer = 0;
@@ -7178,6 +7336,22 @@ function gameLoop(generation) {
                     if (!activeBuffs.shield.active && !verseTestShieldActive) {
                         // Calculate random damage between 0 and the monster's maximum damage
                         let damage = Math.floor(Math.random() * (monster.maxDamage + 1) * gameState.gameLevel);
+
+                        // Verse Focus is a learning pace: keep the demons visibly
+                        // pressing in, but make each contact cost little enough
+                        // that a slow reader can still finish the verse.
+                        if (window.VerseFocusMode && typeof VerseFocusMode.isActive === 'function' && VerseFocusMode.isActive()) {
+                            // Cap focus-mode contact damage to one point on a
+                            // slow cadence: the room should feel dangerous, not
+                            // end the lesson while the player is reading.
+                            const nowMs = Date.now();
+                            if (nowMs - (window.__verseFocusLastDamageAt || 0) < 1200) {
+                                damage = 0;
+                            } else {
+                                damage = 1;
+                                window.__verseFocusLastDamageAt = nowMs;
+                            }
+                        }
 
                         // Breastplate of Righteousness: 50% damage reduction
                         if (activeBuffs.breastplate.active) {
@@ -7503,7 +7677,8 @@ function updateGameState(newGameState) {
     if (!isGameLoaded) {
         isGameLoaded = true;
         console.log("Game loaded");
-        if (!localStorage.getItem('dcgame_speedPromptShown')) {
+        if (!localStorage.getItem('dcgame_speedPromptShown') &&
+            !(window.VerseFocusMode && VerseFocusMode.isActive())) {
             speedPromptVisible = true;
         }
     }

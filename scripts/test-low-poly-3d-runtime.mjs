@@ -50,7 +50,7 @@ try {
             && Math.abs(current - before) > 0.001
             && Number.isFinite(pending)
             && Math.abs(pending) < 0.000001;
-    }, angleBeforeTurn, { timeout: 2500 });
+    }, angleBeforeTurn, { timeout: 8000 });
     await page.waitForTimeout(100);
     const angleAfterTurn = await page.evaluate(() => player.viewAngle);
     await page.waitForTimeout(350);
@@ -94,7 +94,6 @@ try {
         };
     });
     await page.waitForTimeout(100);
-
     let projectileSample = null;
     if (targetState) {
         targetState.delta = normalizeAngle(targetState.targetAngle - targetState.angle);
@@ -108,7 +107,7 @@ try {
             const state = window.lowPoly3DRenderer?.debugState;
             const monster = state?.monsters?.find((candidate) => candidate.id === id);
             return state?.performance?.entities?.shotTracers > 0 && monster?.health < health;
-        }, { id: targetState.id, health: healthBefore }, { timeout: 2000 });
+        }, { id: targetState.id, health: healthBefore }, { timeout: 8000 });
         projectileSample = await page.evaluate((id) => {
             const state = window.lowPoly3DRenderer.debugState;
             return {

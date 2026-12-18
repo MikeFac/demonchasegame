@@ -235,7 +235,10 @@
         if (requestedQuality && availableQualities.includes(requestedQuality)) {
             window.vQuality = requestedQuality;
         } else if (!existingQuality || !availableQualities.includes(existingQuality)) {
-            window.vQuality = availableQualities.length > 0 ? availableQualities[0] : 'Faith';
+            // No valid category selected yet: start on a random one instead of always the first
+            window.vQuality = availableQualities.length > 0
+                ? availableQualities[Math.floor(Math.random() * availableQualities.length)]
+                : 'Faith';
         }
 
         resetReviewPresentationState();

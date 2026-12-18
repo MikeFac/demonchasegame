@@ -1028,12 +1028,21 @@ class Renderer {
         ctx.fillText(hpText, hpTextX, centerY);
 
         // --- Demons remaining (right, localized short form) ---
-        const totalToKill = gameState.monstersToKill || 0;
-        const killed = gameState.monstersKilled || 0;
-        const remaining = Math.max(0, totalToKill - killed);
-        let demonsText = t('hud.demonsLeftShort', remaining, totalToKill);
-        if (demonsText === 'hud.demonsLeftShort') {
-            demonsText = `Demons ${remaining}/${totalToKill}`;
+        // Verse Focus shows its own verse progress instead of a kill count.
+        let demonsText = null;
+        if (typeof VerseFocusMode !== 'undefined' && VerseFocusMode &&
+            typeof VerseFocusMode.isActive === 'function' && VerseFocusMode.isActive() &&
+            typeof VerseFocusMode.getHudText === 'function') {
+            demonsText = VerseFocusMode.getHudText();
+        }
+        if (!demonsText) {
+            const totalToKill = gameState.monstersToKill || 0;
+            const killed = gameState.monstersKilled || 0;
+            const remaining = Math.max(0, totalToKill - killed);
+            demonsText = t('hud.demonsLeftShort', remaining, totalToKill);
+            if (demonsText === 'hud.demonsLeftShort') {
+                demonsText = `Demons ${remaining}/${totalToKill}`;
+            }
         }
         ctx.font = 'bold 10px Arial';
         if (ctx.measureText(demonsText).width > width * 0.32) {

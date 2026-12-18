@@ -78,7 +78,49 @@
     "switchToFirstPerson": "🧭 Switch to First Person",
     "customGame": "⚙️ Custom Game",
     "multiplayerGame": "Multiplayer Game",
-    "missions": "⚔️ Missions"
+    "missions": "⚔️ Missions",
+    "verseFocusTitle": "Verse Focus",
+    "verseFocusKicker": "ONE VERSE AT A TIME",
+    "verseFocusDesc": "One demon, one verse. Read it first, then answer three questions that get harder as you go.",
+    "verseFocusMeta": "About 3 minutes · 3 verses per session",
+    "freePlayTitle": "Free Play",
+    "freePlayKicker": "CLASSIC",
+    "freePlayDesc": "The fast arcade-style verse battle. Quizzes keep rotating through verses while you fight.",
+    "freePlayMeta": "The original experience, unchanged",
+    "learnTitle": "Learn Verses",
+    "learnKicker": "STUDY",
+    "learnDesc": "Read and review verses at your own pace, with reference, category and study tools.",
+    "learnMeta": "No timer, no pressure",
+    "missionsTitle": "Missions",
+    "missionsKicker": "CAMPAIGN",
+    "missionsDesc": "Story missions with objectives, bosses and a verse to carry into battle.",
+    "missionsMeta": "Chapter map and progress",
+    "funTitle": "Fun Mode",
+    "funKicker": "ARCADE",
+    "funDesc": "Combat-first arcade action where quizzes give bonuses instead of blocking you.",
+    "funMeta": "Fast, forgiving and loud",
+    "customTitle": "Custom Game",
+    "customKicker": "SETUP",
+    "customDesc": "Choose the map, difficulty, demons and quiz balance before you start.",
+    "customMeta": "Build your own match",
+    "multiplayerTitle": "Multiplayer",
+    "multiplayerKicker": "ONLINE",
+    "multiplayerDesc": "Join a room and fight alongside other players in real time.",
+    "multiplayerMeta": "Needs an internet connection",
+    "groupsTitle": "My Groups",
+    "groupsKicker": "COMMUNITY",
+    "groupsDesc": "Play with your church, youth group or class and compare progress.",
+    "groupsMeta": "Sign in to manage groups",
+    "helpTitle": "How to Play",
+    "helpKicker": "GUIDE",
+    "helpDesc": "The basics, the controls and a few tips for your first fight.",
+    "helpMeta": "Short tutorial",
+    "optionsTitle": "Options",
+    "optionsKicker": "SETTINGS",
+    "optionsDesc": "Difficulty, speed, language, map style and quiz balance.",
+    "optionsMeta": "Saved on this device",
+    "previewStart": "Play",
+    "previewOpen": "Open"
   },
   "review": {
     "previous": "Previous",
@@ -336,15 +378,15 @@
       },
       {
         "title": "Bible Verse Quizzes",
-      "content": "<h3>How Quizzes Work</h3><p>A Bible verse is always shown at the bottom of the screen with some words blanked out. Tap the button showing the <span class=\"highlight\">correct first letters</span> of the missing words.</p><h3>Why It Matters</h3><ul><li><span class=\"highlight\">Correct answer:</span> Your melee attacks deal damage, and you earn +5 Ammo</li><li><span class=\"highlight\">Wrong answer:</span> Your attacks do nothing until you get the next one right</li></ul><h3>Verse Categories</h3><p>Verses are grouped by categories like Faith, Courage, and Love. <span class=\"highlight\">Tap the category name</span> at the top of the screen to open the category picker and choose which verses you want to study.</p>"
-    },
-    {
-      "title": "Affinity Help",
-      "content": "<h3>Match Qualities to Demons</h3><p>Your current combat quality affects how much damage you deal to each demon type. Some pairings hit much harder, and some are slightly weaker.</p><ul><li><span class=\"highlight\">Faith</span> is strong against Fear, Doubt, and Unbelief</li><li><span class=\"highlight\">Healing</span> is best against Infirmity and helps against Depression</li><li><span class=\"highlight\">Wisdom</span> works well against Confusion, Deception, and Ignorance</li></ul><p>During a run, open the <span class=\"highlight\">hamburger menu</span> and tap <span class=\"highlight\">Affinity Help</span> to see the full matchup guide.</p>"
-    },
-    {
-      "title": "Items - Part 1",
-      "content": "<h3>Healing Points</h3><p>Green crosses appear in the dungeon. Walk over them to <span class=\"highlight\">restore 25 health</span>. Up to 2 exist at a time.</p><h3>Shield of Faith</h3><p>A golden diamond appears once per level. Walk over it to collect it into your inventory.</p><ul><li>Tap the <span class=\"key\">i</span> button (top-left) to open your inventory</li><li>Tap <span class=\"highlight\">Use</span> to activate the shield</li><li>While active (10 seconds), you take <span class=\"highlight\">zero damage</span> from demons</li><li>A golden glow surrounds your character and a timer shows remaining time</li></ul>"
+        "content": "<h3>How Quizzes Work</h3><p>A Bible verse is always shown at the bottom of the screen with some words blanked out. Tap the button showing the <span class=\"highlight\">correct first letters</span> of the missing words.</p><h3>Why It Matters</h3><ul><li><span class=\"highlight\">Correct answer:</span> Your melee attacks deal damage, and you earn +5 Ammo</li><li><span class=\"highlight\">Wrong answer:</span> Your attacks do nothing until you get the next one right</li></ul><h3>Verse Categories</h3><p>Verses are grouped by categories like Faith, Courage, and Love. <span class=\"highlight\">Tap the category name</span> at the top of the screen to open the category picker and choose which verses you want to study.</p>"
+      },
+      {
+        "title": "Affinity Help",
+        "content": "<h3>Match Qualities to Demons</h3><p>Your current combat quality affects how much damage you deal to each demon type. Some pairings hit much harder, and some are slightly weaker.</p><ul><li><span class=\"highlight\">Faith</span> is strong against Fear, Doubt, and Unbelief</li><li><span class=\"highlight\">Healing</span> is best against Infirmity and helps against Depression</li><li><span class=\"highlight\">Wisdom</span> works well against Confusion, Deception, and Ignorance</li></ul><p>During a run, open the <span class=\"highlight\">hamburger menu</span> and tap <span class=\"highlight\">Affinity Help</span> to see the full matchup guide.</p>"
+      },
+      {
+        "title": "Items - Part 1",
+        "content": "<h3>Healing Points</h3><p>Green crosses appear in the dungeon. Walk over them to <span class=\"highlight\">restore 25 health</span>. Up to 2 exist at a time.</p><h3>Shield of Faith</h3><p>A golden diamond appears once per level. Walk over it to collect it into your inventory.</p><ul><li>Tap the <span class=\"key\">i</span> button (top-left) to open your inventory</li><li>Tap <span class=\"highlight\">Use</span> to activate the shield</li><li>While active (10 seconds), you take <span class=\"highlight\">zero damage</span> from demons</li><li>A golden glow surrounds your character and a timer shows remaining time</li></ul>"
       },
       {
         "title": "Items - Part 2",
@@ -385,11 +427,11 @@
     "move": "MOVE",
     "gameSpeed": "Game Speed",
     "tooFastOrSlow": "Too fast or too slow?",
-    "useArrowsToAdjust": "Use \u25c0 \u25b6 in the top bar to adjust.",
+    "useArrowsToAdjust": "Use ◀ ▶ in the top bar to adjust.",
     "speedKeys": "Keys: 1 (0.25x)  2 (slow)  3 (normal)  4 (fast)",
     "gotIt": "Got it!",
     "adjustSpeed": "Adjust Speed",
-    "slowerFaster": "\u25c0 slower    faster \u25b6"
+    "slowerFaster": "◀ slower    faster ▶"
   },
   "game": {
     "levelComplete": "🏆 LEVEL {0} COMPLETE! 🏆",
@@ -447,20 +489,36 @@
     "david": {
       "title": "David & Goliath: Faith Over Fear",
       "description": "Anointed by Samuel, gather five stones, arm your heart with the Word, and face the giant.",
-      "npc": { "samuel": "Samuel", "david": "David" },
-      "object": { "stone": "Smooth Stone" },
-      "collect": { "instruction": "Walk through the field and collect {0} smooth stones." },
+      "npc": {
+        "samuel": "Samuel",
+        "david": "David"
+      },
+      "object": {
+        "stone": "Smooth Stone"
+      },
+      "collect": {
+        "instruction": "Walk through the field and collect {0} smooth stones."
+      },
       "intro": {
         "1": "The Lord does not look at the things people look at. People look at the outward appearance, but the Lord looks at the heart.",
         "2": "You are chosen. Now go — gather five smooth stones from the brook, for the battle ahead is the Lord's."
       },
-      "puzzle": { "prompt": "Fill in the blank: 'The battle is the ___'s.'" },
+      "puzzle": {
+        "prompt": "Fill in the blank: 'The battle is the ___'s.'"
+      },
       "victory": {
         "1": "So David triumphed over the Philistine with a sling and a stone — no sword in hand.",
         "2": "Faith over fear. The battle was the Lord's. Walk in that same courage."
       },
-      "hud": { "stonesCollected": "Stones: {0} / {1}", "objective": "Objective: {0}" },
-      "buttons": { "continue": "Continue", "readDevotional": "Read devotional", "next": "Next" }
+      "hud": {
+        "stonesCollected": "Stones: {0} / {1}",
+        "objective": "Objective: {0}"
+      },
+      "buttons": {
+        "continue": "Continue",
+        "readDevotional": "Read devotional",
+        "next": "Next"
+      }
     }
   }
 }

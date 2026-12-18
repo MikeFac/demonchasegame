@@ -126,7 +126,7 @@
       ]
     },
     "monster.depression": {
-      "source": "models/depression-v25-rigged.glb",
+      "source": "models/depression-v25-animated.glb",
       "fallback": "procedural-demon",
       "triangleBudget": 6000,
       "textureBudget": 2048,
@@ -134,10 +134,16 @@
       "height": 70,
       "scale": 1,
       "rotationY": -1.5708,
-      "clips": []
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.strife": {
-      "source": "models/strife-v25-rigged.glb",
+      "source": "models/strife-v25-animated.glb",
       "fallback": "procedural-demon",
       "triangleBudget": 6000,
       "textureBudget": 2048,
@@ -145,10 +151,16 @@
       "height": 70,
       "scale": 1,
       "rotationY": -1.5708,
-      "clips": []
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.infirmity": {
-      "source": "models/infirmity-v25-rigged.glb",
+      "source": "models/infirmity-v25-animated.glb",
       "fallback": "procedural-demon",
       "triangleBudget": 6000,
       "textureBudget": 2048,
@@ -156,10 +168,16 @@
       "height": 70,
       "scale": 1,
       "rotationY": -1.5708,
-      "clips": []
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.despair": {
-      "source": "models/despair-v25-rigged.glb",
+      "source": "models/despair-v25-animated.glb",
       "fallback": "procedural-demon",
       "triangleBudget": 6000,
       "textureBudget": 2048,
@@ -167,10 +185,118 @@
       "height": 70,
       "scale": 1,
       "rotationY": -1.5708,
-      "clips": []
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
     },
     "monster.goliath": {
       "source": "models/goliath-v25-animated.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    "monster.pride": {
+      "source": "models/pride-v25-animated.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    "monster.temptation": {
+      "source": "models/temptation-v25-animated.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    "monster.poverty": {
+      "source": "models/poverty-v25-animated.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    "monster.blindness": {
+      "source": "models/blindness-v25-animated.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 70,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    "monster.swarm": {
+      "source": "models/swarm-v25-animated.glb",
+      "fallback": "procedural-demon",
+      "triangleBudget": 6000,
+      "textureBudget": 2048,
+      "materialBudget": 1,
+      "height": 58,
+      "scale": 1,
+      "rotationY": -1.5708,
+      "clips": [
+        "idle",
+        "walk",
+        "attack",
+        "hit",
+        "death"
+      ]
+    },
+    "monster.shame": {
+      "source": "models/shame-v25-animated.glb",
       "fallback": "procedural-demon",
       "triangleBudget": 6000,
       "textureBudget": 2048,

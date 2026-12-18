@@ -89,6 +89,15 @@
                 randomSpawnsEnabled: this.gameConfig.randomSpawnsEnabled,
                 randomSpawnBudget: this.gameConfig.randomSpawnBudget
             });
+            if (this.gameConfig.spawnRange &&
+                Number.isFinite(this.gameConfig.spawnRange.min) &&
+                Number.isFinite(this.gameConfig.spawnRange.max)) {
+                this.monsterManager.spawnRange = {
+                    min: this.gameConfig.spawnRange.min,
+                    max: this.gameConfig.spawnRange.max,
+                    forwardOnly: this.gameConfig.spawnRange.forwardOnly === true
+                };
+            }
             this.monsterManager.collectibleManager = this.collectibleManager;
             this.playerManager = new PlayerManager(this.gameState, this.emitter, this.wallGrid, this.gameConfig);
             this.bulletManager = new BulletManager(this.emitter, this.monsterManager, this.wallGrid, this.gameState);

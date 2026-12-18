@@ -3,7 +3,47 @@
 (function () {
     // Private state
     let answerResultTimeout = null;
-    let vQuality = (typeof window !== 'undefined' && window.vQuality) ? window.vQuality : 'Faith';
+    let vQuality = 'Faith';
+
+    // game.js owns the shared category (window.vQuality) and the per-level pool
+    // (QUALITIES). Read the shared value live so a category that is randomized or
+    // picked after this module loaded is actually used for verse selection.
+    function syncActiveQuality() {
+        if (typeof window === 'undefined') return vQuality;
+        if (typeof organizedVerses === 'undefined' || !organizedVerses) return vQuality;
+        const shared = window.vQuality;
+        if (typeof shared === 'string' && shared &&
+            organizedVerses[shared] && organizedVerses[shared].length > 0) {
+            vQuality = shared;
+        }
+        return vQuality;
+    }
+
+    function setActiveQuality(quality) {
+        if (!quality) return vQuality;
+        vQuality = quality;
+        if (typeof window !== 'undefined') {
+            window.vQuality = quality;
+        }
+        return vQuality;
+    }
+
+    function getLevelQualityPool(exclude) {
+        const source = (typeof organizedVerses !== 'undefined' && organizedVerses) ? organizedVerses : {};
+        const levelQualities = (typeof QUALITIES !== 'undefined' && Array.isArray(QUALITIES) && QUALITIES.length > 0)
+            ? QUALITIES
+            : Object.keys(source);
+        return levelQualities.filter(function (q) {
+            return q !== exclude && source[q] && source[q].length > 0;
+        });
+    }
+
+    function pickRandomLevelQuality(exclude) {
+        const pool = getLevelQualityPool(exclude);
+        if (pool.length === 0) return null;
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+
     let missionQuizRuntime = {
         missionId: null,
         taskId: null,
@@ -1200,6 +1240,10 @@
         if (typeof dbg === 'function') dbg('QUIZ', `onClozeComplete success=${success} pos=(${player.x.toFixed(0)},${player.y.toFixed(0)})`);
         const verseEntry = organizedVerses[vQuality] && organizedVerses[vQuality][currentVerseIndex];
         const currentReference = currentQuiz.verseReference || (verseEntry ? verseEntry.Reference : '');
+        if (isVerseFocusQuiz()) {
+            handleVerseFocusAnswer(success, currentReference, currentQuiz.contentCategory || vQuality);
+            return;
+        }
         const finalFocusTest = currentQuiz.isMissionFinalFocusTest ? missionFinalFocusTest : null;
         const currentQualityEntries = organizedVerses[vQuality] || [];
         if (currentQualityEntries.length === 0) {
@@ -1216,14 +1260,11 @@
             qualityTotal[vQuality] = qualityTotal[vQuality] + 1;
             console.log(vQuality + " total correct is: " + qualityTotal[vQuality]);
 
-            // Auto-rotate quality every 3 correct answers (restricted to level qualities)
+            // Auto-rotate quality every 3 correct answers (restricted to this level's categories)
             if (qualityTotal[vQuality] % 3 === 0) {
-                const levelQualities = (typeof QUALITIES !== 'undefined' && QUALITIES.length > 0) ? QUALITIES : Object.keys(organizedVerses);
-                const availableQualities = levelQualities.filter(function(q) {
-                    return q !== vQuality && organizedVerses[q] && organizedVerses[q].length > 0;
-                });
-                if (availableQualities.length > 0) {
-                    vQuality = availableQualities[Math.floor(Math.random() * availableQualities.length)];
+                const nextQuality = pickRandomLevelQuality(vQuality);
+                if (nextQuality) {
+                    setActiveQuality(nextQuality);
                     const nextQualityEntries = organizedVerses[vQuality] || [];
                     if (typeof qualityIndex[vQuality] !== 'number' || qualityIndex[vQuality] < 0) {
                         qualityIndex[vQuality] = 0;
@@ -1339,6 +1380,102 @@
         return quiz;
     }
 
+    // --- Verse Focus (one demon, one verse, three staged questions) ---
+
+    function isVerseFocusQuiz() {
+        return !!(typeof window !== 'undefined' && window.VerseFocusMode &&
+            window.VerseFocusMode.isActive() && currentQuiz && currentQuiz.verseFocusQuiz);
+    }
+
+    function handleVerseFocusAnswer(correct, reference, category) {
+        const focusVerse = (window.VerseFocusMode && typeof window.VerseFocusMode.getCurrentVerse === 'function')
+            ? window.VerseFocusMode.getCurrentVerse()
+            : null;
+        isAnswerCorrect = correct;
+        answerFullVerse = focusVerse ? focusVerse.Text
+            : (currentQuiz ? (currentQuiz.verseText || currentQuiz.promptText || '') : '');
+        answerFullReference = reference || (currentQuiz ? currentQuiz.verseReference : null) || null;
+        answerCorrectReference = null;
+
+        if (correct) {
+            if (typeof player !== 'undefined' && player) {
+                // Verse Focus throws more demons at the player, so each correct
+                // answer buys enough ammo to actually clear some space.
+                player.ammo = (player.ammo || 0) + Constants.AMMO_REWARD * 2;
+            }
+            if (typeof network !== 'undefined' && network && network.sendQuizCorrect) {
+                network.sendQuizCorrect(category, currentQuiz ? currentQuiz.mode : 'cloze');
+            }
+            if (typeof window.MusicManager !== 'undefined' && window.MusicManager.recordVerseLearned) {
+                window.MusicManager.recordVerseLearned(reference, true);
+            }
+            if (typeof window.onQuizCorrectAnswer === 'function') {
+                window.onQuizCorrectAnswer(currentQuiz ? currentQuiz.mode : 'cloze', reference, category);
+            }
+            setAnswerResultTimeout(6000);
+        } else {
+            if (typeof window.onQuizWrongAnswer === 'function') {
+                window.onQuizWrongAnswer(currentQuiz ? currentQuiz.mode : 'cloze', reference);
+            }
+            setAnswerResultTimeout(9000);
+        }
+
+        if (window.VerseFocusMode && typeof window.VerseFocusMode.onAnswered === 'function') {
+            window.VerseFocusMode.onAnswered(correct, reference);
+        }
+    }
+
+    /**
+     * Show a specific question about one pinned verse. Used by VerseFocusMode
+     * so the same verse survives across the three difficulty stages.
+     */
+    function showVerseFocusQuiz(verse, stage) {
+        if (!verse) return false;
+
+        const category = verse.Category || vQuality;
+        if (typeof organizedVerses !== 'undefined' && organizedVerses && organizedVerses[category]) {
+            vQuality = category;
+            if (typeof window !== 'undefined') window.vQuality = category;
+            const index = organizedVerses[category].indexOf(verse);
+            if (index >= 0) currentVerseIndex = index;
+        }
+
+        const words = typeof verse.Text === 'string'
+            ? verse.Text.trim().split(/\s+/).filter(Boolean)
+            : [];
+        const wordCount = words.length || 1;
+
+        let quiz = null;
+        if (Number(stage) === 1) {
+            quiz = generateMissingWordQuiz(verse);
+            if (!quiz) quiz = generateFirstLetterQuiz(verse);
+        } else {
+            const hiddenWords = Number(stage) === 2
+                ? Math.min(3, Math.max(1, wordCount - 1))
+                : Math.min(6, Math.max(2, Math.ceil(wordCount / 2)));
+            quiz = generateClozeQuiz(verse, { hiddenWords: hiddenWords });
+            if (!quiz) quiz = generateMissingWordQuiz(verse);
+            if (!quiz) quiz = generateFirstLetterQuiz(verse);
+        }
+
+        if (!quiz) return false;
+
+        quiz.verseReference = quiz.verseReference || verse.Reference || verse.EnglishRef || '';
+        quiz.contentCategory = category;
+        quiz.verseText = verse.Text;
+        quiz.verseWordCount = wordCount;
+        quiz.verseFocusQuiz = true;
+        quiz.verseFocusStage = Number(stage) || 1;
+
+        currentQuiz = quiz;
+        isAnswerCorrect = null;
+        answerFullVerse = null;
+        answerFullReference = null;
+        answerCorrectReference = null;
+        clearAnswerResultTimeout();
+        return true;
+    }
+
     // --- Public verse/quiz flow ---
 
     function handleQuizAnswer(selectedOption) {
@@ -1385,6 +1522,10 @@
         }
 
         const isCorrect = selectedOption.isCorrect;
+        if (isVerseFocusQuiz()) {
+            handleVerseFocusAnswer(isCorrect, currentQuiz.verseReference || '', currentQuiz.contentCategory || vQuality);
+            return;
+        }
         if (currentQuiz.bankQuestion) {
             currentQuiz.showBankReveal = true;
             currentQuiz.userWasCorrect = isCorrect;
@@ -1424,16 +1565,11 @@
             qualityTotal[activeQuality] = qualityTotal[activeQuality] + 1;
             console.log(activeQuality + " total correct is: " + qualityTotal[activeQuality]);
 
-            // Auto-rotate quality every 3 correct answers (restricted to level qualities)
+            // Auto-rotate quality every 3 correct answers (restricted to this level's categories)
             if (qualityTotal[activeQuality] % 3 === 0) {
-                const levelQualities = (typeof QUALITIES !== 'undefined' && QUALITIES.length > 0) ? QUALITIES : Object.keys(organizedVerses);
-                const availableQualities = levelQualities.filter(q =>
-                    q !== activeQuality &&
-                    organizedVerses[q] &&
-                    organizedVerses[q].length > 0
-                );
-                if (availableQualities.length > 0) {
-                    vQuality = availableQualities[Math.floor(Math.random() * availableQualities.length)];
+                const nextQuality = pickRandomLevelQuality(activeQuality);
+                if (nextQuality) {
+                    setActiveQuality(nextQuality);
                     const nextQualityEntries = organizedVerses[vQuality] || [];
                     if (typeof qualityIndex[vQuality] !== 'number' || qualityIndex[vQuality] < 0) {
                         qualityIndex[vQuality] = 0;
@@ -1564,7 +1700,9 @@
     }
 
     function pickRandomVerse() {
+        if (typeof window !== 'undefined' && window.VerseFocusMode && window.VerseFocusMode.isActive()) return false;
         if (missionFinalFocusTest) return false;
+        syncActiveQuality();
         const combatQuiz = beginMissionQuizFight();
         const focusVerse = selectMissionFocusVerse(combatQuiz);
         if (focusVerse) {
@@ -1630,11 +1768,17 @@
     }
 
     function pickQualityVerse() {
+        // Verse Focus drives its own pinned verse; the normal rotation and
+        // timer must never replace it.
+        if (typeof window !== 'undefined' && window.VerseFocusMode && window.VerseFocusMode.isActive()) return false;
         // Mandatory final focus tests are exclusive. The global verse timer,
         // category changes, and gameplay events must not replace them mid-answer.
         if (missionFinalFocusTest) return false;
         // Don't rotate verse while verse test is active
         if (typeof VerseTestScreen !== 'undefined' && VerseTestScreen.isActive()) return false;
+
+        // Respect the category currently selected in the UI (window.vQuality)
+        syncActiveQuality();
 
         const combatQuiz = beginMissionQuizFight();
         const focusVerse = selectMissionFocusVerse(combatQuiz);
@@ -1687,7 +1831,11 @@
 
         answerResultTimeout = setTimeout(() => {
             clearAnswerResultTimeout();
-            pickQualityVerse();
+            if (typeof window !== 'undefined' && window.VerseFocusMode && window.VerseFocusMode.isActive()) {
+                window.VerseFocusMode.afterReveal();
+            } else {
+                pickQualityVerse();
+            }
         }, duration);
     }
 
@@ -1708,6 +1856,7 @@
         organizeByCategory2,
         pickQualityVerse,
         pickRandomVerse,
+        showVerseFocusQuiz,
         startMissionFinalFocusTest,
         isMissionFinalFocusTestActive: function() { return !!missionFinalFocusTest; },
         resetShuffledVerseOrder,

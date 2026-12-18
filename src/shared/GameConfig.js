@@ -309,6 +309,15 @@ function createFromCustomBalance(balance, customQuizSettings, levelOverrides, ex
     if (extraOptions.playerSpawn) {
       config.playerSpawn = extraOptions.playerSpawn;
     }
+    if (extraOptions.spawnRange &&
+        Number.isFinite(extraOptions.spawnRange.min) &&
+        Number.isFinite(extraOptions.spawnRange.max)) {
+      config.spawnRange = {
+        min: extraOptions.spawnRange.min,
+        max: extraOptions.spawnRange.max,
+        forwardOnly: extraOptions.spawnRange.forwardOnly === true
+      };
+    }
   }
 
   return config;

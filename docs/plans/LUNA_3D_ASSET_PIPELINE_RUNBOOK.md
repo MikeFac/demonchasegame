@@ -157,20 +157,20 @@ The default reference choice is the first-pass shortlist from the demon
 reference README; `--variants b` keeps every new character on the B references
 used by the six already-integrated demons.
 
-### Wired roster as of 2026-12-16
+### Wired roster as of 2026-12-18
 
-- **Animated assets:** player, Fear, Doubt, Condemnation, Confusion, Deception,
-  Ignorance, Unbelief and Goliath (Goliath is wired only for the David & Goliath
-  story-boss use; it is not part of the regular demon roster).
-- **Rig-only assets (no clips yet):** Depression, Strife, Infirmity and Despair.
-  Their manifest entries use `"clips": []`; they render in their rig rest pose
-  until the animation pass is bought.
-- **Remaining regular demons:** Pride, Temptation, Poverty, Shame, Blindness and
-  Swarm.
+- **All 18 demon types in the manifest now have an authored mesh with five clips** (17 regular demons plus Goliath).
+  Pride, Temptation, Poverty, Shame, Blindness and Swarm were added on
+  2026-12-18; Depression, Despair, Infirmity and Strife received their
+  animation pass the same day.
+- **Goliath** remains wired only for the David & Goliath story boss; it is not
+  part of the regular demon roster.
+- **Shame** is the biped `shame-c` generation. The quadruped `shame-b` body was
+  rejected by the biped rig check and is retained but unused.
 
-All manifest assets currently load at renderer startup. The six assets added on
-2026-12-16 take the model payload to about 53 MB, so lazy/on-demand loading or
-asset compression is the next mobile-loading follow-up if startup time grows.
+All manifest assets currently load at renderer startup. The authored payload is
+now roughly 100 MB, so lazy/on-demand loading or asset compression is the next
+mobile-loading follow-up if startup time or memory becomes a problem.
 
 ### Rig without animations
 

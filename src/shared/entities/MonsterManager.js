@@ -39,6 +39,9 @@
             this.randomSpawnsEnabled = true;
             this.randomSpawnBudget = null;
             this.randomSpawnsUsed = 0;
+            // Optional constrained ring for modes that want pressure soon
+            // (Verse Focus): normal games leave max at Infinity.
+            this.spawnRange = { min: 400, max: Infinity };
         }
 
         configureSpawner(options) {
@@ -127,7 +130,10 @@
             if (gameState.monsters.length >= levelData[gameState.gameLevel].maxMonsters) return;
 
             var playerCodes = Object.keys(gameState.players);
-            var validPositions = this._findSpawnPositions(playerCodes, 400, Infinity);
+            var spawnRange = this.spawnRange || {};
+            var minDistance = Number.isFinite(spawnRange.min) ? spawnRange.min : 400;
+            var maxDistance = Number.isFinite(spawnRange.max) ? spawnRange.max : Infinity;
+            var validPositions = this._findSpawnPositions(playerCodes, minDistance, maxDistance);
 
             // Fallback: relax to 200px minimum distance
             if (validPositions.length === 0) {
@@ -139,6 +145,43 @@
                 validPositions = this._findAnyOpenSpawnPositions();
             }
             if (validPositions.length === 0) return;
+
+            if (spawnRange.forwardOnly) {
+                // Prefer the half of the ring the player is looking at, so
+                // pressure is visible in the chase camera instead of always
+                // arriving from behind.
+                var anchor = livingPlayers[0];
+                var facingX = Math.cos(anchor.viewAngle || 0);
+                var facingY = Math.sin(anchor.viewAngle || 0);
+                var forwardPositions = validPositions.filter(function (position) {
+                    var dx = position.x - anchor.x;
+                    var dy = position.y - anchor.y;
+                    return dx * facingX + dy * facingY > 0;
+                });
+                if (forwardPositions.length > 0) validPositions = forwardPositions;
+            }
+
+            if (Number.isFinite(maxDistance)) {
+                // A constrained mode should not quietly dump every demon at
+                // the far edge when the close ring is blocked. Keep the
+                // nearest quarter of candidates so pressure stays local.
+                var scoredPositions = validPositions.map(function (position) {
+                    var nearest = Infinity;
+                    livingPlayers.forEach(function (player) {
+                        var dx = position.x - player.x;
+                        var dy = position.y - player.y;
+                        var distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < nearest) nearest = distance;
+                    });
+                    return { position: position, distance: nearest };
+                }).sort(function (a, b) {
+                    return a.distance - b.distance;
+                });
+                var keepCount = Math.max(1, Math.ceil(scoredPositions.length * 0.25));
+                validPositions = scoredPositions.slice(0, keepCount).map(function (entry) {
+                    return entry.position;
+                });
+            }
 
             var chosen = validPositions[Math.floor(Math.random() * validPositions.length)];
 

@@ -102,7 +102,12 @@
         // Set flag to auto-launch VOTD learning mode when game loads
         localStorage.setItem('votdAutoLaunch', 'true');
 
-        // Start solo game - the game will check votdAutoLaunch flag
+        // Start Free Play directly. The menu tile now opens an enlarged
+        // preview first, so a raw button click would only open the preview.
+        if (typeof window.startMenuAction === 'function' && window.startMenuAction('freePlay')) {
+            console.log('Learn clicked, votdAutoLaunch flag set');
+            return;
+        }
         const btnSolo = document.getElementById('btnSolo');
         if (btnSolo) {
             btnSolo.click();

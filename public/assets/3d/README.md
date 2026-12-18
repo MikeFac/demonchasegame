@@ -4,11 +4,13 @@ Runtime assets are GLB/glTF 2.0 files referenced by `manifest.json`. Keep source
 art and Blender working files outside `public`; only optimized runtime files
 belong here.
 
-The runtime now includes seven authored, self-contained animated GLBs under
-`models/`: the default player plus Fear, Doubt, Condemnation, Confusion,
-Deception, and Ignorance. Their source
-images, Tripo task records, rigging evidence, and deformation contact sheets
-remain under `output/tripo` and `output/imagegen`.
+The runtime now includes nineteen authored GLBs under `models/`: the default
+player plus all eighteen demon types (Goliath is used by the separate story
+boss). Every character has `idle`, `walk`, `attack`, `hit`, and `death` clips. Shame uses a
+biped regeneration from the `shame-c` reference; the earlier quadruped body is
+retained under `output/tripo` but is not wired. Source images, Tripo task
+records, rigging evidence, and deformation contact sheets remain under
+`output/tripo` and `output/imagegen`.
 
 ## Character export contract
 

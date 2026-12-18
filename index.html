@@ -249,13 +249,14 @@
 
     #menuScreen .menu-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      margin-bottom: 2px; /* Reduced */
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 4px; /* Reduced */
       padding: 0 2px;
     }
 
     #menuScreen .icon-btn {
+      position: relative;
       aspect-ratio: 1 / 1;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -283,6 +284,260 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      pointer-events: none;
+    }
+
+    /* The 4x4 grid makes Learn an icon tile like the others. */
+    #menuScreen .menu-grid #btnLearnVerses {
+      padding: 0;
+      margin: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+      animation: none;
+      color: #fff;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: normal;
+    }
+
+    #menuScreen .menu-grid #btnLearnVerses:hover {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    #menuScreen .icon-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 13px 3px 4px;
+      background: linear-gradient(to top, rgba(4, 6, 14, 0.94) 0%, rgba(4, 6, 14, 0.72) 48%, rgba(4, 6, 14, 0) 100%);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    #menuScreen .icon-btn--featured {
+      border-color: rgba(255, 212, 90, 0.45);
+      box-shadow: 0 0 0 1px rgba(255, 212, 90, 0.15), 0 0 20px rgba(255, 180, 40, 0.12);
+    }
+
+    #menuScreen .icon-btn--featured:hover {
+      border-color: rgba(255, 220, 110, 0.75);
+      box-shadow: 0 0 0 1px rgba(255, 212, 90, 0.35), 0 6px 22px rgba(255, 180, 40, 0.28);
+    }
+
+    #menuScreen .icon-new-badge {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      z-index: 2;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd45a, #e8a020);
+      color: #241a05;
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    /* Six reserved sockets keep the 4x4 rhythm without inventing fake modes. */
+    #menuScreen .menu-slot-locked {
+      background: rgba(255, 255, 255, 0.012);
+      border: 1px dashed rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.13);
+      font-size: 1.1rem;
+      font-weight: 300;
+      cursor: default;
+      box-shadow: none;
+      animation: none;
+    }
+
+    #menuScreen .menu-slot-locked:hover {
+      transform: none;
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(255, 255, 255, 0.09);
+      box-shadow: none;
+    }
+
+    #menuScreen .menu-slot-locked span {
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* --- Enlarged menu preview --- */
+    #menuPreview {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(6, 8, 18, 0.84);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      border-radius: 12px;
+    }
+
+    #menuPreview.open {
+      display: flex;
+    }
+
+    .menu-preview-card {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 18px 16px 16px;
+      border-radius: 16px;
+      text-align: center;
+      background: linear-gradient(160deg, #262346 0%, #141327 72%);
+      border: 1px solid rgba(255, 212, 90, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      animation: menuPreviewIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes menuPreviewIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .menu-preview-art {
+      width: 148px;
+      height: 148px;
+      margin: 2px auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-preview-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .menu-preview-close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      color: #cdd9ea;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .menu-preview-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .menu-preview-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd45a, #e8a020);
+      color: #241a05;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .menu-preview-kicker {
+      color: #ffd45a;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .menu-preview-title {
+      margin: 0 0 6px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    .menu-preview-desc {
+      margin: 0 0 4px;
+      color: #c9d6ea;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .menu-preview-meta {
+      margin: 6px 0 0;
+      color: #8fa4c2;
+      font-size: 0.7rem;
+      line-height: 1.35;
+    }
+
+    .menu-preview-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .menu-preview-actions button {
+      flex: 1;
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .menu-preview-back {
+      background: rgba(255, 255, 255, 0.07);
+      color: #c9d6ea;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+
+    .menu-preview-back:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .menu-preview-start {
+      background: linear-gradient(135deg, #ffd45a, #e8a020);
+      color: #201605;
+      box-shadow: 0 6px 18px rgba(255, 190, 40, 0.28);
+    }
+
+    .menu-preview-start:hover {
+      filter: brightness(1.06);
     }
 
     #settingsContainer .settings-header {
@@ -304,6 +559,32 @@
 
     #settingsContainer .settings-back-btn:hover {
       background: rgba(255, 255, 255, 0.14);
+    }
+
+    @media (max-height: 720px) {
+      #menuScreen {
+        max-width: 360px;
+        padding: 6px;
+      }
+      #menuScreen .menu-grid {
+        gap: 4px;
+      }
+      #menuScreen .discipleship-callout {
+        display: none;
+      }
+    }
+
+    @media (max-height: 620px) {
+      #menuScreen {
+        max-width: 320px;
+      }
+      #menuScreen .menu-grid {
+        gap: 3px;
+      }
+      #menuScreen .menu-title {
+        font-size: 1.4em;
+        margin-bottom: 6px;
+      }
     }
 
     #menuScreen .discipleship-callout {
@@ -1289,6 +1570,230 @@
       100% { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
 
+    /* --- Verse Focus session overlay --- */
+    .vf-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(4, 6, 14, 0.86);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      pointer-events: auto;
+    }
+
+    .vf-overlay.open {
+      display: flex;
+    }
+
+    .vf-card {
+      width: 100%;
+      max-width: 350px;
+      max-height: 100%;
+      overflow-y: auto;
+      line-height: 1.35;
+      padding: 14px;
+      border-radius: 16px;
+      text-align: center;
+      color: #e8eef8;
+      background: linear-gradient(165deg, #1b2440 0%, #0c111d 100%);
+      border: 1px solid rgba(255, 212, 90, 0.28);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: menuPreviewIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vf-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .vf-progress {
+      color: #9fb3d1;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .vf-demon-name {
+      color: #ffd45a;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .vf-demon-art {
+      width: 78px;
+      height: 78px;
+      margin: 2px auto 0;
+    }
+
+    .vf-demon-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+    }
+
+    .vf-instruction {
+      margin: 2px 0 6px;
+      color: #9fb3d1;
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+
+    .vf-verse {
+      margin: 6px 0;
+      padding: 10px 11px;
+      border-left: 2px solid #ffd45a;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.045);
+      color: #fff;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .vf-ref {
+      margin: 2px 0 0;
+      color: #ffd45a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .vf-ref span {
+      color: #8195b3;
+      font-weight: 500;
+    }
+
+    .vf-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0 2px;
+    }
+
+    .vf-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .vf-dot.current {
+      background: #ffd45a;
+      box-shadow: 0 0 8px rgba(255, 212, 90, 0.75);
+    }
+
+    .vf-dot.done {
+      background: #5fbf7a;
+    }
+
+    .vf-primary,
+    .vf-secondary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .vf-primary {
+      border: none;
+      background: linear-gradient(135deg, #ffd45a, #e8a020);
+      color: #201605;
+      box-shadow: 0 6px 18px rgba(255, 190, 40, 0.25);
+    }
+
+    .vf-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .vf-secondary {
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: #c9d6ea;
+      font-weight: 600;
+    }
+
+    .vf-hint {
+      margin: 8px 0 0;
+      color: #8195b3;
+      font-size: 0.68rem;
+      line-height: 1.35;
+    }
+
+    .vf-check {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: rgba(95, 191, 122, 0.14);
+      border: 1px solid rgba(95, 191, 122, 0.5);
+      color: #7ee29a;
+      font-size: 1.35rem;
+      line-height: 42px;
+    }
+
+    .vf-kicker {
+      margin: 0 0 4px;
+      color: #7ee29a;
+      font-size: 0.58rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.14em;
+    }
+
+    .vf-title {
+      margin: 0 0 4px;
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+    }
+
+    .vf-list {
+      list-style: none;
+      margin: 4px 0 8px;
+      padding: 0;
+      text-align: left;
+    }
+
+    .vf-card--win .vf-title {
+      margin-bottom: 10px;
+    }
+
+    .vf-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e8eef8;
+      font-size: 0.82rem;
+    }
+
+    .vf-list em {
+      color: #9fb3d1;
+      font-size: 0.7rem;
+      font-style: normal;
+    }
+
     #splashScreen.fade-out {
       opacity: 0;
     }
@@ -1467,35 +1972,77 @@
       </div>
     </div>
 
-        <!-- Main Menu Icon Grid (3x3) -->
-    <div class="menu-grid">
-      <button id="btnLearnVerses" class="icon-btn" title="Learn">
-        <img src="images/menu/learn_verses_labeled_icon.png?v=final2" alt="Learn">
+    <!-- Main Menu Icon Grid (4x4; tap an icon to see it enlarged) -->
+    <div class="menu-grid" role="group" aria-label="Main menu">
+      <button id="btnVerseFocus" class="icon-btn icon-btn--featured" data-menu-key="verseFocus" title="Verse Focus" aria-label="Verse Focus">
+        <span class="icon-new-badge">NEW</span>
+        <img src="images/menu/verse_focus_icon.png?v=3.0" alt="">
+        <span class="icon-label">Verse Focus</span>
       </button>
-      <button id="btnSolo" class="icon-btn" title="Solo Game">
-        <img src="images/menu/solo_game_labeled_icon.png?v=final2" alt="Solo">
+      <button id="btnSolo" class="icon-btn" data-menu-key="freePlay" title="Free Play" aria-label="Free Play">
+        <img src="images/menu/solo_game_icon.png?v=1.0" alt="">
+        <span class="icon-label">Free Play</span>
       </button>
-      <button id="btnFunMode" class="icon-btn" title="Fun Mode">
-        <img src="images/menu/fun_mode_labeled_icon.png?v=final2" alt="Fun">
+      <button id="btnLearnVerses" class="icon-btn" data-menu-key="learn" title="Learn Verses" aria-label="Learn Verses">
+        <img src="images/menu/learn_verses_icon.png?v=1.0" alt="">
+        <span class="icon-label">Learn</span>
       </button>
-      <button id="btnMissions" class="icon-btn" title="Missions">
-        <img src="images/menu/missions_labeled_icon.png?v=final2" alt="Missions">
+      <button id="btnMissions" class="icon-btn" data-menu-key="missions" title="Missions" aria-label="Missions">
+        <img src="images/menu/missions_icon.png?v=1.0" alt="">
+        <span class="icon-label">Missions</span>
       </button>
-      <button id="btnCustomGame" class="icon-btn" title="Custom Game">
-        <img src="images/menu/custom_game_labeled_icon.png?v=final2" alt="Custom">
+
+      <button id="btnFunMode" class="icon-btn" data-menu-key="fun" title="Fun Mode" aria-label="Fun Mode">
+        <img src="images/menu/fun_mode_icon.png?v=1.0" alt="">
+        <span class="icon-label">Fun</span>
       </button>
-      <button id="btnGroups" class="icon-btn" title="My Groups">
-        <img src="images/menu/groups_labeled_icon.png?v=final2" alt="Groups">
+      <button id="btnCustomGame" class="icon-btn" data-menu-key="custom" title="Custom Game" aria-label="Custom Game">
+        <img src="images/menu/custom_game_icon.png?v=1.0" alt="">
+        <span class="icon-label">Custom</span>
       </button>
-      <button id="btnMultiplayer" class="icon-btn" title="Multiplayer">
-        <img src="images/menu/multiplayer_labeled_icon.png?v=final2" alt="Multi">
+      <button id="btnMultiplayer" class="icon-btn" data-menu-key="multiplayer" title="Multiplayer" aria-label="Multiplayer">
+        <img src="images/menu/multiplayer_icon.png?v=1.0" alt="">
+        <span class="icon-label">Multiplayer</span>
       </button>
-      <button id="btnInstructions" class="icon-btn" title="How to Play">
-        <img src="images/menu/instructions_labeled_icon.png?v=final2" alt="Help">
+      <button id="btnGroups" class="icon-btn" data-menu-key="groups" title="My Groups" aria-label="My Groups">
+        <img src="images/menu/groups_icon.png?v=1.0" alt="">
+        <span class="icon-label">Groups</span>
       </button>
-      <button id="btnSettings" class="icon-btn" title="Options">
-        <img src="images/menu/options_labeled_icon.png?v=final2" alt="Options">
+
+      <button id="btnSettings" class="icon-btn" data-menu-key="options" title="Options" aria-label="Options">
+        <img src="images/menu/options_icon.png?v=1.0" alt="">
+        <span class="icon-label">Options</span>
       </button>
+      <button id="btnInstructions" class="icon-btn" data-menu-key="help" title="How to Play" aria-label="How to Play">
+        <img src="images/menu/instructions_icon.png?v=1.0" alt="">
+        <span class="icon-label">Help</span>
+      </button>
+      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
+      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
+
+      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
+      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
+      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
+      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
+    </div>
+
+    <!-- Enlarged icon preview: tap an icon, decide, then play -->
+    <div id="menuPreview" aria-hidden="true">
+      <div class="menu-preview-card" role="dialog" aria-modal="true" aria-labelledby="menuPreviewTitle">
+        <button class="menu-preview-close" id="menuPreviewClose" aria-label="Close preview">&times;</button>
+        <span class="menu-preview-badge" id="menuPreviewBadge" hidden>NEW</span>
+        <div class="menu-preview-art">
+          <img id="menuPreviewIcon" src="" alt="">
+        </div>
+        <div class="menu-preview-kicker" id="menuPreviewKicker"></div>
+        <h2 class="menu-preview-title" id="menuPreviewTitle"></h2>
+        <p class="menu-preview-desc" id="menuPreviewDesc"></p>
+        <p class="menu-preview-meta" id="menuPreviewMeta"></p>
+        <div class="menu-preview-actions">
+          <button class="menu-preview-back" id="menuPreviewBack">Back</button>
+          <button class="menu-preview-start" id="menuPreviewStart">Play</button>
+        </div>
+      </div>
     </div>
 
     <div class="discipleship-callout">
@@ -1868,7 +2415,7 @@
     <canvas id="gameCanvas" width="800" height="600"></canvas>
   </div>
 
-  <script src="src/client/i18n.js?v=1.6"></script>
+  <script src="src/client/i18n.js?v=1.9"></script>
   <script>
     I18n.loadSync();
     I18n.updateDOM();
@@ -1910,12 +2457,12 @@
   </script>
   <script src="/socket.io/socket.io.js"></script>
   <script src="src/shared/Constants.js?v=2.2"></script>
-  <script src="src/shared/LevelConfig.js?v=1.1"></script>
+  <script src="src/shared/LevelConfig.js?v=1.2"></script>
   <script src="src/shared/WallGrid.js"></script>
   <!-- Shared modules for offline mode -->
   <script src="src/shared/utils.js"></script>
   <script src="src/shared/Physics.js"></script>
-  <script src="src/shared/GameConfig.js?v=2.2"></script>
+  <script src="src/shared/GameConfig.js?v=2.4"></script>
   <script src="libs/lz-string.min.js"></script>
   <script src="src/client/ConfigEncoder.js?v=1.0"></script>
   <script src="src/shared/map-generators/ClassicMaze.js?v=1.1"></script>
@@ -1927,19 +2474,19 @@
   <script src="src/shared/map-generators/index.js?v=1.2"></script>
   <script src="src/shared/entities/CollectibleManager.js"></script>
   <script src="src/shared/entities/MonsterMovement.js?v=1.1"></script>
-  <script src="src/shared/entities/MonsterManager.js?v=1.2"></script>
+  <script src="src/shared/entities/MonsterManager.js?v=1.4"></script>
   <script src="src/shared/entities/PlayerManager.js?v=2.2"></script>
   <script src="src/shared/entities/BulletManager.js"></script>
   <script src="src/shared/GameInputHandler.js"></script>
   <script src="src/shared/GameLifecycle.js?v=2.3"></script>
   <script src="src/shared/GamePlayerHandler.js?v=1.3"></script>
-  <script src="src/shared/GameEngine.js?v=2.4"></script>
+  <script src="src/shared/GameEngine.js?v=2.6"></script>
   <script src="src/shared/WaveConfig.js?v=1.0"></script>
   <script src="src/shared/entities/WaveMonsterManager.js?v=1.0"></script>
   <script src="src/shared/WaveGameEngine.js?v=1.0"></script>
   <script src="src/shared/ScriptureMazeConfig.js?v=1.0"></script>
   <script src="src/shared/ScriptureMazeEngine.js?v=1.0"></script>
-  <script src="src/client/LocalNetwork.js?v=1.02"></script>
+  <script src="src/client/LocalNetwork.js?v=1.03"></script>
   <script src="src/client/Viewport.js?v=1.0"></script>
   <script src="src/client/VisualJuice.js?v=1.0"></script>
   <script src="src/client/UILayout.js?v=2.13"></script>
@@ -1949,7 +2496,7 @@
   <script src="src/client/ModeManager.js?v=1.0"></script>
   <script src="src/client/TerrainThemes.js?v=1.3"></script>
   <script src="src/client/WallRects.js?v=1.3"></script>
-  <script src="src/client/Renderer.js?v=2.60"></script>
+  <script src="src/client/Renderer.js?v=2.61"></script>
   <script src="src/client/WaveRenderer.js?v=1.1"></script>
   <script src="src/client/WaveGameLauncher.js?v=1.0"></script>
   <script src="src/client/ScriptureMazeRenderer.js?v=1.1"></script>
@@ -1970,10 +2517,10 @@
   <script src="src/client/worlds/WorldComposer.js?v=1.1"></script>
   <script src="src/client/worlds/EnvironmentGeometry.js?v=2.2"></script>
   <script src="src/client/worlds/EnvironmentLayer.js?v=1.1"></script>
-  <script src="src/client/RendererThreeJS.js?v=1.39"></script>
+  <script src="src/client/RendererThreeJS.js?v=1.41"></script>
   <script src="src/client/Network.js?v=2.09"></script>
   <script src="src/client/ShareManager.js?v=1.1"></script>
-  <script src="src/client/ReviewMode.js?v=2.30"></script>
+  <script src="src/client/ReviewMode.js?v=2.31"></script>
   <script src="src/shared/ContentProvider.js?v=1.1"></script>
   <script src="src/shared/FileContentProvider.js?v=2.1"></script>
   <script src="src/shared/MissionClient.js?v=1.4"></script>
@@ -1985,14 +2532,16 @@
   <script src="src/client/OverlandRenderer.js?v=1.15"></script>
   <script src="src/client/TrueFalseBank.js?v=1.0"></script>
   <script src="src/client/NeedQuizMode.js?v=1.4"></script>
-  <script src="src/client/QuizManager.js?v=2.16"></script>
+  <script src="src/client/QuizManager.js?v=2.19"></script>
+  <script src="src/client/MenuController.js?v=1.7"></script>
+  <script src="src/client/VerseFocusMode.js?v=1.12"></script>
   <script src="src/client/VerseTestScreen.js"></script>
   <script src="src/client/VersOfTheDayManager.js?v=2.2"></script>
   <script src="src/client/SongLibraryOverlay.js?v=1.2"></script>
   <script src="src/client/AffinityHelpOverlay.js?v=1.0"></script>
   <script src="src/client/VotdLearningMode.js?v=3.1"></script>
   <script src="src/client/VotdTestMode.js?v=2.3"></script>
-  <script src="src/client/VotdMenuOverlay.js?v=2.3"></script>
+  <script src="src/client/VotdMenuOverlay.js?v=2.4"></script>
   <script src="src/client/SermonViewer.js?v=1.1"></script>
   <script src="src/client/StudyPlanViewer.js?v=1.0"></script>
   <script src="src/client/WorldBrowser.js?v=1.0"></script>
@@ -2160,7 +2709,7 @@
       }
     }
   </script>
-  <script src="game.js?v=3.41"></script>
+  <script src="game.js?v=3.56"></script>
   <script>
     // Register service worker for PWA offline support
     if ('serviceWorker' in navigator) {
@@ -2298,6 +2847,9 @@
         showPage(0);
         overlay.classList.add('visible');
       }
+
+      // The main-menu Help tile opens the tutorial through this hook.
+      window.openTutorial = open;
 
       function close() {
         hideRecommendation();

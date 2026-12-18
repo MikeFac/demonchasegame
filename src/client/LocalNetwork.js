@@ -91,7 +91,8 @@ class LocalNetwork {
                     mapData: urlConfig.mapData || null,
                     playerSpawn: urlConfig.playerSpawn || null,
                     world: urlConfig.world || null,
-                    constants: urlConfig.constants || null
+                    constants: urlConfig.constants || null,
+                    spawnRange: urlConfig.spawnRange || null
                 }
             );
         } else {

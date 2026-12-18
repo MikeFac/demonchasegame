@@ -1413,14 +1413,18 @@ class RendererThreeJS extends Renderer3D {
         head.position.y = 58;
         group.add(torso, head);
 
+        const fallbackLimbs = { arms: [], legs: [] };
         [-1, 1].forEach((side) => {
             const arm = new THREE.Mesh(this._geometry('player-limb', () => new THREE.BoxGeometry(7, 25, 7)), blue);
             arm.position.set(side * 16, 35, 0);
             arm.rotation.z = side * -0.16;
             const leg = new THREE.Mesh(this._geometry('player-leg', () => new THREE.BoxGeometry(8, 26, 9)), blue);
             leg.position.set(side * 7, 13, 0);
+            fallbackLimbs.arms.push(arm);
+            fallbackLimbs.legs.push(leg);
             group.add(arm, leg);
         });
+        group.userData.fallbackLimbs = fallbackLimbs;
 
         const sword = new THREE.Mesh(this._geometry('player-sword', () => new THREE.BoxGeometry(3, 32, 3)), gold);
         sword.position.set(21, 31, -5);
@@ -1436,19 +1440,43 @@ class RendererThreeJS extends Renderer3D {
 
     _updatePlayerMesh(group, player, isLocal) {
         if (!player) return;
+        const lastPosition = group.userData.lastPlayerPosition;
+        const moved = lastPosition
+            ? Math.hypot(player.x - lastPosition.x, player.y - lastPosition.y)
+            : 0;
+        group.userData.lastPlayerPosition = { x: player.x, y: player.y };
+        // Some flows update position without clearing isMoving (and vice versa),
+        // so treat a real displacement as walking as well.
+        const moving = !!player.isMoving || moved > 0.5;
+
         group.position.set(player.x, 0, player.y);
-        const angle = typeof player.viewAngle === 'number'
+        let angle = typeof player.viewAngle === 'number'
             ? player.viewAngle
             : (player.facingDirection === 'left' ? Math.PI : 0);
+        if (moved > 0.5 && lastPosition) {
+            // Face the direction the body actually travelled. If a state sync
+            // ever leaves viewAngle stale, the model still turns correctly.
+            angle = Math.atan2(player.y - lastPosition.y, player.x - lastPosition.x);
+        }
         group.rotation.y = -angle + Math.PI / 2;
-        const stride = player.isMoving ? Math.sin(this.elapsed * 11) * 0.04 : 0;
+        const stride = moving ? Math.sin(this.elapsed * 11) * 0.04 : 0;
         group.rotation.z = stride;
         group.visible = player.state !== 'disconnected'
             && !(isLocal && this.cameraProfile === 'first-person');
         group.scale.setScalar(isLocal ? 1.06 : 0.96);
+
+        const fallback = group.userData.fallbackLimbs;
+        if (fallback) {
+            const swing = moving ? Math.sin(this.elapsed * 9) * 0.5 : 0;
+            if (fallback.arms[0]) fallback.arms[0].rotation.x = -swing;
+            if (fallback.arms[1]) fallback.arms[1].rotation.x = swing;
+            if (fallback.legs[0]) fallback.legs[0].rotation.x = swing;
+            if (fallback.legs[1]) fallback.legs[1].rotation.x = -swing;
+        }
+
         const animation = player.health <= 0
             ? 'death'
-            : (player.isAttacking ? 'attack' : (player.isMoving ? 'walk' : 'idle'));
+            : (player.isAttacking ? 'attack' : (moving ? 'walk' : 'idle'));
         this._setAnimation(group, animation);
     }
 
