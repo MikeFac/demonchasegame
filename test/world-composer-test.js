@@ -61,7 +61,8 @@ test('maps forest, earth, crystal and stone themes to their kits and leaves kitl
     assert.strictEqual(BiomeRegistry.resolve('stone'), 'highland-meadows');
     assert.strictEqual(BiomeRegistry.resolve('highlands'), 'highland-meadows');
     assert.strictEqual(BiomeRegistry.resolve('green-hills'), 'highland-meadows');
-    assert.strictEqual(BiomeRegistry.resolve('city'), null);
+    assert.strictEqual(BiomeRegistry.resolve('city'), 'city-grid');
+    assert.strictEqual(BiomeRegistry.resolve('urban'), 'city-grid');
     assert.strictEqual(BiomeRegistry.get('forest').id, 'verdant-ruins');
     assert.strictEqual(BiomeRegistry.get('earth').id, 'sunstone-canyon');
     assert.strictEqual(BiomeRegistry.get('crystal').id, 'frostspire');
@@ -148,6 +149,28 @@ test('composes a valid Highland Meadows plan for every generated map style', () 
         });
         assert.ok(plan.stats.familyCounts['grassy-hill'] > 0, style + ' has no grassy hills');
         assert.ok(plan.stats.familyCounts['limestone-cliff'] > 0, style + ' has no limestone cliffs');
+    });
+});
+
+test('composes a valid City Grid plan for every generated map style', () => {
+    const styles = MapGeneratorFactory.AVAILABLE_STYLES;
+    styles.forEach((style) => {
+        const { map, plan } = composeFor(style, { biomeId: 'city-grid' });
+        const validation = WorldComposer.validate(plan, { walls: map.walls, cellSize: 25 });
+        assert.strictEqual(validation.ok, true, style + ': ' + JSON.stringify(validation.errors));
+        assert.ok(plan.barrierRuns.length > 0, style + ' has no City barrier runs');
+        assert.ok(plan.landmarks.length >= 2 && plan.landmarks.length <= 3,
+            style + ' landmark count ' + plan.landmarks.length);
+        assert.strictEqual(plan.biomeId, 'city-grid');
+        plan.landmarks.forEach((landmark) => assert.strictEqual(landmark.kind, 'city-plaza'));
+        plan.barrierRuns.forEach((run) => {
+            assert.ok(['city-brick', 'city-glass'].includes(run.family),
+                style + ' used unexpected City family ' + run.family);
+            assert.ok(run.height >= WorldComposer.MIN_BARRIER_HEIGHT, style + ' short City barrier');
+        });
+        const cityFamilies = (plan.stats.familyCounts['city-brick'] || 0) +
+            (plan.stats.familyCounts['city-glass'] || 0);
+        assert.ok(cityFamilies > 0, style + ' has no city building families');
     });
 });
 

@@ -108,6 +108,32 @@
             rockTop: 0x44413c,
             flowerWhite: 0xe8dfa6,
             flowerGold: 0xedd05e
+        },
+        'city-brick': {
+            baseDark: 0x1c1714,
+            base: 0x2c2420,
+            bodyLow: 0x5c4133,
+            bodyHigh: 0x7d5a45,
+            cap: 0x3a302a,
+            capTop: 0x4c3e34,
+            moss: 0x5a4a3a,
+            mortar: 0xb49a7e,
+            window: 0x24313e,
+            windowLit: 0xf0c46a,
+            trim: 0xd8c6a8
+        },
+        'city-glass': {
+            baseDark: 0x121a20,
+            base: 0x1c2832,
+            bodyLow: 0x3b5b6b,
+            bodyHigh: 0x5d8497,
+            cap: 0x2a3842,
+            capTop: 0x3a4b56,
+            moss: 0x456472,
+            frame: 0xa9b7bf,
+            window: 0x244552,
+            windowLit: 0xffd88a,
+            trim: 0xdfe8ec
         }
     };
 
@@ -814,6 +840,309 @@
         if (rng() < 0.3) appendMossTuft(THREE, builder, run, run.height + 4, palette, rng);
     }
 
+    // ---------------------------------------------------------------------
+    // City kit
+    // ---------------------------------------------------------------------
+
+    function appendBox(builder, THREE, x, y, z, width, height, depth, color) {
+        const geometry = new THREE.BoxGeometry(width, height, depth);
+        geometry.translate(x, y, z);
+        builder.addGeometry(geometry, () => color);
+        geometry.dispose();
+    }
+
+    function appendWindowPanel(builder, face, run, x, y, width, height, color) {
+        const offset = 0.16;
+        if (face === 'south') {
+            const z = run.y + run.h + offset;
+            builder.addQuad(
+                [x - width / 2, y - height / 2, z], [x + width / 2, y - height / 2, z],
+                [x + width / 2, y + height / 2, z], [x - width / 2, y + height / 2, z],
+                color, color, color, color
+            );
+        } else if (face === 'north') {
+            const z = run.y - offset;
+            builder.addQuad(
+                [x + width / 2, y - height / 2, z], [x - width / 2, y - height / 2, z],
+                [x - width / 2, y + height / 2, z], [x + width / 2, y + height / 2, z],
+                color, color, color, color
+            );
+        } else if (face === 'east') {
+            const px = run.x + run.w + offset;
+            builder.addQuad(
+                [px, y - height / 2, x + width / 2], [px, y - height / 2, x - width / 2],
+                [px, y + height / 2, x - width / 2], [px, y + height / 2, x + width / 2],
+                color, color, color, color
+            );
+        } else {
+            const px = run.x - offset;
+            builder.addQuad(
+                [px, y - height / 2, x - width / 2], [px, y - height / 2, x + width / 2],
+                [px, y + height / 2, x + width / 2], [px, y + height / 2, x - width / 2],
+                color, color, color, color
+            );
+        }
+    }
+
+    function appendCityWindows(THREE, builder, run, palette, rng) {
+        const height = run.height;
+        const floorStep = 18;
+        const floors = Math.min(4, Math.max(1, Math.floor((height - 22) / floorStep)));
+        const columns = Math.max(1, Math.min(5, Math.floor(run.w / 24)));
+
+        for (let floor = 0; floor < floors; floor++) {
+            const windowY = 17 + floor * floorStep;
+            if (windowY + 5 > height - 6) break;
+            for (let col = 0; col < columns; col++) {
+                const usable = Math.max(12, run.w - 20);
+                const windowX = run.w <= 28
+                    ? run.x + run.w / 2
+                    : run.x + 10 + (col + 0.5) * (usable / columns);
+                const lit = rng() < 0.22;
+                const color = lit ? palette.windowLit : palette.window;
+                appendWindowPanel(builder, 'south', run, windowX, windowY + 4, 7, 9, color);
+                appendWindowPanel(builder, 'north', run, windowX, windowY + 4, 7, 9, color);
+            }
+        }
+
+        const sideColumns = Math.max(1, Math.min(3, Math.floor(run.h / 24)));
+        for (let floor = 0; floor < floors; floor++) {
+            const windowY = 17 + floor * floorStep;
+            if (windowY + 5 > height - 6) break;
+            for (let col = 0; col < sideColumns; col++) {
+                const usable = Math.max(12, run.h - 20);
+                const windowZ = run.h <= 28
+                    ? run.y + run.h / 2
+                    : run.y + 10 + (col + 0.5) * (usable / sideColumns);
+                const lit = rng() < 0.2;
+                const color = lit ? palette.windowLit : palette.window;
+                appendWindowPanel(builder, 'west', run, windowZ, windowY + 4, 7, 9, color);
+                appendWindowPanel(builder, 'east', run, windowZ, windowY + 4, 7, 9, color);
+            }
+        }
+    }
+
+    function appendCityBrick(THREE, builder, run, palette, rng) {
+        appendPrism(builder, run, run.height, palette, { capHeight: 6, inset: 3, baseHeight: 12 });
+        appendCityWindows(THREE, builder, run, palette, rng);
+
+        // Rooftop plant and stair bulkheads, kept inside the collision footprint.
+        const unitCount = run.w > 34 && run.h > 34 ? 2 : 1;
+        for (let i = 0; i < unitCount; i++) {
+            const unitW = Math.min(9, run.w * 0.28);
+            const unitD = Math.min(9, run.h * 0.28);
+            const x = run.x + run.w * (unitCount === 1 ? 0.5 : (0.32 + i * 0.36));
+            const z = run.y + run.h * (0.36 + rng() * 0.28);
+            appendBox(builder, THREE, x, run.height + 3, z, unitW, 6, unitD,
+                palette.cap.clone().offsetHSL(0, 0, 0.03));
+        }
+
+        // A pale string course at each floor edge catches the light.
+        const bands = Math.min(3, Math.max(1, Math.floor((run.height - 24) / 26)));
+        for (let i = 1; i <= bands; i++) {
+            const y = 12 + i * 24;
+            if (y > run.height - 8) break;
+            appendBox(builder, THREE, run.x + run.w / 2, y, run.y + run.h + 0.45,
+                run.w - 2, 1.5, 0.9, palette.mortar);
+            appendBox(builder, THREE, run.x + run.w / 2, y, run.y - 0.45,
+                run.w - 2, 1.5, 0.9, palette.mortar);
+        }
+    }
+
+    function appendCityGlass(THREE, builder, run, palette, rng) {
+        appendPrism(builder, run, run.height, palette, { capHeight: 3, inset: 2, baseHeight: 10 });
+
+        const bandStep = 14;
+        const bands = Math.min(8, Math.max(2, Math.floor((run.height - 16) / bandStep)));
+        for (let i = 1; i <= bands; i++) {
+            const y = 8 + i * bandStep;
+            if (y > run.height - 4) break;
+            appendBox(builder, THREE, run.x + run.w / 2, y, run.y + run.h + 0.4,
+                run.w - 1, 1.2, 0.8, palette.frame);
+            appendBox(builder, THREE, run.x + run.w / 2, y, run.y - 0.4,
+                run.w - 1, 1.2, 0.8, palette.frame);
+            appendBox(builder, THREE, run.x + run.w + 0.4, y, run.y + run.h / 2,
+                0.8, 1.2, run.h - 1, palette.frame);
+            appendBox(builder, THREE, run.x - 0.4, y, run.y + run.h / 2,
+                0.8, 1.2, run.h - 1, palette.frame);
+        }
+
+        const corners = [
+            [run.x + 2, run.y + 2], [run.x + run.w - 2, run.y + 2],
+            [run.x + 2, run.y + run.h - 2], [run.x + run.w - 2, run.y + run.h - 2]
+        ];
+        corners.forEach((corner) => {
+            appendBox(builder, THREE, corner[0], run.height / 2, corner[1],
+                2.2, run.height, 2.2, palette.frame);
+        });
+
+        const windowRows = Math.min(4, Math.max(2, Math.floor((run.height - 20) / 18)));
+        for (let row = 0; row < windowRows; row++) {
+            const y = 16 + row * 18;
+            if (y + 5 > run.height - 4) break;
+            const cols = Math.max(2, Math.min(5, Math.floor(run.w / 16)));
+            for (let col = 0; col < cols; col++) {
+                const x = run.x + 5 + (col + 0.5) * ((run.w - 10) / cols);
+                const lit = rng() < 0.3;
+                const color = lit ? palette.windowLit : palette.window;
+                appendWindowPanel(builder, 'south', run, x, y, 5, 7, color);
+                appendWindowPanel(builder, 'north', run, x, y, 5, 7, color);
+            }
+        }
+
+        appendBox(builder, THREE, run.x + run.w / 2, run.height + 9, run.y + run.h / 2,
+            1.1, 18, 1.1, palette.frame);
+        const beacon = new THREE.SphereGeometry(1.8, 6, 4);
+        beacon.translate(run.x + run.w / 2, run.height + 19, run.y + run.h / 2);
+        builder.addGeometry(beacon, () => palette.windowLit);
+        beacon.dispose();
+    }
+
+    function appendClockTower(THREE, builder, landmark, rng) {
+        const support = landmark.support;
+        const base = landmark.baseHeight;
+        const brick = makeBarrierPalette(THREE, 'city-brick', rng);
+        const glass = makeBarrierPalette(THREE, 'city-glass', rng);
+        appendPrism(builder, support, base, brick, { capHeight: 4, inset: 2, baseHeight: 8 });
+
+        const cx = landmark.x;
+        const cz = landmark.y;
+        const shaftHeight = 58;
+        const shaftTop = base + shaftHeight;
+        appendBox(builder, THREE, cx, base + shaftHeight / 2, cz, 20, shaftHeight, 20,
+            brick.bodyHigh);
+
+        // Corner quoins and a mid-band keep the shaft from reading as a plain box.
+        const quoins = [
+            [cx - 10.2, cz - 10.2], [cx + 10.2, cz - 10.2],
+            [cx - 10.2, cz + 10.2], [cx + 10.2, cz + 10.2]
+        ];
+        quoins.forEach((quoin) => {
+            appendBox(builder, THREE, quoin[0], base + shaftHeight / 2, quoin[1],
+                3, shaftHeight, 3, brick.trim);
+        });
+        [0.3, 0.62].forEach((fraction) => {
+            const y = base + shaftHeight * fraction;
+            appendBox(builder, THREE, cx, y, cz, 22, 1.6, 22, brick.trim);
+        });
+
+        const housingHeight = 18;
+        const housingBase = shaftTop;
+        appendBox(builder, THREE, cx, housingBase + housingHeight / 2, cz, 26, housingHeight, 26,
+            glass.bodyLow);
+        appendBox(builder, THREE, cx, housingBase + housingHeight + 1.5, cz, 28, 3, 28,
+            brick.trim);
+
+        const clockY = housingBase + housingHeight * 0.52;
+        const clockRadius = 7.6;
+        const faces = [
+            { nx: 0, nz: 1, x: cx, z: cz + 13.2, rotX: Math.PI / 2, rotZ: 0 },
+            { nx: 0, nz: -1, x: cx, z: cz - 13.2, rotX: Math.PI / 2, rotZ: 0 },
+            { nx: 1, nz: 0, x: cx + 13.2, z: cz, rotX: Math.PI / 2, rotZ: Math.PI / 2 },
+            { nx: -1, nz: 0, x: cx - 13.2, z: cz, rotX: Math.PI / 2, rotZ: Math.PI / 2 }
+        ];
+        faces.forEach((face) => {
+            const rim = new THREE.CylinderGeometry(clockRadius + 1.1, clockRadius + 1.1, 1.1, 20);
+            rim.rotateX(face.rotX);
+            rim.rotateZ(face.rotZ);
+            rim.translate(face.x, clockY, face.z);
+            builder.addGeometry(rim, () => brick.cap);
+            rim.dispose();
+
+            const dial = new THREE.CylinderGeometry(clockRadius, clockRadius, 1.35, 20);
+            dial.rotateX(face.rotX);
+            dial.rotateZ(face.rotZ);
+            dial.translate(face.x, clockY, face.z);
+            builder.addGeometry(dial, () => brick.trim);
+            dial.dispose();
+
+            const handX = face.nz !== 0 ? 1.35 : 0.9;
+            const handZ = face.nz !== 0 ? 0.9 : 1.35;
+            appendBox(builder, THREE, face.x, clockY + 2.4, face.z, handX, 5, handZ, brick.cap);
+            appendBox(builder, THREE, face.x + (face.nx !== 0 ? 0 : 2.2), clockY, face.z + (face.nz !== 0 ? 2.2 : 0),
+                5.2, 1.4, 0.9, brick.cap);
+        });
+
+        const roofY = housingBase + housingHeight + 3;
+        const roof = new THREE.ConeGeometry(16.5, 18, 4);
+        roof.rotateY(Math.PI / 4);
+        roof.translate(cx, roofY + 9, cz);
+        builder.addGeometry(roof, (x, y) => {
+            const t = clamp((y - roofY) / 18, 0, 1);
+            return brick.cap.clone().lerp(brick.trim, 0.25 + t * 0.25);
+        });
+        roof.dispose();
+
+        appendBox(builder, THREE, cx, roofY + 18 + 8, cz, 2.2, 16, 2.2, brick.trim);
+        const finial = new THREE.SphereGeometry(2.4, 8, 6);
+        finial.translate(cx, roofY + 18 + 17, cz);
+        builder.addGeometry(finial, () => glass.windowLit);
+        finial.dispose();
+
+        appendBox(builder, THREE, cx, base + 6, cz + 10.4, 6, 12, 1.2, brick.cap);
+    }
+
+    function appendWaterTower(THREE, builder, landmark, rng) {
+        const support = landmark.support;
+        const base = landmark.baseHeight;
+        const brick = makeBarrierPalette(THREE, 'city-brick', rng);
+        appendPrism(builder, support, base, brick, { capHeight: 4, inset: 2, baseHeight: 8 });
+
+        const cx = landmark.x;
+        const cz = landmark.y;
+        const legTop = base + 26;
+        const legOffsets = [
+            [-9, -9], [9, -9], [-9, 9], [9, 9]
+        ];
+        legOffsets.forEach((offset) => {
+            appendBox(builder, THREE, cx + offset[0], base + 13, cz + offset[1],
+                2.4, 26, 2.4, brick.cap);
+        });
+        [-1, 1].forEach((dir) => {
+            const cross = new THREE.BoxGeometry(18, 1.1, 1.1);
+            cross.translate(cx, legTop - 8, cz + dir * 9);
+            builder.addGeometry(cross, () => brick.trim);
+            cross.dispose();
+        });
+
+        const tankRadius = 13;
+        const tank = new THREE.CylinderGeometry(tankRadius, tankRadius * 1.04, 22, 14);
+        tank.translate(cx, legTop + 11, cz);
+        builder.addGeometry(tank, (x, y) => {
+            const t = clamp((y - legTop) / 22, 0, 1);
+            return brick.bodyLow.clone().lerp(brick.bodyHigh, 0.35 + t * 0.4);
+        });
+        tank.dispose();
+
+        [-1, 1].forEach((dir) => {
+            const hoop = new THREE.TorusGeometry(tankRadius + 0.5, 0.8, 4, 18);
+            hoop.rotateX(Math.PI / 2);
+            hoop.translate(cx, legTop + 11 + dir * 7, cz);
+            builder.addGeometry(hoop, () => brick.cap);
+            hoop.dispose();
+        });
+
+        const roof = new THREE.ConeGeometry(tankRadius + 2.2, 9, 14);
+        roof.translate(cx, legTop + 26.5, cz);
+        builder.addGeometry(roof, () => brick.trim);
+        roof.dispose();
+
+        for (let i = 0; i < 8; i++) {
+            const step = new THREE.BoxGeometry(1.6, 0.8, 1.6);
+            step.translate(cx + tankRadius + 3.2, legTop - 6 + i * 3.4, cz);
+            builder.addGeometry(step, () => brick.trim);
+            step.dispose();
+        }
+    }
+
+    function appendCityPlaza(THREE, builder, landmark, rng) {
+        if (rng() < 0.62) {
+            appendClockTower(THREE, builder, landmark, rng);
+        } else {
+            appendWaterTower(THREE, builder, landmark, rng);
+        }
+    }
+
     function buildBarrierGeometry(THREE, plan) {
         const builder = new MeshBuilder(THREE);
         plan.barrierRuns.forEach((run) => {
@@ -835,6 +1164,10 @@
                 appendHighlandHill(THREE, builder, run, palette, rng);
             } else if (run.family === 'limestone-cliff') {
                 appendHighlandCliff(THREE, builder, run, palette, rng);
+            } else if (run.family === 'city-brick') {
+                appendCityBrick(THREE, builder, run, palette, rng);
+            } else if (run.family === 'city-glass') {
+                appendCityGlass(THREE, builder, run, palette, rng);
             } else {
                 appendPrism(builder, run, run.height, palette, { capHeight: 9, inset: 5, baseHeight: 14 });
                 if (run.kind === 'block') {
@@ -1107,6 +1440,10 @@
             }
             if (landmark.kind === 'stone-circle') {
                 appendStoneCircle(THREE, builder, landmark, rng);
+                return;
+            }
+            if (landmark.kind === 'city-plaza') {
+                appendCityPlaza(THREE, builder, landmark, rng);
                 return;
             }
             const support = landmark.support;
@@ -1585,7 +1922,111 @@
         return texture;
     }
 
+    function makeCityGroundTexture(THREE, plan) {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+
+        const rng = makeRng((plan.seed ^ 0xc17a51) >>> 0);
+        ctx.fillStyle = '#34373d';
+        ctx.fillRect(0, 0, size, size);
+
+        // Worn asphalt patches.
+        const patchColors = ['#2d3036', '#3b3f46', '#30343a', '#42464d', '#292c31'];
+        for (let i = 0; i < 36; i++) {
+            drawWrappedCircle(
+                ctx, rng() * size, rng() * size, 18 + rng() * 52, size, size,
+                patchColors[Math.floor(rng() * patchColors.length)], 0.08 + rng() * 0.1
+            );
+        }
+
+        // Sidewalk bands at the tile edges: each tile becomes one block face.
+        const walk = 40;
+        ctx.fillStyle = '#6f7278';
+        ctx.fillRect(0, 0, size, walk);
+        ctx.fillRect(0, size - walk, size, walk);
+        ctx.fillRect(0, 0, walk, size);
+        ctx.fillRect(size - walk, 0, walk, size);
+
+        ctx.strokeStyle = 'rgba(235, 238, 242, 0.34)';
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i <= 8; i++) {
+            const offset = walk * 0.5 + i * ((size - walk) / 8);
+            ctx.beginPath();
+            ctx.moveTo(offset, 0);
+            ctx.lineTo(offset, walk * 0.35);
+            ctx.moveTo(offset, size - walk * 0.35);
+            ctx.lineTo(offset, size);
+            ctx.moveTo(0, offset);
+            ctx.lineTo(walk * 0.35, offset);
+            ctx.moveTo(size - walk * 0.35, offset);
+            ctx.lineTo(size, offset);
+            ctx.stroke();
+        }
+
+        // Paving joints along the sidewalk strips.
+        for (let i = walk; i < size; i += 36) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i, walk);
+            ctx.moveTo(i, size - walk);
+            ctx.lineTo(i, size);
+            ctx.moveTo(0, i);
+            ctx.lineTo(walk, i);
+            ctx.moveTo(size - walk, i);
+            ctx.lineTo(size, i);
+            ctx.stroke();
+        }
+
+        // Lane markings: two dashed centre lines crossing the block.
+        ctx.strokeStyle = 'rgba(240, 214, 120, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([18, 16]);
+        ctx.beginPath();
+        ctx.moveTo(size / 2, walk + 10);
+        ctx.lineTo(size / 2, size - walk - 10);
+        ctx.moveTo(walk + 10, size / 2);
+        ctx.lineTo(size - walk - 10, size / 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Crosswalk bars on the south approach.
+        ctx.fillStyle = 'rgba(236, 239, 243, 0.55)';
+        for (let i = 0; i < 5; i++) {
+            ctx.fillRect(walk + 14 + i * 22, size - 74, 12, 30);
+        }
+
+        // Manholes, drains and tar seams.
+        for (let i = 0; i < 5; i++) {
+            drawWrappedCircle(ctx, rng() * size, rng() * size, 5 + rng() * 3, size, size,
+                '#25282d', 0.8);
+            drawWrappedCircle(ctx, rng() * size, rng() * size, 3 + rng() * 2, size, size,
+                '#4a4e55', 0.4);
+        }
+        ctx.strokeStyle = 'rgba(20, 21, 24, 0.55)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 14; i++) {
+            const x = walk + rng() * (size - walk * 2);
+            const y = walk + rng() * (size - walk * 2);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + (rng() - 0.5) * 40, y + (rng() - 0.5) * 40);
+            ctx.stroke();
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 2;
+        return texture;
+    }
+
     function makeGroundTexture(THREE, plan) {
+        if (plan.biomeId === 'city-grid') return makeCityGroundTexture(THREE, plan);
         if (plan.biomeId === 'sunstone-canyon') return makeSunstoneGroundTexture(THREE, plan);
         if (plan.biomeId === 'frostspire') return makeFrostspireGroundTexture(THREE, plan);
         if (plan.biomeId === 'highland-meadows') return makeHighlandGroundTexture(THREE, plan);
@@ -1600,6 +2041,7 @@
 
         const position = geometry.attributes.position;
         const colors = [];
+        const cityGround = plan.biomeId === 'city-grid';
         for (let i = 0; i < position.count; i++) {
             const x = position.getX(i) / width;
             const z = position.getZ(i) / height;
@@ -1608,7 +2050,8 @@
                 0.025 * Math.cos((x + z) * 17.3),
                 0.8, 1.0
             );
-            colors.push(value * 1.02, value, value * 0.94);
+            if (cityGround) colors.push(value * 0.96, value * 0.98, value * 1.04);
+            else colors.push(value * 1.02, value, value * 0.94);
         }
         geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
         geometry.computeBoundingBox();
@@ -2309,7 +2752,151 @@
         return texture;
     }
 
+    function makeCityHorizonTexture(THREE, plan) {
+        const width = 1024;
+        const height = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return null;
+
+        const atmosphere = plan.atmosphere || {};
+        const skyTop = cssHex(atmosphere.background != null ? atmosphere.background : 0x8fb7d6);
+        const gradient = ctx.createLinearGradient(0, 0, 0, height);
+        gradient.addColorStop(0, skyTop);
+        gradient.addColorStop(0.34, '#a9c9df');
+        gradient.addColorStop(0.52, '#d9e0dd');
+        gradient.addColorStop(0.64, '#efd7b2');
+        gradient.addColorStop(1, '#8d8478');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+
+        const rng = makeRng((plan.seed ^ 0xc17c17) >>> 0);
+
+        // Low sun behind the skyline.
+        const sunX = 742;
+        const sunY = 62;
+        const glow = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, 190);
+        glow.addColorStop(0, 'rgba(255, 244, 207, 0.62)');
+        glow.addColorStop(0.32, 'rgba(255, 229, 175, 0.25)');
+        glow.addColorStop(1, 'rgba(255, 229, 175, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(sunX - 200, sunY - 200, 400, 400);
+        ctx.fillStyle = 'rgba(255, 249, 226, 0.9)';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        function drawCloud(cx, cy, scale, alpha) {
+            wrappedFeature(ctx, width, cx, (offsetX) => {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = '#fbf6ec';
+                [[-42, 5, 18], [-21, -4, 24], [2, -8, 28], [25, -3, 21], [46, 6, 14]]
+                    .forEach((puff) => {
+                        ctx.beginPath();
+                        ctx.ellipse(
+                            offsetX + puff[0] * scale, cy + puff[1] * scale,
+                            puff[2] * scale * 1.5, puff[2] * scale * 0.8, 0, 0, Math.PI * 2
+                        );
+                        ctx.fill();
+                    });
+                ctx.restore();
+            });
+        }
+        for (let i = 0; i < 5; i++) {
+            drawCloud(rng() * width, 18 + rng() * 54, 0.6 + rng() * 0.7, 0.4 + rng() * 0.25);
+        }
+
+        function drawBuilding(cx, buildingWidth, buildingHeight, baseY, bodyColor, roofColor, windowColor, alpha, seedOffset) {
+            const local = makeRng((Math.floor(cx * 1000) + seedOffset) >>> 0);
+            const rows = Math.max(2, Math.floor(buildingHeight / 16));
+            const cols = Math.max(2, Math.floor(buildingWidth / 13));
+            wrappedFeature(ctx, width, cx, (offsetX) => {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = bodyColor;
+                ctx.fillRect(offsetX - buildingWidth / 2, baseY - buildingHeight, buildingWidth, buildingHeight);
+
+                // Stepped roofline.
+                ctx.fillStyle = roofColor;
+                ctx.fillRect(offsetX - buildingWidth / 2 - 2, baseY - buildingHeight - 4, buildingWidth + 4, 5);
+                if (local() > 0.55) {
+                    const stepWidth = buildingWidth * (0.28 + local() * 0.3);
+                    ctx.fillRect(offsetX - stepWidth / 2, baseY - buildingHeight - 13, stepWidth, 10);
+                }
+
+                // Lit and dark windows.
+                for (let row = 0; row < rows; row++) {
+                    for (let col = 0; col < cols; col++) {
+                        const wx = offsetX - buildingWidth / 2 + 4 + col * ((buildingWidth - 8) / cols);
+                        const wy = baseY - buildingHeight + 5 + row * ((buildingHeight - 9) / rows);
+                        ctx.fillStyle = local() < 0.24 ? windowColor : 'rgba(20, 30, 39, 0.6)';
+                        ctx.fillRect(wx, wy, 3.2, 4.6);
+                    }
+                }
+
+                if (local() > 0.68) {
+                    ctx.fillStyle = roofColor;
+                    ctx.fillRect(offsetX + buildingWidth * 0.24, baseY - buildingHeight - 30, 2, 26);
+                    ctx.fillRect(offsetX + buildingWidth * 0.24 - 4, baseY - buildingHeight - 25, 10, 2);
+                }
+                if (local() > 0.72 && buildingWidth > 30) {
+                    ctx.fillStyle = 'rgba(92, 67, 48, 0.9)';
+                    ctx.fillRect(offsetX - buildingWidth * 0.2, baseY - buildingHeight - 20, 12, 14);
+                    ctx.fillStyle = 'rgba(60, 44, 32, 0.9)';
+                    ctx.fillRect(offsetX - buildingWidth * 0.2 - 2, baseY - buildingHeight - 22, 16, 3);
+                }
+                ctx.restore();
+            });
+        }
+
+        // Far layer: pale towers.
+        for (let i = 0; i < 15; i++) {
+            drawBuilding(
+                rng() * width, 32 + rng() * 42, 42 + rng() * 64, 182,
+                'rgba(126, 143, 153, 0.72)', 'rgba(110, 127, 138, 0.8)',
+                'rgba(255, 226, 160, 0.8)', 0.55, i * 17
+            );
+        }
+
+        // Mid layer: denser blocks.
+        for (let i = 0; i < 13; i++) {
+            drawBuilding(
+                rng() * width, 40 + rng() * 55, 55 + rng() * 86, 201,
+                'rgba(66, 80, 92, 0.9)', 'rgba(49, 62, 73, 0.95)',
+                'rgba(255, 214, 132, 0.95)', 0.82, 500 + i * 31
+            );
+        }
+
+        // Near layer: darker street frontage.
+        for (let i = 0; i < 11; i++) {
+            drawBuilding(
+                rng() * width, 50 + rng() * 60, 34 + rng() * 54, 228,
+                'rgba(40, 47, 55, 0.98)', 'rgba(27, 33, 40, 0.98)',
+                'rgba(255, 198, 105, 0.95)', 0.95, 900 + i * 43
+            );
+        }
+
+        // Warm haze where the city meets the scene fog.
+        const haze = ctx.createLinearGradient(0, 196, 0, height);
+        haze.addColorStop(0, 'rgba(111, 100, 86, 0)');
+        haze.addColorStop(0.5, 'rgba(111, 100, 86, 0.35)');
+        haze.addColorStop(1, 'rgba(88, 82, 74, 0.72)');
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, 196, width, height - 196);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.ClampToEdgeWrapping;
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 2;
+        return texture;
+    }
+
     function makeHorizonTexture(THREE, plan) {
+        if (plan.biomeId === 'city-grid') return makeCityHorizonTexture(THREE, plan);
         if (plan.biomeId === 'sunstone-canyon') return makeSunstoneHorizonTexture(THREE, plan);
         if (plan.biomeId === 'frostspire') return makeFrostspireHorizonTexture(THREE, plan);
         if (plan.biomeId === 'highland-meadows') return makeHighlandHorizonTexture(THREE, plan);

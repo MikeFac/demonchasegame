@@ -166,6 +166,48 @@
                 fogNearFirstPerson: 280,
                 fogFarFirstPerson: 980
             }
+        },
+        'city-grid': {
+            id: 'city-grid',
+            label: 'City Grid',
+            version: 1,
+            aliases: [
+                'city', 'city-grid', 'urban', 'town', 'street', 'streets',
+                'downtown', 'metropolis', 'grid-city'
+            ],
+            barrierFamilies: {
+                thin: [
+                    { id: 'city-brick', weight: 0.58 },
+                    { id: 'city-glass', weight: 0.42 }
+                ],
+                block: [
+                    { id: 'city-brick', weight: 0.62 },
+                    { id: 'city-glass', weight: 0.38 }
+                ]
+            },
+            barrierHeights: {
+                'city-brick': { thin: [86, 112], block: [100, 138] },
+                'city-glass': { thin: [92, 120], block: [112, 152] }
+            },
+            landmark: {
+                id: 'city-plaza',
+                minCount: 2,
+                maxCount: 3,
+                preferredDistance: [220, 1100],
+                preferredDistanceCenter: 480,
+                spacing: 320
+            },
+            groundId: 'city-asphalt',
+            horizonId: 'city-skyline',
+            ambientId: 'dust-motes',
+            atmosphere: {
+                background: 0x8fb7d6,
+                fog: 0xb9cbd9,
+                fogNear: 620,
+                fogFar: 1450,
+                fogNearFirstPerson: 280,
+                fogFarFirstPerson: 980
+            }
         }
     };
 
