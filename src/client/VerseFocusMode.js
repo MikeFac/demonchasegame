@@ -228,7 +228,8 @@
                 '<p class="vf-ref">' + escapeHtml(verse.Reference || verse.EnglishRef || '') + '</p>' +
                 '<p class="vf-hint">' + (session.mistakes > 0
                     ? 'You needed ' + session.mistakes + ' retr' + (session.mistakes === 1 ? 'y' : 'ies') + '. That is how it sticks.'
-                    : 'Three clean answers. Well done.') + '</p>' +
+                    : 'Three clean answers. Well done.') +
+                    (session.newlyLearned ? ' Saved to your learned verses.' : '') + '</p>' +
                 '<button class="vf-primary" data-vf-action="' + (isLast ? 'finish' : 'nextVerse') + '">' +
                     (isLast ? 'Finish session' : 'Next verse') +
                 '</button>' +
@@ -359,7 +360,17 @@
             if (session.practiced) { showVerseComplete(); return; }
             session.practiced = true;
             const verse = session.verses[session.index];
-            markVersePracticed(verse.Reference || verse.EnglishRef, session.mistakes);
+            const learnedRef = verse.Reference || verse.EnglishRef;
+            markVersePracticed(learnedRef, session.mistakes);
+
+            // Completion of all three stages is the mastery event: add the
+            // verse to the account-wide learned list so it counts in the HUD,
+            // syncs to the server, and can appear in review and group stats.
+            session.newlyLearned = false;
+            if (learnedRef && window.progressManager &&
+                typeof window.progressManager.addVerseLearned === 'function') {
+                session.newlyLearned = window.progressManager.addVerseLearned(learnedRef) === true;
+            }
 
             const progress = loadProgress();
             progress.lastDemon = session.demon;

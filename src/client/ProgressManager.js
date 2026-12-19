@@ -260,6 +260,11 @@
             this._progress.versesLearned.push(normalized);
             this._save();
             
+            // Notify listeners (HUD counters, review views) immediately.
+            if (typeof window !== 'undefined' && typeof CustomEvent === 'function') {
+                window.dispatchEvent(new CustomEvent('progressUpdated', { detail: this._progress }));
+            }
+
             // Queue sync if available
             if (this._syncManager) {
                 this._syncManager.queueChange({ 

@@ -4419,9 +4419,18 @@ function initializeDailyChallenge() {
 }
 
 // Initialize Verse Counter (persists forever)
+let verseCounterListenerBound = false;
 function initializeVerseCounter() {
     if (window.progressManager) {
         versesLearned = progressManager.getVersesLearnedCount();
+        if (!verseCounterListenerBound) {
+            verseCounterListenerBound = true;
+            window.addEventListener('progressUpdated', function () {
+                if (window.progressManager) {
+                    versesLearned = window.progressManager.getVersesLearnedCount();
+                }
+            });
+        }
     } else {
         versesLearned = parseInt(localStorage.getItem('versesLearned') || '0');
     }
