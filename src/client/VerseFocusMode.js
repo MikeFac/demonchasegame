@@ -218,6 +218,10 @@
         const verse = session && session.verses[session.index];
         if (!verse) return;
         const isLast = session.index >= session.verses.length - 1;
+        const masteredCount = (window.progressManager &&
+            typeof window.progressManager.getMasteredVerseCount === 'function')
+            ? window.progressManager.getMasteredVerseCount()
+            : 0;
 
         el.innerHTML =
             '<div class="vf-card vf-card--win">' +
@@ -230,6 +234,13 @@
                     ? 'You needed ' + session.mistakes + ' retr' + (session.mistakes === 1 ? 'y' : 'ies') + '. That is how it sticks.'
                     : 'Three clean answers. Well done.') +
                     (session.newlyLearned ? ' Saved to your learned verses.' : '') + '</p>' +
+                (session.newAchievements && session.newAchievements.length
+                    ? '<div class="vf-achievements">' + session.newAchievements.map(function (achievement) {
+                        return '<span class="vf-achievement">Achievement unlocked: ' + escapeHtml(achievement.title) + '</span>';
+                    }).join('') + '</div>'
+                    : '') +
+                '<p class="vf-mastery-count">' + masteredCount +
+                    ' verse' + (masteredCount === 1 ? '' : 's') + ' mastered</p>' +
                 '<button class="vf-primary" data-vf-action="' + (isLast ? 'finish' : 'nextVerse') + '">' +
                     (isLast ? 'Finish session' : 'Next verse') +
                 '</button>' +
@@ -367,7 +378,17 @@
             // verse to the account-wide learned list so it counts in the HUD,
             // syncs to the server, and can appear in review and group stats.
             session.newlyLearned = false;
+            session.newAchievements = [];
             if (learnedRef && window.progressManager &&
+                typeof window.progressManager.recordVerseMastered === 'function') {
+                const result = window.progressManager.recordVerseMastered(learnedRef, {
+                    mistakes: session.mistakes,
+                    category: verse.Category || session.category,
+                    source: 'verse-focus'
+                });
+                session.newlyLearned = result.newlyLearned === true;
+                session.newAchievements = result.achievements || [];
+            } else if (learnedRef && window.progressManager &&
                 typeof window.progressManager.addVerseLearned === 'function') {
                 session.newlyLearned = window.progressManager.addVerseLearned(learnedRef) === true;
             }

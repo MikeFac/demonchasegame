@@ -344,6 +344,24 @@
         return items;
     }
 
+    function getMasteredReviewItems() {
+        const pm = window.progressManager;
+        if (!pm || typeof pm.getMasteredVerses !== 'function') return [];
+        const records = pm.getMasteredVerses() || [];
+        const items = [];
+        records.forEach(function (record) {
+            const reference = record && record.reference;
+            if (!reference) return;
+            const details = getVerseDetails(reference);
+            if (!details || !details.entry) return;
+            items.push(Object.assign({}, details.entry, {
+                Reference: reference,
+                __masteredAt: record.masteredAt || null
+            }));
+        });
+        return items;
+    }
+
     function resetReviewPresentationState() {
         currentReviewMode = 'quality';
         currentReviewVerseIndex = 0;
@@ -677,7 +695,7 @@
             let verseReference;
             let verseDetails;
 
-            if (incorrectAnswerReferences.length == 0) {
+            if (currentReviewMode === 'incorrect' && incorrectAnswerReferences.length == 0) {
                 currentReviewMode = 'quality';
             }
             if (currentReviewMode === 'incorrect') {
@@ -701,6 +719,30 @@
                     entry: reviewItems[currentReviewVerseIndex],
                     discipleshipContent: reviewItems[currentReviewVerseIndex].discipleshipContent || null
                 };
+            } else if (currentReviewMode === 'learned') {
+                const masteredItems = getMasteredReviewItems();
+                if (!masteredItems || masteredItems.length === 0) {
+                    ctx.font = 'bold 16px Arial';
+                    ctx.fillStyle = '#ffffff';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('No mastered verses yet', Viewport.width / 2, 160);
+                    ctx.font = '12px Arial';
+                    ctx.fillStyle = '#b9c9dd';
+                    ctx.fillText('Complete a Verse Focus session to add one.', Viewport.width / 2, 186);
+                    ctx.textAlign = 'left';
+                    return;
+                }
+                if (currentReviewVerseIndex >= masteredItems.length) {
+                    currentReviewVerseIndex = masteredItems.length - 1;
+                }
+                const item = masteredItems[currentReviewVerseIndex];
+                verseReference = item.Reference;
+                verseDetails = {
+                    text: item.Text,
+                    category: item.Category || window.vQuality,
+                    entry: item,
+                    discipleshipContent: item.discipleshipContent || null
+                };
             }
 
             if (verseDetails) {
@@ -710,6 +752,15 @@
                     lastRenderedVerseIndex = currentReviewVerseIndex;
                     currentDiscipleshipPageIndex = 0;
                 }
+                if (currentReviewMode === 'learned') {
+                    const masteredCount = getMasteredReviewItems().length;
+                    ctx.font = 'bold 11px Arial';
+                    ctx.fillStyle = '#ffd45a';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('MY VERSES  ·  ' + masteredCount + ' MASTERED', Viewport.width / 2, 76);
+                    ctx.textAlign = 'left';
+                }
+
                 let discipleshipPageState = null;
                 if (verseDetails.discipleshipContent) {
                     discipleshipPageState = displayReviewDiscipleshipEntry(verseReference, verseDetails);
@@ -897,12 +948,20 @@
             ? QUALITIES 
             : Object.keys(organizedVerses);
         const currentCategory = window.vQuality;
+        const pickerEntries = [{ id: '__learned', label: '★ My Verses' }].concat(
+            categories.map(function (category) {
+                return {
+                    id: category,
+                    label: (typeof tCategory === 'function') ? tCategory(category) : category
+                };
+            })
+        );
         const padding = 10;
         const itemH = 32;
         const cols = 2;
         const itemSpacing = 6;
         const panelW = 280;
-        const rows = Math.ceil(categories.length / cols);
+        const rows = Math.ceil(pickerEntries.length / cols);
         const colWidth = (panelW - padding * 2 - itemSpacing * (cols - 1)) / cols;
         const panelH = padding + rows * (itemH + itemSpacing) + padding + 30;
 
@@ -929,22 +988,27 @@
         ctx.fillText(t('ui.selectCategory'), panelX + panelW / 2, panelY + 22);
         ctx.textAlign = 'left';
 
-        // Category items in 2-column grid
-        categories.forEach((cat, idx) => {
+        // Review entries in 2-column grid: My Verses first, then categories.
+        pickerEntries.forEach((entry, idx) => {
             const col = idx % cols;
             const row = Math.floor(idx / cols);
             const itemX = panelX + padding + col * (colWidth + itemSpacing);
             const itemY = panelY + 30 + padding + row * (itemH + itemSpacing);
-            const isActive = cat === currentCategory;
+            const isLearned = entry.id === '__learned';
+            const isActive = isLearned
+                ? currentReviewMode === 'learned'
+                : (currentReviewMode !== 'learned' && entry.id === currentCategory);
 
             // Item background
-            ctx.fillStyle = isActive ? 'rgba(74, 144, 226, 0.4)' : 'rgba(255, 255, 255, 0.08)';
+            ctx.fillStyle = isActive
+                ? (isLearned ? 'rgba(255, 212, 90, 0.25)' : 'rgba(74, 144, 226, 0.4)')
+                : 'rgba(255, 255, 255, 0.08)';
             ctx.beginPath();
             ctx.roundRect(itemX, itemY, colWidth, itemH, 6);
             ctx.fill();
 
             if (isActive) {
-                ctx.strokeStyle = '#4a90e2';
+                ctx.strokeStyle = isLearned ? '#ffd45a' : '#4a90e2';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.roundRect(itemX, itemY, colWidth, itemH, 6);
@@ -952,10 +1016,9 @@
             }
 
             // Item text
-            ctx.fillStyle = isActive ? '#4a90e2' : '#ffffff';
+            ctx.fillStyle = isActive ? (isLearned ? '#ffd45a' : '#4a90e2') : '#ffffff';
             ctx.font = isActive ? 'bold 13px Arial' : '13px Arial';
-            const displayName = (typeof tCategory === 'function') ? tCategory(cat) : cat;
-            ctx.fillText(displayName, itemX + 8, itemY + itemH / 2 + 4);
+            ctx.fillText(entry.label, itemX + 8, itemY + itemH / 2 + 4);
         });
     }
 
@@ -1008,20 +1071,21 @@
             const categories = (typeof QUALITIES !== 'undefined' && QUALITIES.length > 0) 
                 ? QUALITIES 
                 : Object.keys(organizedVerses);
+            const pickerEntries = ['__learned'].concat(categories);
             const padding = 10;
             const itemH = 32;
             const cols = 2;
             const itemSpacing = 6;
             const panelW = 280;
-            const rows = Math.ceil(categories.length / cols);
+            const rows = Math.ceil(pickerEntries.length / cols);
             const colWidth = (panelW - padding * 2 - itemSpacing * (cols - 1)) / cols;
             const panelH = padding + rows * (itemH + itemSpacing) + padding + 30;
 
             const panelX = (Viewport.width - panelW) / 2;
             const panelY = Math.max(30, (Viewport.height - panelH) / 2);
 
-            // Check if click is inside a category item
-            for (let idx = 0; idx < categories.length; idx++) {
+            // Check if click is inside a picker item
+            for (let idx = 0; idx < pickerEntries.length; idx++) {
                 const col = idx % cols;
                 const row = Math.floor(idx / cols);
                 const itemX = panelX + padding + col * (colWidth + itemSpacing);
@@ -1029,10 +1093,16 @@
 
                 if (clickedX >= itemX && clickedX <= itemX + colWidth &&
                     clickedY >= itemY && clickedY <= itemY + itemH) {
-                    // Category selected
-                    window.vQuality = categories[idx];
-                    resetReviewPresentationState();
-                    displayReviewVerseScreen();
+                    if (pickerEntries[idx] === '__learned') {
+                        resetReviewPresentationState();
+                        currentReviewMode = 'learned';
+                        currentReviewVerseIndex = 0;
+                        displayReviewVerseScreen();
+                    } else {
+                        window.vQuality = pickerEntries[idx];
+                        resetReviewPresentationState();
+                        displayReviewVerseScreen();
+                    }
                     return;
                 }
             }
@@ -1133,6 +1203,9 @@
                     } else if (currentReviewMode === 'quality') {
                         currentReviewVerseIndex = Math.max(currentReviewVerseIndex - 1, 0);
                         currentDiscipleshipPageIndex = 0;
+                    } else if (currentReviewMode === 'learned') {
+                        currentReviewVerseIndex = Math.max(currentReviewVerseIndex - 1, 0);
+                        currentDiscipleshipPageIndex = 0;
                     }
                     stopAudio();
                     clearRepeatTimer();
@@ -1156,6 +1229,10 @@
                     } else if (currentReviewMode === 'quality') {
                         const reviewItems = getReviewItemsForCurrentCategory();
                         currentReviewVerseIndex = Math.min(currentReviewVerseIndex + 1, reviewItems.length - 1);
+                        currentDiscipleshipPageIndex = 0;
+                    } else if (currentReviewMode === 'learned') {
+                        const learnedItems = getMasteredReviewItems();
+                        currentReviewVerseIndex = Math.min(currentReviewVerseIndex + 1, Math.max(0, learnedItems.length - 1));
                         currentDiscipleshipPageIndex = 0;
                     }
                     stopAudio();
@@ -1499,7 +1576,9 @@
         ctx.roundRect(catX, catY, catW, pillH, 15);
         ctx.stroke();
 
-        const categoryLabel = (typeof tCategory === 'function') ? tCategory(window.vQuality) : window.vQuality;
+        const categoryLabel = currentReviewMode === 'learned'
+            ? 'My Verses'
+            : ((typeof tCategory === 'function') ? tCategory(window.vQuality) : window.vQuality);
         drawCenteredFittedText(
             categoryLabel + ' ▾',
             catX + catW / 2,
@@ -1565,6 +1644,9 @@
     function getCurrentVerseReference() {
         if (currentReviewMode === 'incorrect') {
             return incorrectAnswerReferences[currentReviewVerseIndex];
+        } else if (currentReviewMode === 'learned') {
+            const learnedItems = getMasteredReviewItems();
+            return learnedItems[currentReviewVerseIndex] ? learnedItems[currentReviewVerseIndex].Reference : null;
         } else if (currentReviewMode === 'quality') {
             const reviewItems = getReviewItemsForCurrentCategory();
             return reviewItems[currentReviewVerseIndex] ? reviewItems[currentReviewVerseIndex].Reference : null;
@@ -1588,6 +1670,9 @@
         restoreGameState,
         stopAudio,
         convertRef,
-        playAudio
+        playAudio,
+        getMasteredReviewItems,
+        getCurrentReviewMode: function () { return currentReviewMode; },
+        getCurrentVerseReference
     };
 })();

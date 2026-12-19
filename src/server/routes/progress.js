@@ -90,6 +90,65 @@ router.post('/sync', requireAuth, async (req, res) => {
         ]);
         dbProgress.versesLearned = Array.from(versesLearned);
 
+        // 7. Mastered verses (keyed by reference). Counts are maxima so repeated
+        // syncs are idempotent; the first mastery date is preserved.
+        const clientMastered = (clientProgress.masteredVerses &&
+            typeof clientProgress.masteredVerses === 'object' &&
+            !Array.isArray(clientProgress.masteredVerses))
+            ? clientProgress.masteredVerses
+            : {};
+        const currentMastered = (dbProgress.masteredVerses &&
+            typeof dbProgress.masteredVerses === 'object' &&
+            !Array.isArray(dbProgress.masteredVerses))
+            ? Object.assign({}, dbProgress.masteredVerses)
+            : {};
+        Object.keys(clientMastered).forEach((reference) => {
+            const incoming = clientMastered[reference] || {};
+            const existing = currentMastered[reference] || {};
+            currentMastered[reference] = {
+                reference: reference,
+                masteredAt: existing.masteredAt || incoming.masteredAt || new Date().toISOString(),
+                lastMasteredAt: incoming.lastMasteredAt || existing.lastMasteredAt || new Date().toISOString(),
+                count: Math.max(existing.count || 0, incoming.count || 1),
+                mistakes: Math.max(existing.mistakes || 0, incoming.mistakes || 0),
+                category: incoming.category || existing.category || '',
+                language: incoming.language || existing.language || 'en',
+                source: incoming.source || existing.source || 'verse-focus'
+            };
+        });
+        dbProgress.masteredVerses = currentMastered;
+        if (typeof dbProgress.markModified === 'function') dbProgress.markModified('masteredVerses');
+
+        // 8. Achievements: never revoke; earliest unlock time wins. The server
+        // re-checks the milestone thresholds so a stale client cannot lose or
+        // duplicate an award.
+        const achievementMap = new Map();
+        const addAchievement = (item) => {
+            if (!item) return;
+            const id = typeof item === 'string' ? item : item.id;
+            if (!id) return;
+            const unlockedAt = (typeof item === 'object' && item.unlockedAt)
+                ? new Date(item.unlockedAt)
+                : new Date();
+            const existing = achievementMap.get(id);
+            if (!existing || unlockedAt < existing.unlockedAt) {
+                achievementMap.set(id, { id, unlockedAt });
+            }
+        };
+        (dbProgress.achievements || []).forEach(addAchievement);
+        (clientProgress.achievements || []).forEach(addAchievement);
+        const masteryCount = Object.keys(currentMastered).length;
+        [
+            ['first-verse', 1],
+            ['five-verses', 5],
+            ['ten-verses', 10]
+        ].forEach(([id, threshold]) => {
+            if (masteryCount >= threshold && !achievementMap.has(id)) {
+                achievementMap.set(id, { id, unlockedAt: new Date() });
+            }
+        });
+        dbProgress.achievements = Array.from(achievementMap.values());
+
         dbProgress.lastSyncedAt = new Date();
         dbProgress.syncVersion = (dbProgress.syncVersion || 0) + 1;
 

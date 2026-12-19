@@ -16,7 +16,9 @@ const PlayerProgressSchema = new Schema({
   missionStars: { type: Map, of: Number },   // missionId → stars (1-3)
   
   // Verse learning progress
-  versesLearned: [String],                    // verse references mastered
+  versesLearned: [String],                    // verse references seen as learned
+  masteredVerses: { type: Schema.Types.Mixed, default: {} }, // ref -> mastery evidence
+  achievements: [{ id: String, unlockedAt: Date }],
   verseAttempts: { type: Map, of: Number },   // verseRef → attempt count
   dailyChallengeStreak: { type: Number, default: 0 },
   lastDailyChallengeDate: String,
