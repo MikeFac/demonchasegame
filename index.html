@@ -42,13 +42,14 @@
       height: 100dvh;
       overflow: hidden;
       background: radial-gradient(circle, #6a7a8e 0%, #4a5a6e 100%); /* Premium gradient */
-      padding: 5px;
+      padding: 0;
     }
 
     canvas {
       border: 1px solid black;
       display: none;
       max-width: 100vw;
+      box-sizing: border-box;
       overflow-x: hidden;
     }
 
@@ -331,6 +332,15 @@
       pointer-events: none;
     }
 
+    #menuScreen .icon-btn--wide {
+      grid-column: span 2;
+      aspect-ratio: 2 / 1;
+    }
+
+    #menuScreen .icon-btn--wide img {
+      object-fit: cover;
+    }
+
     #menuScreen .icon-btn--featured {
       border-color: rgba(255, 212, 90, 0.45);
       box-shadow: 0 0 0 1px rgba(255, 212, 90, 0.15), 0 0 20px rgba(255, 180, 40, 0.12);
@@ -355,30 +365,6 @@
       letter-spacing: 0.06em;
       line-height: 1.2;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-      pointer-events: none;
-    }
-
-    /* Six reserved sockets keep the 4x4 rhythm without inventing fake modes. */
-    #menuScreen .menu-slot-locked {
-      background: rgba(255, 255, 255, 0.012);
-      border: 1px dashed rgba(255, 255, 255, 0.07);
-      color: rgba(255, 255, 255, 0.13);
-      font-size: 1.1rem;
-      font-weight: 300;
-      cursor: default;
-      box-shadow: none;
-      animation: none;
-    }
-
-    #menuScreen .menu-slot-locked:hover {
-      transform: none;
-      background: rgba(255, 255, 255, 0.02);
-      border-color: rgba(255, 255, 255, 0.09);
-      box-shadow: none;
-    }
-
-    #menuScreen .menu-slot-locked span {
-      line-height: 1;
       pointer-events: none;
     }
 
@@ -2009,21 +1995,14 @@
         <span class="icon-label">Groups</span>
       </button>
 
-      <button id="btnSettings" class="icon-btn" data-menu-key="options" title="Options" aria-label="Options">
+      <button id="btnSettings" class="icon-btn icon-btn--wide" data-menu-key="options" title="Options" aria-label="Options">
         <img src="images/menu/options_icon.png?v=1.0" alt="">
         <span class="icon-label">Options</span>
       </button>
-      <button id="btnInstructions" class="icon-btn" data-menu-key="help" title="How to Play" aria-label="How to Play">
+      <button id="btnInstructions" class="icon-btn icon-btn--wide" data-menu-key="help" title="How to Play" aria-label="How to Play">
         <img src="images/menu/instructions_icon.png?v=1.0" alt="">
         <span class="icon-label">Help</span>
       </button>
-      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
-      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
-
-      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
-      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
-      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
-      <div class="icon-btn menu-slot-locked" title="More modes coming soon" aria-hidden="true"><span>+</span></div>
     </div>
 
     <!-- Enlarged icon preview: tap an icon, decide, then play -->
@@ -2415,7 +2394,7 @@
     <canvas id="gameCanvas" width="800" height="600"></canvas>
   </div>
 
-  <script src="src/client/i18n.js?v=1.9"></script>
+  <script src="src/client/i18n.js?v=1.10"></script>
   <script>
     I18n.loadSync();
     I18n.updateDOM();
@@ -2489,20 +2468,20 @@
   <script src="src/client/LocalNetwork.js?v=1.03"></script>
   <script src="src/client/Viewport.js?v=1.0"></script>
   <script src="src/client/VisualJuice.js?v=1.0"></script>
-  <script src="src/client/UILayout.js?v=2.13"></script>
+  <script src="src/client/UILayout.js?v=2.14"></script>
   <script src="src/client/MusicManager.js?v=1.1"></script>
   <script src="src/client/SoundEffects.js?v=2.1"></script>
   <script src="src/client/VerseSongService.js?v=1.1"></script>
   <script src="src/client/ModeManager.js?v=1.0"></script>
   <script src="src/client/TerrainThemes.js?v=1.3"></script>
   <script src="src/client/WallRects.js?v=1.3"></script>
-  <script src="src/client/Renderer.js?v=2.61"></script>
+  <script src="src/client/Renderer.js?v=2.67"></script>
   <script src="src/client/WaveRenderer.js?v=1.1"></script>
   <script src="src/client/WaveGameLauncher.js?v=1.0"></script>
   <script src="src/client/ScriptureMazeRenderer.js?v=1.1"></script>
   <script src="src/client/ScriptureMazeLauncher.js?v=1.1"></script>
-  <script src="src/client/InputHandler.js?v=2.34"></script>
-    <script src="src/client/Renderer3D.js?v=2.4"></script>
+  <script src="src/client/InputHandler.js?v=2.35"></script>
+    <script src="src/client/Renderer3D.js?v=2.5"></script>
     <script src="src/client/InputHandler3D.js?v=2.1"></script>
   <script type="importmap">
     {
@@ -2517,7 +2496,7 @@
   <script src="src/client/worlds/WorldComposer.js?v=1.1"></script>
   <script src="src/client/worlds/EnvironmentGeometry.js?v=2.3"></script>
   <script src="src/client/worlds/EnvironmentLayer.js?v=1.1"></script>
-  <script src="src/client/RendererThreeJS.js?v=1.41"></script>
+  <script src="src/client/RendererThreeJS.js?v=1.44"></script>
   <script src="src/client/Network.js?v=2.09"></script>
   <script src="src/client/ShareManager.js?v=1.1"></script>
   <script src="src/client/ReviewMode.js?v=2.31"></script>
@@ -2532,7 +2511,7 @@
   <script src="src/client/OverlandRenderer.js?v=1.15"></script>
   <script src="src/client/TrueFalseBank.js?v=1.0"></script>
   <script src="src/client/NeedQuizMode.js?v=1.4"></script>
-  <script src="src/client/QuizManager.js?v=2.19"></script>
+  <script src="src/client/QuizManager.js?v=2.24"></script>
   <script src="src/client/MenuController.js?v=1.7"></script>
   <script src="src/client/VerseFocusMode.js?v=1.12"></script>
   <script src="src/client/VerseTestScreen.js"></script>
@@ -2709,7 +2688,7 @@
       }
     }
   </script>
-  <script src="game.js?v=3.56"></script>
+  <script src="game.js?v=3.58"></script>
   <script>
     // Register service worker for PWA offline support
     if ('serviceWorker' in navigator) {
@@ -2891,28 +2870,8 @@
         setTimeout(open, 250);
       }
 
-      // Recommend the tutorial to players who have not read it yet. Skip
-      // direct-to-game launches (lobby rooms, learn deeplinks, ad traffic).
-      const autoStartsFromUrl = captureParams.has('room') ||
-        captureParams.has('mode') ||
-        captureParams.get('play') === '1' ||
-        captureParams.has('capture');
-      if (!autoStartsFromUrl) {
-        setTimeout(function () {
-          if (localStorage.getItem('hasSeenTutorial')) return;
-          try {
-            if (sessionStorage.getItem('tutorialRecommendationDismissed') === 'true') return;
-          } catch (e) {
-            // ignore storage failures
-          }
-          if (overlay.classList.contains('visible')) return;
-          const menuScreen = document.getElementById('menuScreen');
-          if (menuScreen && menuScreen.style.display === 'none') return;
-          const settingsContainer = document.getElementById('settingsContainer');
-          if (settingsContainer && settingsContainer.style.display === 'block') return;
-          showRecommendation();
-        }, 3600);
-      }
+      // The tutorial is one tap away in Help. Do not auto-open a blocking
+      // modal over the menu: it intercepted clicks 3.6 s after load.
     })();
 
     // --- Authentication & Sync Integration ---

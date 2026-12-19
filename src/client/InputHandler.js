@@ -474,7 +474,7 @@ class InputHandler {
             const letterBtnHeight = 24;
             const letterBtnWidth = 44;
             const letterBtnSpacing = 5;
-            const letterY = Viewport.height - letterBtnHeight - 6;
+            const letterY = Viewport.height - letterBtnHeight - 18;
 
             const letterButtons = currentQuiz.letterOptions || [];
             const totalButtonsWidth = letterButtons.length * letterBtnWidth + (letterButtons.length - 1) * letterBtnSpacing;

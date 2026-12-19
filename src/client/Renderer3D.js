@@ -442,10 +442,12 @@ class Renderer3D extends Renderer {
             if (quizLayout.buttons && quizLayout.buttons.length) {
                 quizTop = quizLayout.buttons[0].y - 8;
             }
-        } else if (typeof currentQuiz !== 'undefined' && currentQuiz && currentQuiz.bankQuestion) {
-            // Comprehension panels are taller than the standard quiz block;
-            // lift the touch controls above them.
-            quizTop = Math.min(quizTop, Viewport.height - 300);
+        } else if (typeof currentQuiz !== 'undefined' && currentQuiz
+            && typeof UILayout !== 'undefined' && UILayout.getQuizSheetRect) {
+            // Pin the touch controls above the opaque quiz sheet so they never
+            // sit on top of the question or the demon.
+            const sheet = UILayout.getQuizSheetRect(currentQuiz, Viewport.width, Viewport.height);
+            if (sheet) quizTop = sheet.y - 8;
         }
         const controls = get3DControlLayout(this.canvas, this.QUALITY_LINE_HEIGHT, this.viewMode, quizTop);
         const firstPerson = this.viewMode === 'first-person';

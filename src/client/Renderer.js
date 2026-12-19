@@ -1238,6 +1238,15 @@ class Renderer {
                 arrowTo = { x: worldMarker.x, y: worldMarker.y - 10 };
             }
         } else if (guide.target === 'answers') {
+            const answerSheet = (typeof currentQuiz !== 'undefined' && currentQuiz
+                && typeof UILayout !== 'undefined' && UILayout.getQuizSheetRect)
+                ? UILayout.getQuizSheetRect(currentQuiz, Viewport.width, Viewport.height)
+                : null;
+            if (answerSheet) {
+                // The sheet carries its own mode label and cloze instruction;
+                // a floating coach here would sit on the controls and the demon.
+                return;
+            }
             targetRect = { x: 8, y: Viewport.height - this.ANSWER_SECTION_HEIGHT - 8, width: Viewport.width - 16, height: this.ANSWER_SECTION_HEIGHT + 2 };
             const answerGuideY = Math.max(this.QUALITY_LINE_HEIGHT + layout.answersBox.minTopOffset, Viewport.height - layout.answersBox.safeBottomOffset);
             box = {
@@ -3254,7 +3263,7 @@ class Renderer {
         this.ctx.shadowBlur = 0;
     }
 
-    displayBankQuestion(quiz) {
+    displayBankQuestion(quiz, sheet) {
         if (!quiz) return;
         const ctx = this.ctx;
         const W = Viewport.width;
@@ -3266,7 +3275,9 @@ class Renderer {
         const buttonY = UILayout.getQuizButtonY(H);
         const optionLayout = UILayout.getQuizOptionLayout(ctx, quiz, W, H);
         const panelBottom = optionLayout ? optionLayout.labelTop - 6 : buttonY - 8;
-        const topLimit = (UILayout.playableTop || 69) + 6;
+        const topLimit = sheet
+            ? Math.max((UILayout.playableTop || 69) + 6, sheet.y + sheet.headerHeight)
+            : (UILayout.playableTop || 69) + 6;
 
         ctx.save();
         ctx.textAlign = 'left';
@@ -3341,7 +3352,7 @@ class Renderer {
         this.displayQuizOptions(quiz);
     }
 
-    displayBankReveal(quiz) {
+    displayBankReveal(quiz, sheet) {
         if (!quiz) return;
         const ctx = this.ctx;
         const W = Viewport.width;
@@ -3351,7 +3362,9 @@ class Renderer {
         const innerX = panelX + 12;
         const innerW = panelW - 24;
         const panelBottom = H - 10;
-        const topLimit = (UILayout.playableTop || 69) + 6;
+        const topLimit = sheet
+            ? Math.max((UILayout.playableTop || 69) + 6, sheet.y + sheet.headerHeight)
+            : (UILayout.playableTop || 69) + 6;
 
         ctx.save();
         ctx.textAlign = 'left';
@@ -3431,6 +3444,93 @@ class Renderer {
         ctx.restore();
     }
 
+    _quizSheetKicker(quiz) {
+        const mode = quiz && quiz.mode;
+        let key = 'quiz.sheetKickerVerse';
+        if (quiz && quiz.bankQuestion) key = 'quiz.sheetKickerTrueFalse';
+        else if (mode === 'true_false') key = 'quiz.sheetKickerTrueFalse';
+        else if (mode === 'cloze') key = 'quiz.sheetKickerCloze';
+        else if (mode === 'missing_word') key = 'quiz.sheetKickerMissing';
+        else if (mode === 'first_letter') key = 'quiz.sheetKickerFirstLetter';
+        else if (mode === 'category_match') key = 'quiz.sheetKickerCategory';
+        return typeof t === 'function' ? t(key) : 'VERSE CHALLENGE';
+    }
+
+    /**
+     * Draw the opaque bottom sheet that every quiz sits on. The world behind
+     * it is dimmed with a short scrim so text never lands on bright sand,
+     * snow or lava. Returns the shared rect used by the content renderers.
+     */
+    _drawQuizSheet(quiz) {
+        if (!quiz || typeof UILayout === 'undefined' || !UILayout.getQuizSheetRect) return null;
+        const rect = UILayout.getQuizSheetRect(quiz, Viewport.width, Viewport.height);
+        if (!rect) return null;
+
+        const ctx = this.ctx;
+        const W = Viewport.width;
+        const H = Viewport.height;
+        const scrimHeight = Math.min(90, Math.max(48, Math.round(rect.height * 0.3)));
+
+        ctx.save();
+
+        // Soft scrim over the world immediately above the sheet.
+        const scrim = ctx.createLinearGradient(0, rect.y - scrimHeight, 0, rect.y + 2);
+        scrim.addColorStop(0, 'rgba(5, 9, 16, 0)');
+        scrim.addColorStop(0.65, 'rgba(5, 9, 16, 0.38)');
+        scrim.addColorStop(1, 'rgba(5, 9, 16, 0.62)');
+        ctx.fillStyle = scrim;
+        ctx.fillRect(0, rect.y - scrimHeight, W, scrimHeight + 2);
+
+        // Opaque sheet. Extend below the canvas edge so the bottom corners do
+        // not read as a floating card.
+        const sheet = ctx.createLinearGradient(0, rect.y, 0, H);
+        sheet.addColorStop(0, '#121c31');
+        sheet.addColorStop(1, '#0a101d');
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(0, rect.y, W, H - rect.y + 18, rect.radius);
+        } else {
+            ctx.rect(0, rect.y, W, H - rect.y + 18);
+        }
+        ctx.fillStyle = sheet;
+        ctx.fill();
+
+        // Top hairline + a warm accent so the sheet reads as a deliberate UI
+        // layer rather than a hole in the world.
+        ctx.fillStyle = 'rgba(255, 209, 102, 0.32)';
+        ctx.fillRect(0, rect.y, W, 1);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.fillRect(0, rect.y + 1, W, 1);
+
+        // Header: mode kicker (left) and verse reference (right).
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = 'bold 10px Arial';
+        ctx.fillStyle = '#f5c451';
+        ctx.fillText(String(this._quizSheetKicker(quiz) || '').toUpperCase(), 14, rect.y + 15);
+
+        const reference = quiz.verseReference || quiz.correctAnswerReference || '';
+        if (reference) {
+            ctx.textAlign = 'right';
+            ctx.font = '10px Arial';
+            ctx.fillStyle = '#8fa3cc';
+            ctx.fillText(reference, W - 14, rect.y + 15);
+            ctx.textAlign = 'left';
+        }
+
+        if (quiz.mode === 'cloze' && typeof t === 'function') {
+            ctx.font = '11px Arial';
+            ctx.fillStyle = '#c7d2ea';
+            ctx.fillText(t('quiz.sheetHintCloze'), 14, rect.y + 33);
+        }
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+        ctx.fillRect(12, rect.y + rect.headerHeight - 7, W - 24, 1);
+
+        ctx.restore();
+        return rect;
+    }
+
     displayBibleVerse(verseText, verseReference, quiz, correctReference) {
         // Reference-comparison quizzes render their own panel. Do not show the
         // correct reference above the question before the player answers.
@@ -3439,14 +3539,19 @@ class Renderer {
             return;
         }
 
+        // Every quiz sits on one shared opaque sheet so the world can never
+        // bleed through the question text. Which-verse-fits draws its own
+        // compact strip and is intentionally left alone.
+        const sheet = quiz ? this._drawQuizSheet(quiz) : null;
+
         if (quiz && quiz.mode === 'cloze') {
-            this.displayClozeOptions(quiz);
+            this.displayClozeOptions(quiz, sheet);
             return;
         }
 
         if (quiz && quiz.bankQuestion) {
-            if (quiz.showBankReveal) this.displayBankReveal(quiz);
-            else this.displayBankQuestion(quiz);
+            if (quiz.showBankReveal) this.displayBankReveal(quiz, sheet);
+            else this.displayBankQuestion(quiz, sheet);
             return;
         }
 
@@ -3460,7 +3565,7 @@ class Renderer {
         const leftPadding = 14;
         const rightPadding = 7;
         const maxWidth = Viewport.width - leftPadding - rightPadding;
-        const startY = Viewport.height - 118;
+        const startY = sheet ? sheet.contentTop : Viewport.height - 118;
         const usesStandardOptions = !!(quiz &&
             quiz.mode !== 'need_comparison' &&
             !this._isDiscipleshipGridQuiz(quiz));
@@ -3495,6 +3600,9 @@ class Renderer {
             truncated = true;
         }
 
+        const textBlockHeight = chosenLines.length * chosenLineHeight;
+        const centeredStartY = startY + Math.max(0, (bottomLimit - startY - textBlockHeight - 22) * 0.38);
+
         this.ctx.font = `bold ${chosenFontSize}px Arial`;
         this.ctx.fillStyle = '#ffffff';
         for (let i = 0; i < chosenLines.length; i++) {
@@ -3502,14 +3610,17 @@ class Renderer {
             if (truncated && i === chosenLines.length - 1) {
                 line = this._addEllipsisToFit(line, maxWidth);
             }
-            this.ctx.fillText(line, leftPadding, startY + i * chosenLineHeight);
+            this.ctx.fillText(line, leftPadding, centeredStartY + i * chosenLineHeight);
         }
 
-        const referenceY = startY + chosenLines.length * chosenLineHeight;
-        const drawnReferenceY = Math.min(referenceY, Viewport.height - 28);
-        this.ctx.fillStyle = '#cccccc';
-        this.ctx.font = '14px Arial';
-        this.ctx.fillText(effectiveReference, leftPadding, drawnReferenceY);
+        const referenceY = centeredStartY + textBlockHeight;
+        const referenceLimit = sheet ? Math.min(Viewport.height - 46, sheet.y + sheet.height - 40) : Viewport.height - 28;
+        const drawnReferenceY = Math.min(referenceY, referenceLimit);
+        if (!sheet) {
+            this.ctx.fillStyle = '#cccccc';
+            this.ctx.font = '14px Arial';
+            this.ctx.fillText(effectiveReference, leftPadding, drawnReferenceY);
+        }
 
         if (correctReference && correctReference !== effectiveReference) {
             let correctLabel = '';
@@ -3537,7 +3648,7 @@ class Renderer {
         }
     }
 
-    displayClozeOptions(quiz, verseLineCount) {
+    displayClozeOptions(quiz, sheet) {
         const qo = UILayout.quizOptions;
         const leftPadding = qo.startX;
         const rightPadding = qo.rightPadding || 7;
@@ -3547,11 +3658,13 @@ class Renderer {
         const letterBtnHeight = 24;
         const letterBtnWidth = 44;
         const letterBtnSpacing = 5;
-        const letterY = Viewport.height - letterBtnHeight - 6;
+        // Keep the row clear of the home indicator / bottom edge.
+        const letterY = Viewport.height - letterBtnHeight - 18;
         const lineHeight = 22;
-        const maxLines = 4;
-        // Text starts above the buttons with enough room
-        const clozeStartY = letterY - 8 - (maxLines * lineHeight);
+        const maxLines = 6;
+        // Text starts just under the sheet header, not against the top edge.
+        const clozeStartY = sheet ? sheet.contentTop : letterY - 8 - (4 * lineHeight);
+        const availableLines = Math.max(2, Math.floor((letterY - 12 - clozeStartY) / lineHeight));
 
         this.ctx.save();
         this.ctx.textAlign = 'left';
@@ -3567,8 +3680,15 @@ class Renderer {
         const maxTextWidth = canvasWidth - leftPadding - rightPadding;
         const lines = this.wrapText(displayText, maxTextWidth);
 
-        let textY = clozeStartY;
-        for (let i = 0; i < lines.length && i < maxLines; i++) {
+        // Center short verses in the sheet instead of leaving all the slack
+        // between the text and the letter row.
+        const textAreaBottom = letterY - 12;
+        const textBlockHeight = Math.min(lines.length, Math.min(maxLines, availableLines)) * lineHeight;
+        const textStartY = sheet
+            ? Math.max(sheet.contentTop, sheet.contentTop + Math.max(0, (textAreaBottom - sheet.contentTop - textBlockHeight) * 0.42))
+            : clozeStartY;
+        let textY = textStartY;
+        for (let i = 0; i < lines.length && i < Math.min(maxLines, availableLines); i++) {
             this.ctx.fillText(lines[i], leftPadding, textY);
             textY += lineHeight;
         }

@@ -162,7 +162,9 @@ const UILayout = (function () {
             spacing: 7,
             startX: 14,  // Doubled from 7px for better mobile readability
             rightPadding: 7,  // Right-side padding constraint
-            bottomOffset: 23
+            // Leave room for the home indicator and the quiz sheet's
+            // bottom inset instead of drawing buttons against the edge.
+            bottomOffset: 36
         },
 
         // Inventory button (floating "i" icon) - moved to LEFT side under top bars
@@ -374,6 +376,44 @@ const UILayout = (function () {
                 labelTop: labelTop,
                 labelBottom: labelBottom,
                 buttons: buttons
+            };
+        },
+
+        /**
+         * Shared geometry for the opaque quiz sheet used by the 2D, 2.5D and
+         * 3D renderers. Returns null for modes that draw their own panel
+         * (the which-verse-fits strip), so callers can skip the sheet.
+         *
+         * The sheet is bottom-anchored, covers the full width and adapts its
+         * height to the quiz type. `contentTop` is where quiz text may start;
+         * the header (kicker + reference + cloze hint) lives above it.
+         */
+        getQuizSheetRect(quiz, canvasWidth, canvasHeight) {
+            if (!quiz) return null;
+            if (quiz.mode === 'need_comparison') return null;
+            const W = canvasWidth;
+            const H = canvasHeight;
+            let height;
+            if (quiz.bankQuestion) {
+                height = Math.max(290, Math.min(390, Math.round(H * 0.42)));
+            } else if (quiz.mode === 'cloze') {
+                height = Math.max(220, Math.min(320, Math.round(H * 0.30)));
+            } else {
+                height = Math.max(250, Math.min(350, Math.round(H * 0.34)));
+            }
+            // Never eat more than the lower two-thirds of a short screen.
+            if (H < 620) height = Math.min(height, Math.max(190, H - 300));
+            const y = Math.max((this.playableTop || 66) + 84, H - height);
+            const isCloze = quiz.mode === 'cloze';
+            const headerHeight = isCloze ? 54 : 44;
+            return {
+                x: 0,
+                y: y,
+                width: W,
+                height: H - y,
+                radius: 16,
+                headerHeight: headerHeight,
+                contentTop: y + headerHeight + 8
             };
         },
 

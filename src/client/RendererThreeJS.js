@@ -107,6 +107,8 @@ class RendererThreeJS extends Renderer3D {
         this.assetManifest = null;
         this.assetPrototypes = new Map();
         this.assetLoadFailures = new Map();
+        this.assetLoading = new Map();
+        this.assetManifestPromise = null;
         this.animationMixers = new Set();
         this.assetRevision = 0;
         this.shotTracers = [];
@@ -127,7 +129,7 @@ class RendererThreeJS extends Renderer3D {
         this._syncCanvasLayers();
 
         this.gltfLoader = window.GLTFLoader ? new window.GLTFLoader() : null;
-        this._loadAssetManifest();
+        this._loadAssetManifest().then(() => this._ensureAuthoredAsset('player.default'));
         window.lowPoly3DRenderer = this;
         window.render_game_to_text = () => JSON.stringify(this.debugState || {
             mode: 'low-poly-3d',
@@ -222,20 +224,51 @@ class RendererThreeJS extends Renderer3D {
         this.ctx.restore();
     }
 
-    async _loadAssetManifest() {
-        if (!this.gltfLoader) return;
-        try {
-            const response = await fetch('/assets/3d/manifest.json', { cache: 'no-cache' });
-            if (!response.ok) throw new Error(`manifest HTTP ${response.status}`);
-            this.assetManifest = await response.json();
-            const loadJobs = Object.entries(this.assetManifest.assets || {})
-                .filter(([, config]) => config && config.source)
-                .map(([assetKey, config]) => this._loadAuthoredAsset(assetKey, config));
-            await Promise.allSettled(loadJobs);
-        } catch (error) {
-            this.assetLoadFailures.set('manifest', error.message);
-            console.warn('Low-poly 3D assets will use procedural fallbacks:', error);
-        }
+    _loadAssetManifest() {
+        if (this.assetManifestPromise) return this.assetManifestPromise;
+        this.assetManifestPromise = (async () => {
+            if (!this.gltfLoader) return;
+            try {
+                const response = await fetch('/assets/3d/manifest.json', { cache: 'no-cache' });
+                if (!response.ok) throw new Error(`manifest HTTP ${response.status}`);
+                this.assetManifest = await response.json();
+                // Do not preload every model. Demons are 5-7 MB each; pulling
+                // all 18 (95 MB) up front made cold 3D starts unusable. The
+                // player is loaded below; each demon loads on first spawn.
+            } catch (error) {
+                this.assetLoadFailures.set('manifest', error.message);
+                console.warn('Low-poly 3D assets will use procedural fallbacks:', error);
+            }
+        })();
+        return this.assetManifestPromise;
+    }
+
+    _ensureAuthoredAsset(assetKey) {
+        if (!assetKey || !this.gltfLoader) return Promise.resolve(null);
+        if (this.assetPrototypes.has(assetKey)) return Promise.resolve(this.assetPrototypes.get(assetKey));
+        if (this.assetLoading.has(assetKey)) return this.assetLoading.get(assetKey);
+        // A failed model must not be retried every frame while the demon is
+        // close; keep the procedural fallback for this session.
+        if (this.assetLoadFailures.has(assetKey)) return Promise.resolve(null);
+
+        const load = this._loadAssetManifest().then(() => {
+            const config = this.assetManifest && this.assetManifest.assets
+                ? this.assetManifest.assets[assetKey]
+                : null;
+            if (!config || !config.source) return null;
+            return this._loadAuthoredAsset(assetKey, config).catch(() => null);
+        }).catch(() => null).finally(() => {
+            this.assetLoading.delete(assetKey);
+        });
+
+        this.assetLoading.set(assetKey, load);
+        return load;
+    }
+
+    _requestAuthoredAsset(assetKey) {
+        // Fire and forget: the entity keeps its procedural fallback until
+        // _syncEntityMap notices the prototype and swaps it in.
+        this._ensureAuthoredAsset(assetKey);
     }
 
     _loadAuthoredAsset(assetKey, config) {
@@ -1207,7 +1240,7 @@ class RendererThreeJS extends Renderer3D {
 
     _syncMonsters(monsters, player) {
         this._syncEntityMap(this.entityMaps.monsters, monsters, (monster, index) => monster.id ?? `monster-${index}`,
-            (monster) => this._createMonsterMesh(monster),
+            (monster) => this._createMonsterMesh(monster, player),
             (group, monster) => this._updateMonsterMesh(group, monster, player));
     }
 
@@ -1480,12 +1513,17 @@ class RendererThreeJS extends Renderer3D {
         this._setAnimation(group, animation);
     }
 
-    _createMonsterMesh(monster) {
+    _createMonsterMesh(monster, player) {
         const THREE = this.three;
         const type = String(monster.demonType || monster.monsterType || 'Fear');
         const assetKey = `monster.${type.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         const authored = this._createAuthoredEntity(assetKey);
         if (authored) return this._decorateMonsterGroup(authored, assetKey, true);
+        // Only fetch when the demon is close enough to matter. Distant demons
+        // stay as cheap procedural silhouettes; the GLB is requested when they
+        // approach (see _updateMonsterMesh) and swapped in place.
+        const distance = player ? Math.hypot(monster.x - player.x, monster.y - player.y) : 0;
+        if (!player || distance <= 460) this._requestAuthoredAsset(assetKey);
         const palette = this._monsterPalette(type);
         const bodyMaterial = this._material(`monster-body-${palette.key}`, () => new THREE.MeshStandardMaterial({
             color: palette.body,
@@ -1549,6 +1587,12 @@ class RendererThreeJS extends Renderer3D {
     }
 
     _updateMonsterMesh(group, monster, player) {
+        if (player && group.userData
+            && !group.userData.usingAuthoredAsset
+            && group.userData.requestedAssetKey) {
+            const distance = Math.hypot(monster.x - player.x, monster.y - player.y);
+            if (distance <= 460) this._requestAuthoredAsset(group.userData.requestedAssetKey);
+        }
         const bob = Math.sin(this.elapsed * 3.2 + this._hashString(String(monster.id || monster.demonType))) * 2.5;
         group.position.set(monster.x, bob, monster.y);
         if (player) group.rotation.y = Math.atan2(player.x - monster.x, player.y - monster.y);

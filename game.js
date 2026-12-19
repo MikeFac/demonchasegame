@@ -1643,31 +1643,51 @@ window.addEventListener('beforeunload', function (e) {
     }
 });
 
-// Handle window resize and orientation change for mobile browsers
-function getOptimalCanvasWidth() {
-    const minWidth = 320;
-    const maxMobileWidth = 420;
-    const maxDesktopWidth = 600;
-    const idealWidth = 400;
-    const viewportWidth = window.innerWidth || 400;
-    const isMobile = viewportWidth < 768;
-    
-    if (viewportWidth < minWidth) return minWidth;
-    
+// Handle window resize and orientation change for mobile browsers.
+//
+// The shell used to be a fixed 400x600 card floating in the page, which left
+// large dead bands on tall phones and most of a desktop window unused. Size
+// the playfield from the live viewport instead: phones get the full width and
+// height (up to a sane tablet cap), desktops get a centred 480-640px window
+// that fills the available height.
+function getViewportSafeArea() {
+    const doc = document.documentElement;
+    const cs = window.getComputedStyle ? window.getComputedStyle(doc) : null;
+    const px = (value) => Number.parseFloat(value) || 0;
+    return {
+        width: Math.max(0, (doc.clientWidth || window.innerWidth || 400) - (cs ? px(cs.paddingLeft) + px(cs.paddingRight) : 0)),
+        height: Math.max(0, (doc.clientHeight || window.innerHeight || 600) - (cs ? px(cs.paddingTop) + px(cs.paddingBottom) : 0))
+    };
+}
+
+function getOptimalCanvasSize() {
+    const viewport = getViewportSafeArea();
+    const availableWidth = viewport.width || window.innerWidth || 400;
+    const availableHeight = viewport.height || window.innerHeight || 600;
+    const isMobile = availableWidth < 768;
+
+    let width;
     if (isMobile) {
-        // Mobile: cap at 420, prefer slightly less than viewport
-        return Math.min(viewportWidth - 10, maxMobileWidth, idealWidth);
+        // Stay just inside the viewport so a 1px frame does not clip.
+        width = Math.min(availableWidth, 520);
     } else {
-        // Desktop: allow wider canvas up to 600px
-        return Math.min(Math.max(viewportWidth * 0.4, idealWidth), maxDesktopWidth);
+        // Desktop: a comfortable game-window width that still fills the height.
+        width = Math.min(640, Math.max(480, availableWidth * 0.5));
     }
+
+    return {
+        width: Math.max(320, Math.floor(width)),
+        // Cap tall tablets so the world does not become a narrow strip.
+        height: Math.max(480, Math.min(1000, Math.floor(availableHeight)))
+    };
 }
 
 // Global function to ensure canvas is properly sized for any mode
 function ensureCanvasSize() {
     if (!canvas) return;
-    const newWidth = getOptimalCanvasWidth();
-    const newHeight = Math.min(600, window.innerHeight - 80);
+    const size = getOptimalCanvasSize();
+    const newWidth = size.width;
+    const newHeight = size.height;
     const targetDpr = Math.min(window.devicePixelRatio || 1, Viewport.MAX_DPR);
     const targetBitmapWidth = Math.max(1, Math.round(newWidth * targetDpr));
     const targetBitmapHeight = Math.max(1, Math.round(newHeight * targetDpr));
@@ -1685,8 +1705,9 @@ function ensureCanvasSize() {
 
 function handleResize() {
     if (!canvas) return;
-    const newWidth = getOptimalCanvasWidth();
-    const newHeight = Math.min(600, window.innerHeight - 80);
+    const size = getOptimalCanvasSize();
+    const newWidth = size.width;
+    const newHeight = size.height;
     Viewport.setSize(newWidth, newHeight, canvas);
     ctx = canvas.getContext('2d');
     Viewport.reapply(ctx);
@@ -7677,9 +7698,11 @@ function updateGameState(newGameState) {
     if (!isGameLoaded) {
         isGameLoaded = true;
         console.log("Game loaded");
-        if (!localStorage.getItem('dcgame_speedPromptShown') &&
-            !(window.VerseFocusMode && VerseFocusMode.isActive())) {
-            speedPromptVisible = true;
+        // The speed modal used to cover the middle of the first fight. The
+        // top-bar chevrons are always visible; mark the hint as seen and let
+        // the player play instead of blocking the view.
+        if (!localStorage.getItem('dcgame_speedPromptShown')) {
+            localStorage.setItem('dcgame_speedPromptShown', 'true');
         }
     }
 

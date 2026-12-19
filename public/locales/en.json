@@ -149,6 +149,7 @@
   },
   "overland": {
     "title": "Select Mission",
+    "featured": "Featured Mission",
     "locked": "[LOCKED]",
     "completed": "Completed",
     "available": "Available",
@@ -196,7 +197,14 @@
     "categoryMatch": "Which quality does this verse teach?",
     "trueFalse": "TRUE",
     "falseOption": "FALSE",
-    "cloze": "Fill in the blanks:"
+    "cloze": "Fill in the blanks:",
+    "sheetKickerCloze": "FILL IN THE BLANKS",
+    "sheetKickerMissing": "MISSING WORD",
+    "sheetKickerFirstLetter": "FIRST LETTER",
+    "sheetKickerTrueFalse": "TRUE OR FALSE",
+    "sheetKickerCategory": "CATEGORY MATCH",
+    "sheetKickerVerse": "VERSE CHALLENGE",
+    "sheetHintCloze": "Tap the first letter of each missing word, one at a time."
   },
   "buffs": {
     "sword": "SWORD",

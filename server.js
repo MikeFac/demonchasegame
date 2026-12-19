@@ -49,6 +49,18 @@ app.use(function (req, res, next) {
   }
   next();
 });
+// Authored 3D models are content-addressed by version in their filenames.
+// Cache them for a year so the lazy per-demon fetch is paid only once.
+app.use('/assets/3d/models', express.static(path.join(__dirname, 'public/assets/3d/models'), {
+    dotfiles: 'deny',
+    fallthrough: true,
+    maxAge: '365d',
+    immutable: true,
+    setHeaders: function (res) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+}));
+
 // Serve static files from both root (HTML, JS) and public (audio, images)
 app.use(express.static(path.join(__dirname), { dotfiles: 'deny' }));
 app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'deny' }));

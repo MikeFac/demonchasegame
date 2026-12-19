@@ -377,6 +377,121 @@
         };
     }
 
+    // --- Quiz data hygiene -------------------------------------------------
+
+    function stripOptionEdges(value) {
+        return String(value == null ? '' : value)
+            .replace(/^[\s"'\u201c\u201d\u2018\u2019(\[]+/, '')
+            .replace(/[\s"'\u201c\u201d\u2018\u2019)\],.!?;:]+$/, '')
+            .trim();
+    }
+
+    function normalizeOptionCase(value, answer) {
+        const text = stripOptionEdges(value);
+        const cleanAnswer = stripOptionEdges(answer);
+        if (!text || !cleanAnswer) return text;
+        if (/^[A-Z]/.test(cleanAnswer)) {
+            return text.charAt(0).toUpperCase() + text.slice(1);
+        }
+        return text.charAt(0).toLowerCase() + text.slice(1);
+    }
+
+    function normalizedWord(value) {
+        return String(value == null ? '' : value).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    }
+
+    function answerLooksBroken(answer, verseText) {
+        const clean = stripOptionEdges(answer);
+        if (!clean) return true;
+        // AI data occasionally glues two words together ("wisdomDon't").
+        if (/[a-z][A-Z]/.test(clean) && clean.length > 6) return true;
+        const verse = normalizedWord(verseText);
+        return verse.length > 0 && !verse.includes(normalizedWord(clean));
+    }
+
+    /**
+     * The source data often stored "I will not be _____ What..." because the
+     * blank swallowed the full stop. Put the punctuation back after the blank
+     * when the verse shows the answer followed by punctuation.
+     */
+    function repairBlankPunctuation(question, verseText, answer) {
+        if (!question) return question;
+        let repaired = String(question);
+
+        const clean = stripOptionEdges(answer);
+        if (verseText && clean) {
+            const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const match = String(verseText).match(new RegExp(escaped + '([.,!?;:])', 'u'));
+            if (match) {
+                repaired = repaired.replace(
+                    /_{3,}(?!\s*(?:[.,!?;:]|[\u201d"\u2019']\s*[.,!?;:]))/,
+                    '_____' + match[1]
+                );
+            }
+        }
+
+        // If the answer was quoted ("Heal"), the opening quote was swallowed
+        // with the answer. Put it back before the blank so the verse reads right.
+        const leadingQuote = String(answer || '').match(/^\s*([\u201c"\u2018'])/);
+        if (leadingQuote) {
+            repaired = repaired.replace(
+                /(^|[\s(])(?![\u201c"\u2018'])(_{3,})/,
+                '$1' + leadingQuote[1] + '$2'
+            );
+        }
+
+        return repaired;
+    }
+
+    /**
+     * Content-word cloze: hide significant words spread through the verse
+     * instead of always blanking the opening words. Stage 2 of Verse Focus
+     * used to ask players to reconstruct "But he who"; this asks for the words
+     * that carry the meaning.
+     */
+    function autoGenerateContentCloze(text, hiddenCount) {
+        if (typeof text !== 'string' || !text.trim()) return null;
+        const words = text.trim().split(/\s+/);
+        const requested = Math.max(1, Number(hiddenCount) || 1);
+        const all = [];
+        words.forEach(function (word, index) {
+            const clean = word.replace(/[^\p{L}\p{N}]/gu, '');
+            if (!clean || !/[\p{L}]/u.test(clean)) return;
+            const lower = clean.toLowerCase();
+            const isPrimary = clean.length >= 4 && !STOP_WORDS.has(lower) && !CLOZE_STOP_WORDS.includes(lower);
+            const isSecondary = clean.length >= 3 && !STOP_WORDS.has(lower) && !CLOZE_STOP_WORDS.includes(lower);
+            const isTertiary = clean.length >= 2 && !['a','an','the','of','to','in','is','he','we','it','as','at','by','on','or','be','do','so','if','my','me','us','no','up'].includes(lower);
+            if (!isTertiary) return;
+            all.push({
+                index: index,
+                clean: clean,
+                score: (isPrimary ? 100 : (isSecondary ? 50 : 0)) + clean.length
+            });
+        });
+
+        if (all.length === 0) return null;
+
+        const chosen = all.slice()
+            .sort(function (a, b) { return b.score - a.score || a.index - b.index; })
+            .slice(0, Math.min(requested, all.length))
+            .sort(function (a, b) { return a.index - b.index; });
+
+        const questionWords = words.slice();
+        const answers = [];
+        chosen.forEach(function (entry) {
+            const original = words[entry.index];
+            const trailing = original.match(/[^\p{L}\p{N}]+$/u);
+            questionWords[entry.index] = '_____' + (trailing ? trailing[0] : '');
+            answers.push(entry.clean);
+        });
+
+        return {
+            question: questionWords.join(' '),
+            answers: answers,
+            hiddenWordCount: answers.length
+        };
+    }
+
     function autoGenerateCategoryMatch(verse) {
         var allQualities = (typeof ALL_QUALITIES !== 'undefined' && ALL_QUALITIES.length > 0) ? ALL_QUALITIES : [];
         if (allQualities.length < 2) return null;
@@ -787,22 +902,50 @@
     // 2. Missing Word mode (uses AI-generated quizData.missingWord or auto-generates)
     function generateMissingWordQuiz(verse) {
         let qd = verse.quizData && verse.quizData.missingWord;
+        const canAutoGenerate = getCurrentLanguageCapabilities().supportsAutoMissingWord;
+
         if (!qd || !qd.answer || !qd.options || !qd.question) {
-            if (!getCurrentLanguageCapabilities().supportsAutoMissingWord) {
-                return null;
-            }
+            if (!canAutoGenerate) return null;
             qd = autoGenerateMissingWord(verse);
             if (!qd) return null;
+        } else if (answerLooksBroken(qd.answer, verse.Text)) {
+            // The AI data glued words together or no longer matches the verse.
+            const generated = canAutoGenerate ? autoGenerateMissingWord(verse) : null;
+            if (!generated) return null;
+            qd = generated;
         }
 
+        const answer = stripOptionEdges(qd.answer);
+        let options = (qd.options || [])
+            .map(function (opt) { return normalizeOptionCase(opt, answer); })
+            .filter(Boolean);
+
+        // Remove duplicates created by stripping quotes/punctuation.
+        const seen = new Set();
+        options = options.filter(function (opt) {
+            const key = opt.toLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
+
+        if (options.length < 2) {
+            if (!canAutoGenerate) return null;
+            const generated = autoGenerateMissingWord(verse);
+            if (!generated) return null;
+            qd = generated;
+            options = qd.options.map(function (opt) { return normalizeOptionCase(opt, qd.answer); });
+        }
+
+        const correctAnswer = stripOptionEdges(qd.answer);
         return {
             mode: 'missing_word',
-            promptText: qd.question,
+            promptText: repairBlankPunctuation(qd.question, verse.Text, qd.answer),
             questionLabel: typeof t === 'function' ? t('quiz.missingWord') : 'Fill in the missing word:',
-            options: qd.options.map(function (opt) {
-                return { text: opt, isCorrect: opt === qd.answer };
+            options: options.map(function (opt) {
+                return { text: opt, isCorrect: opt.toLowerCase() === correctAnswer.toLowerCase() };
             }),
-            correctAnswer: qd.answer
+            correctAnswer: correctAnswer
         };
     }
 
@@ -1028,7 +1171,11 @@
             const wordData = selected[i];
             const wordsUpTo = words.slice(lastIdx, wordData.index);
             questionParts.push(wordsUpTo.join(' '));
-            questionParts.push('_____');
+            // Keep the punctuation that belonged to the hidden word, otherwise
+            // prompts read "I will not be _____ What can man do to me?".
+            const originalWord = words[wordData.index] || '';
+            const trailing = originalWord.match(/[^\p{L}\p{N}]+$/u);
+            questionParts.push('_____' + (trailing ? trailing[0] : ''));
             lastIdx = wordData.index + 1;
         }
         questionParts.push(words.slice(lastIdx).join(' '));
@@ -1073,7 +1220,11 @@
         const combatQuiz = getMissionCombatQuizConfig();
         const progression = combatQuiz && combatQuiz.progressiveStartCloze;
 
-        if (clozeOverride && Number.isInteger(clozeOverride.hiddenWords)) {
+        if (clozeOverride && clozeOverride.contentWords && Number.isInteger(clozeOverride.hiddenWords)) {
+            // Verse Focus: hide meaningful words, never a prefix of "But he who".
+            const contentCloze = autoGenerateContentCloze(verse.Text, clozeOverride.hiddenWords);
+            if (contentCloze) qd = contentCloze;
+        } else if (clozeOverride && Number.isInteger(clozeOverride.hiddenWords)) {
             const forcedProgression = autoGenerateProgressiveStartCloze(verse.Text, {
                 initialWords: clozeOverride.hiddenWords,
                 additionalWordsPerFight: 1,
@@ -1453,7 +1604,7 @@
             const hiddenWords = Number(stage) === 2
                 ? Math.min(3, Math.max(1, wordCount - 1))
                 : Math.min(6, Math.max(2, Math.ceil(wordCount / 2)));
-            quiz = generateClozeQuiz(verse, { hiddenWords: hiddenWords });
+            quiz = generateClozeQuiz(verse, { hiddenWords: hiddenWords, contentWords: true });
             if (!quiz) quiz = generateMissingWordQuiz(verse);
             if (!quiz) quiz = generateFirstLetterQuiz(verse);
         }
@@ -1863,6 +2014,13 @@
         handleQuizAnswer,
         handleClozeLetterSelect,
         getClozeDisplayText,
+        // Exposed for the quiz regression scripts; not used by gameplay.
+        __debug: {
+            repairBlankPunctuation: repairBlankPunctuation,
+            autoGenerateContentCloze: autoGenerateContentCloze,
+            generateMissingWordQuiz: generateMissingWordQuiz,
+            stripOptionEdges: stripOptionEdges
+        },
         getMissionQuizDebug: function() {
             return Object.assign({}, missionQuizRuntime, {
                 config: getMissionCombatQuizConfig(),
